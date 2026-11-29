@@ -143,7 +143,7 @@ Modules, in order:
   - 2D toys (spirals, moons, XOR, rings)
   - **Glyphs** (16×16 pixel creature icons with noise, rotation and colour jitter: a mini image dataset)
   - **Creature Stats** (tabular, with planted leakage, a confounder and class imbalance)
-  - **Lore Corpus** (original text for language modelling)
+  - **Lore Corpus** (original text for language modelling): about 240 short tales from a seeded grammar (`scripts/data/gen-lore.mjs`), 30-character alphabet, split 80/10/10 by whole tale. Each tale repeats its hero, object and creature, so context helps beyond what a fixed-order n-gram sees; the add-k character n-gram perplexities (`lib/datasets/lore.ts`) are the baselines the tiny LM must beat.
 - **Configure:** architecture (from your framework), optimiser, LR, batch size, regularisation, augmentation and epochs. Live loss and accuracy curves update for train vs validation.
 - **The battle uses a hidden test set:** your creature's attack equals test accuracy (or F1, or perplexity for the LM), its defence equals calibration (ECE), and its speed is inference cost (parameters × FLOPs).
 - **Bosses:**
