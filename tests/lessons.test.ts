@@ -58,5 +58,5 @@ describe("Python Port lessons", () => {
     execFileSync("node", ["scripts/gen-metrics.mjs", "--check"], { stdio: "pipe" });
     execFileSync("node", ["scripts/gen-nn.mjs", "--check"], { stdio: "pipe" });
     execFileSync("node", ["scripts/gen-attention.mjs", "--check"], { stdio: "pipe" });
-  }, 60_000);
+  }, 180_000); // runs ~15 generators natively; ~50 s alone, slower when the whole suite shares the CPU
 });
