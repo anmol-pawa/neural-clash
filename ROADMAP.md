@@ -164,7 +164,17 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E1g1. (done 2026-11-22) Heedray guardian: 96x96 sprite (front, 4 anims), `/guardian/atoll` fight on the `attention` deck + `forge-attention`, atoll battle backdrop, Softmax Badge, Readiness evidence.
   - [x] E1g2. (done 2026-11-22) Attention Atoll tileset (`scripts/art/attention-atoll.mjs`, 11 animated tile kinds), `ATOLL_PREVIEW` map, and two trainers with walk cycles + portraits (Diver Pell, Tidewatcher Sable); registered on `/dev/sprites`. Playable overworld wiring follows when the overworld engine ships (no region has one yet).
   - [x] E1h. (done 2026-11-24) Companion -> Transformer sprite (64x64 front/back, idle/attack/hurt/faint/evolve; `scripts/art/neuron-pup-transformer.mjs`) and evolution requirements (`forge-embed-pos`, `forge-attention`, `forge-block`).
-- [ ] E2. Token Tundra (T2), with modules 14–17, the tiny LM trained on the Lore Corpus and the companion → Foundation
+- [ ] E2. Token Tundra (T2), with modules 14–17, the tiny LM trained on the Lore Corpus and the companion → Foundation (split below)
+  - [x] E2a. (done 2026-11-29) Lore Corpus (`scripts/data/gen-lore.mjs` -> `content/datasets/lore.json`: seeded original tales, documented process, 80/10/10 split by whole tale) + `lib/datasets/lore.ts` (30-char alphabet, encode/decode, add-k char n-gram baselines) with tests.
+  - [ ] E2b. Tokenisation and decoding solvers (`lib/solvers/bpe.ts`: BPE train/encode/decode with tie-breaking rules, token counts and cost; `lib/solvers/decoding.ts`: greedy, beam, temperature, top-k, top-p, repetition penalty, perplexity) with tests.
+  - [ ] E2c. Lab module 14 `forge-bpe` (train merges on the Lore Corpus, encode, decode; round-trip and merge-order hidden tests, known-wrong versions).
+  - [ ] E2d. Lab module 15 `forge-sampling` (greedy, temperature, top-k, top-p, beam; distribution tests on fixed seeds, known-wrong versions).
+  - [ ] E2e. Lab module 16 `forge-kv-cache` (incremental decoding equals full recompute; cache shapes; known-wrong versions). T5 reuses it for the speed-up measurement.
+  - [ ] E2f. Lab module 17 `forge-tiny-lm` (a tiny char/BPE LM on the Lore Corpus that must beat the n-gram baselines on validation; finite-difference checks on its loss).
+  - [ ] E2g. `tokens` lessons + deck (`scripts/gen-tokens.mjs`, computed natively), `tokenization-lm` Readiness skill.
+  - [ ] E2h. Region art: Token Tundra tileset + preview map, guardian sprite (96x96), two trainers with walks + portraits, `tundra` battle backdrop.
+  - [ ] E2i. Tundra guardian fight (`/guardian/tundra`, badge, Readiness evidence).
+  - [ ] E2j. Companion -> Foundation sprite (64x64 front/back, all animations) and evolution requirements (`forge-bpe`, `forge-sampling`, `forge-tiny-lm`).
 - [ ] E3. Pretrain Peaks (T3), with cost solvers
 - [ ] E4. Tuning Terraces (T4), with LoRA maths and the decision guide
 - [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths
