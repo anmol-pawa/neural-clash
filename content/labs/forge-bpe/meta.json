@@ -1,0 +1,38 @@
+{
+  "id": "forge-bpe",
+  "title": "Forge 14: A byte-pair-encoding tokenizer",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "pretokenize",
+    "merge_pair",
+    "train_bpe",
+    "encode",
+    "decode"
+  ],
+  "wrong": {
+    "decode_negative_wraps.py": "negative ids are not rejected and wrap around to the end of the vocabulary",
+    "highest_rank_first.py": "encoding applies the most recent (highest-rank) merge first instead of the earliest",
+    "ignores_min_frequency.py": "min_frequency is ignored, so it keeps merging pairs seen once (memorising rare strings)",
+    "longest_match_encode.py": "encodes by greedy longest-prefix match over the vocabulary (WordPiece-like), not by replaying merges by rank",
+    "min_frequency_inclusive.py": "stops when the best pair occurs exactly min_frequency times, which the spec still allows",
+    "mutates_tokens.py": "merge_pair edits the caller's list in place instead of returning a new one",
+    "no_pretokenize.py": "the whole text is one piece, so merges cross word boundaries and glue punctuation and spaces onto words",
+    "overlapping_merge.py": "after a merge it steps one place instead of two, so \"aaa\" overlaps into two merged tokens and duplicates characters",
+    "right_to_left_merge.py": "merges scan right to left, so \"aaa\" becomes \"a\" \"aa\" instead of \"aa\" \"a\"",
+    "space_after_word.py": "the space is attached to the END of the word (\"the \" instead of \" the\"), a different tokenizer from the spec",
+    "tie_by_id.py": "ties compare token ids instead of token strings; merged tokens have high ids, so ties among them break differently",
+    "tie_first_seen.py": "ties go to whichever pair was counted first (dict order), not the smallest strings, so training is order-dependent",
+    "tie_largest.py": "ties go to the LARGEST strings instead of the smallest",
+    "unknown_dropped.py": "unknown characters are silently dropped, so decode(encode(t)) != t without any error",
+    "unweighted_counts.py": "each distinct piece counts once, ignoring how often it occurs in the text, so frequent words lose to rare long ones",
+    "vocab_first_seen.py": "base vocabulary in order of first appearance instead of sorted, so every id differs from the spec"
+  },
+  "hints": [
+    "pretokenize is one line: PRETOKEN.findall(text). merge_pair walks the list with an index i: when tokens[i], tokens[i+1] == a, b append new_id and jump i by 2, otherwise copy tokens[i] and step by 1. Build a new list; never edit the one you were given.",
+    "train_bpe: vocab = sorted(set(text)); count each piece once with a dict, then keep each distinct piece as (list of ids, how many times it occurs). Each round, count pairs with zip(toks, toks[1:]) and add the piece's count, not 1.",
+    "Pick the winner with min(counts, key=lambda p: (-counts[p], vocab[p[0]], vocab[p[1]])): highest count first, then the smallest strings. Check counts[best] < min_frequency BEFORE you add anything, then append vocab[a] + vocab[b] and the pair, and run merge_pair over every piece.",
+    "encode: base = len(vocab) - len(merges), rank = {pair: r}. For each piece start from character ids (raise ValueError on an unknown one) and loop: find the lowest rank among adjacent pairs, stop if none is a merge, else merge_pair with id base + r. Do not match the longest vocabulary string: BPE is a replay of merges, not a dictionary lookup.",
+    "decode is a join. Reject ids outside 0..len(vocab)-1 explicitly: Python happily indexes vocab[-1], which would hide a bug upstream."
+  ]
+}
