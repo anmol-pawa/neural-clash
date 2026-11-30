@@ -167,8 +167,8 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
 - [ ] E2. Token Tundra (T2), with modules 14–17, the tiny LM trained on the Lore Corpus and the companion → Foundation (split below)
   - [x] E2a. (done 2026-11-29) Lore Corpus (`scripts/data/gen-lore.mjs` -> `content/datasets/lore.json`: seeded original tales, documented process, 80/10/10 split by whole tale) + `lib/datasets/lore.ts` (30-char alphabet, encode/decode, add-k char n-gram baselines) with tests.
   - [x] E2b. (done 2026-11-29) Tokenisation and decoding solvers (`lib/solvers/bpe.ts`: BPE train/encode/decode with tie-breaking rules, token counts and cost; `lib/solvers/decoding.ts`: greedy, beam, temperature, top-k, top-p, repetition penalty, perplexity) with tests.
-  - [x] E2c. Lab module 14 `forge-bpe` (train merges on the Lore Corpus, encode, decode; round-trip and merge-order hidden tests, known-wrong versions).
-  - [ ] E2d. Lab module 15 `forge-sampling` (greedy, temperature, top-k, top-p, beam; distribution tests on fixed seeds, known-wrong versions).
+  - [x] E2c. (done 2026-11-30) Lab module 14 `forge-bpe` (train merges on the Lore Corpus, encode, decode; round-trip and merge-order hidden tests, known-wrong versions).
+  - [x] E2d. (done 2026-11-30) Lab module 15 `forge-sampling` (greedy, temperature, top-k, top-p, beam; distribution tests on fixed seeds, known-wrong versions).
   - [ ] E2e. Lab module 16 `forge-kv-cache` (incremental decoding equals full recompute; cache shapes; known-wrong versions). T5 reuses it for the speed-up measurement.
   - [ ] E2f. Lab module 17 `forge-tiny-lm` (a tiny char/BPE LM on the Lore Corpus that must beat the n-gram baselines on validation; finite-difference checks on its loss).
   - [ ] E2g. `tokens` lessons + deck (`scripts/gen-tokens.mjs`, computed natively), `tokenization-lm` Readiness skill.
