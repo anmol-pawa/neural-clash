@@ -1,0 +1,41 @@
+{
+  "id": "forge-tiny-lm",
+  "title": "Forge 17: A tiny language model on the Lore Corpus",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "make_windows",
+    "TinyLM",
+    "train",
+    "perplexity",
+    "next_char_probs"
+  ],
+  "wrong": {
+    "windows_include_target.py": "off by one: X[i] covers positions i-context+1 .. i, so every window contains its own target (leakage; the loss collapses)",
+    "windows_skip_first_characters.py": "no padding: windows start at position `context`, so the first characters of the text are never trained on or scored",
+    "windows_newest_first.py": "stores each window newest first, so the model's input slots no longer match the oldest-first convention",
+    "concat_transposed.py": "concatenates the embeddings dimension-major (E[X].transpose(0, 2, 1).reshape): same shape, wrong layout",
+    "loss_unstable.py": "log-softmax without subtracting the row max: logits in the thousands overflow exp",
+    "log_softmax_wrong_axis.py": "normalises over the batch axis (axis=0) instead of over the vocabulary",
+    "loss_summed.py": "returns the summed loss and its gradient instead of the mean: self-consistent, so a gradient check passes, but the loss scale (and Adam's effective step) is wrong",
+    "tanh_grad_wrong.py": "uses 1 - h instead of 1 - h^2 for the tanh derivative",
+    "embedding_grad_overwrites.py": "dE[X] += de: fancy-index assignment keeps only one contribution when a character repeats in the batch",
+    "b1_grad_mean.py": "b1 gradient averages over the rows a second time (da.mean instead of da.sum; the 1/N is already in dz)",
+    "grads_reuse_param_buffer.py": "builds dE in the embedding matrix's own buffer, so computing gradients wipes the embeddings",
+    "train_same_batch.py": "draws the batch indices once, before the loop: every step trains on the same 64 rows",
+    "train_reseeds_each_step.py": "creates the rng inside the loop, so every step draws the same batch again",
+    "train_new_optimizer_each_step.py": "creates a fresh Adam every step: the moments and bias correction reset, so each update is a sign-like step of size lr",
+    "train_ignores_lr.py": "ignores the lr argument and always uses Adam's default",
+    "perplexity_base_two.py": "reports 2 ** NLL although the NLL is in nats; perplexity is exp(NLL in nats) = 2 ** (bits per character)",
+    "perplexity_skips_start.py": "scores only positions with a full real context, so the first characters are skipped and the number is not comparable with the baselines",
+    "next_char_right_pad.py": "pads a short text on the right instead of the left, so the real characters sit in the wrong slots",
+    "next_char_first_characters.py": "conditions on the first `context` characters of the text instead of the last ones"
+  },
+  "hints": [
+    "Start with make_windows. Left-pad ids with `context` copies of pad, then row i is padded[i : i + context]. Build it with np.stack of `context` shifted slices (axis=1), not a Python loop. Check on [4, 5, 6] with context 2: you should get [[0, 0], [0, 4], [4, 5]] and y = [4, 5, 6]. If a row ever contains its own target, the model can copy the answer and the loss will look miraculous.",
+    "forward is three lines. E[X] has shape (N, context, d_embed); reshape it to (N, context x d_embed), which keeps each character's embedding contiguous, oldest first. Then h = tanh(e @ W1 + b1) and logits = h @ W2 + b2. For the loss, subtract each row's max before exp (log-softmax), pick the target column with lp[np.arange(N), y] and take the negative mean.",
+    "Backward, from the top: dz = softmax(z) with 1 subtracted at the targets, divided by N (the mean). Then dW2 = h.T @ dz, db2 = dz.sum(0), dh = dz @ W2.T, da = dh times (1 - h²), dW1 = e.T @ da, db1 = da.sum(0), de = da @ W1.T reshaped back to (N, context, d_embed).",
+    "The embedding gradient is a scatter-add: dE starts as zeros and every (row, slot) adds its de into the row of the character it used. np.add.at(dE, X, de) does that. dE[X] += de looks the same but keeps only one write when a character appears twice, and a finite-difference check on [[3, 3, 3]] will catch it.",
+    "train: build the windows once, then rng = np.random.default_rng(seed) and opt = Adam(model.params, lr) once, outside the loop. Each step: idx = rng.integers(0, N, size=batch_size), loss_and_grads on X[idx], y[idx], opt.step, record the loss. perplexity is np.exp(model.loss(X, y)) over make_windows of the whole text. next_char_probs takes the last `context` ids, left-pads with zeros and softmaxes forward(ctx[None, :])[0]."
+  ]
+}
