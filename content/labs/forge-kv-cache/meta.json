@@ -1,0 +1,41 @@
+{
+  "id": "forge-kv-cache",
+  "title": "Forge 16: A KV cache for incremental decoding",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "KVCache",
+    "CachedSelfAttention",
+    "kv_cache_bytes",
+    "decode_work"
+  ],
+  "wrong": {
+    "append_at_start.py": "append always writes at position 0, so every step overwrites the previous keys and values",
+    "append_partial_on_overflow.py": "writes as much as fits before raising on overflow, so a failed append leaves a half-updated cache",
+    "bytes_forgets_values.py": "kv_cache_bytes counts only the keys (no factor 2 for the values)",
+    "bytes_ignores_batch.py": "kv_cache_bytes ignores the batch size: every sequence in the batch needs its own cache",
+    "cache_ignores_max_len.py": "grows the cache with np.concatenate and never checks max_len, so it silently grows past the memory budget",
+    "cache_keeps_references.py": "stores the caller's arrays in a list instead of copying them, so a later change to those arrays rewrites history",
+    "cache_unrotated_keys.py": "caches keys before RoPE and never rotates them, while queries are rotated: decoding disagrees with the full pass, which rotates both",
+    "gqa_modulo_heads.py": "query head j reads kv head j % n_kv_heads instead of j // group (np.tile instead of np.repeat): heads get paired with the wrong key/value groups",
+    "gqa_no_divisibility_check.py": "does not reject n_heads not divisible by n_kv_heads; the head grouping silently breaks",
+    "keys_return_whole_buffer.py": "keys() and values() return the whole preallocated buffer, so attention also reads the zero rows that were never written",
+    "mask_ignores_offset.py": "builds the causal mask as if the chunk started at position 0 (top-left aligned), so a new token can only see the oldest cached keys",
+    "no_mask_inside_chunk.py": "applies no causal mask: every query sees every key in the cache, so a prefilled prompt leaks the future (one-token decode alone still looks right)",
+    "no_output_projection.py": "skips Wo: heads are concatenated but never mixed",
+    "query_rope_relative.py": "keys get their absolute positions but the new queries are rotated from position 0, so the relative offsets RoPE encodes are wrong",
+    "rope_on_values.py": "rotates the values as well as the queries and keys; RoPE only belongs on q and k",
+    "rope_relative_positions.py": "forward_cached restarts positions at 0 for every chunk, so cached keys and new queries are rotated as if they were the first tokens",
+    "scale_by_d_model.py": "divides scores by sqrt(d_model) instead of sqrt(d_head)",
+    "softmax_unstable.py": "softmax without max-subtraction: scores in the thousands overflow exp and give nan",
+    "work_cached_recounts_prompt.py": "decode_work with a cache still counts the whole prompt's projections on every step (it caches nothing)",
+    "work_full_square_scores.py": "counts T*T scores per uncached pass instead of the causal T(T+1)/2"
+  },
+  "hints": [
+    "Start with KVCache. Allocate K and V as zeros of shape (n_kv_heads, max_len, d_head) and keep self.length. append checks every shape and the overflow BEFORE writing anything, then copies into the slice [length, length + t) and advances length. keys() and values() return only the filled part.",
+    "Write forward_full first and make it match the description exactly; it is your ground truth. Project with x @ W, split heads with reshape(T, n, d_head).transpose(1, 0, 2), rotate q and k (not v) with rope at positions 0..T-1, and let query head j read kv head j // group: np.repeat(K, group, axis=0) does that, np.tile does not.",
+    "The causal rule in absolute positions is: query at position p may read key at position u when u <= p. Build it as a (t, L) boolean array from the query positions and np.arange(L), put -inf where it is False and call softmax_rows. Written this way the same _attend works for the full pass, a prefill and a one-token step.",
+    "forward_cached is forward_full with an offset: the new tokens sit at positions cache.length + 0..t-1. Rotate q and k at those absolute positions, append k and v, then attend over cache.keys() and cache.values(). Compare against forward_full token by token and in random chunks: any difference is a position or mask bug.",
+    "kv_cache_bytes = 2 (keys and values) * layers * kv heads * d_head * positions * batch * bytes per element. For decode_work, count step by step: uncached pass i sees L = prompt_len + i tokens and computes L rows and L(L+1)/2 causal scores; cached, the prefill costs prompt_len rows and P(P+1)/2 scores, and each later step adds one row and as many scores as there are keys so far."
+  ]
+}

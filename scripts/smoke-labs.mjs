@@ -28,7 +28,9 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 let failed = false;
 const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"} ${msg}`); if (!ok) failed = true; };
 
-const ref = readFileSync("content/labs/linear-gd/reference/solution.py", "utf8");
+// LAB=<id> smokes another Lab (default linear-gd).
+const LAB = process.env.LAB ?? "linear-gd";
+const ref = readFileSync(`content/labs/${LAB}/reference/solution.py`, "utf8");
 const browser = await chromium.launch();
 for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 } }], ["iphone", { ...devices["iPhone 14"] }]]) {
   const ctx = await browser.newContext(opts);
@@ -42,7 +44,7 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   check(n >= 19, `${name}: labs listed (${n})`);
   await page.screenshot({ path: join(shots, `labs-list-${name}.png`) });
   await page.getByTestId("mode-guided").click(); // free hints, so the ladder test needs no Bits
-  await page.getByTestId("lab-linear-gd").click();
+  await page.getByTestId(`lab-${LAB}`).click();
   await page.locator(".cm-content").first().waitFor();
   await page.waitForSelector("[data-loaded=true]");
   check((await page.getByTestId("lab-hint").count()) === 0, `${name}: hints start hidden`);
