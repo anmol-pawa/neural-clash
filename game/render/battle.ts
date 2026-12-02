@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -673,6 +673,88 @@ function atollBackdrop(g: CanvasRenderingContext2D, t: number) {
   g.lineWidth = 1;
 }
 
+/** Token Tundra: a snowfield at polar dusk under a drifting aurora. On an ice shelf on the far ridge, a row of six ice-block tokens performs BPE: every couple of seconds a glowing bracket picks an adjacent pair, the pair fuses into one wider block, and after three merges the row thaws back to single characters. Pines, a frozen inlet and falling snow frame the arena. */
+function tundraBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const sky = g.createLinearGradient(0, 0, 0, 74);
+  sky.addColorStop(0, "#0e1434");
+  sky.addColorStop(1, "#4a4a8a");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, STAGE_W, STAGE_H);
+  // aurora ribbons
+  for (let band = 0; band < 2; band++) {
+    g.globalAlpha = 0.28 - band * 0.08;
+    g.fillStyle = band ? "#b46ae0" : "#5cf0b8";
+    for (let x = 0; x < STAGE_W; x += 2) {
+      const y = 14 + band * 9 + Math.sin(x * 0.045 + t * 0.6 + band) * 6 + Math.sin(x * 0.11 - t * 0.9) * 2;
+      g.fillRect(x, Math.floor(y), 2, 9 - band * 3);
+    }
+  }
+  g.globalAlpha = 1;
+  // stars
+  for (let i = 0; i < 18; i++) { g.fillStyle = i % 4 ? "#c8d8ff" : "#ffffff"; g.globalAlpha = 0.4 + 0.4 * Math.sin(t * 1.7 + i * 2.3); g.fillRect((i * 61) % STAGE_W, 3 + ((i * 23) % 40), 1, 1); }
+  g.globalAlpha = 1;
+  // distant snowy ridges
+  for (const [base, col, cap, amp, f] of [[60, "#5a6a9a", "#dce8f6", 16, 0.035], [70, "#7a8cb8", "#f6fbff", 10, 0.06]] as const) {
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, 80);
+    for (let x = 0; x <= STAGE_W; x += 4) g.lineTo(x, base - Math.abs(Math.sin(x * f + base)) * amp);
+    g.lineTo(STAGE_W, 80); g.fill();
+    g.fillStyle = cap;
+    for (let x = 0; x <= STAGE_W; x += 4) { const y = base - Math.abs(Math.sin(x * f + base)) * amp; if (y < base - amp * 0.6) g.fillRect(x, Math.floor(y), 4, 2); }
+  }
+  // snowfield
+  const snow = g.createLinearGradient(0, 74, 0, STAGE_H);
+  snow.addColorStop(0, "#c8d8f0");
+  snow.addColorStop(1, "#f2f7ff");
+  g.fillStyle = snow;
+  g.fillRect(0, 74, STAGE_W, STAGE_H - 74);
+  g.fillStyle = "#a8bcdc";
+  for (let i = 0; i < 10; i++) g.fillRect((i * 47) % STAGE_W, 80 + ((i * 19) % 40), 10 + (i % 3) * 6, 1);
+  // pines at both edges
+  for (const [x, h] of [[8, 34], [22, 26], [218, 30], [232, 38]] as const) {
+    g.fillStyle = "#3a2618"; g.fillRect(x - 1, 78, 2, 6);
+    for (let k = 0; k < 3; k++) {
+      const w = 6 + k * 4, y = 78 - h + k * (h / 3);
+      g.fillStyle = "#1e4a36"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h / 3 + 2); g.lineTo(x - w, y + h / 3 + 2); g.fill();
+      g.fillStyle = "#f6fbff"; g.fillRect(x - w + 3, Math.floor(y + h / 3), w * 2 - 6, 1);
+    }
+  }
+  // the token row: 6 characters, 3 merges per cycle (pairs chosen in a fixed order), then reset
+  const cycle = 8, ct = ((t % cycle) + cycle) % cycle, step = Math.min(3, Math.floor(ct / 2)), k = ct / 2 - Math.floor(ct / 2);
+  const plan = [[1, 2], [0, 1], [2, 3]]; // indices into the current row after earlier merges
+  let row = [1, 1, 1, 1, 1, 1]; // widths in characters
+  for (let s = 0; s < step; s++) { const [a] = plan[s]; row = [...row.slice(0, a), row[a] + row[a + 1], ...row.slice(a + 2)]; }
+  const unit = 12, gap = 3, total = row.reduce((a, b) => a + b * unit, 0) + gap * (row.length - 1);
+  let x = Math.round(84 - total / 2);
+  // an ice shelf on the far ridge for the row to sit on (left of the opponent's platform)
+  g.fillStyle = "#8ea4c8"; g.fillRect(28, 61, 112, 4);
+  g.fillStyle = "#f6fbff"; g.fillRect(28, 60, 112, 2);
+  const pending = step < 3 ? plan[step][0] : -1, glow = k > 0.45 && pending >= 0;
+  row.forEach((w, i) => {
+    const bw = w * unit, hot = glow && (i === pending || i === pending + 1), y = 49 + (hot ? -Math.round(Math.sin((k - 0.45) * Math.PI * 1.8) * 2) : 0);
+    g.fillStyle = "#141a2c"; g.fillRect(x - 1, y - 1, bw + 2, 12);
+    g.fillStyle = hot ? "#ffd24a" : w > 1 ? "#52b8aa" : "#b45ea2";
+    g.fillRect(x, y, bw, 10);
+    g.fillStyle = hot ? "#fff4a8" : w > 1 ? "#a6ece0" : "#e2a0d0";
+    g.fillRect(x, y, bw, 2);
+    g.fillStyle = "#ffffff";
+    for (let c = 0; c < w; c++) g.fillRect(x + c * unit + 5, y + 4, 2, 3);
+    if (hot && i === pending) { g.fillStyle = "#fff4a8"; const ww = bw + gap + row[i + 1] * unit; g.fillRect(x, y - 4, ww, 1); g.fillRect(x, y - 4, 1, 2); g.fillRect(x + ww - 1, y - 4, 1, 2); }
+    x += bw + gap;
+  });
+  // frozen inlet in the foreground with drifting floes
+  g.fillStyle = "#2c64a0"; g.fillRect(0, 118, STAGE_W, 10);
+  g.fillStyle = "#a6dcf4"; g.fillRect(0, 117, STAGE_W, 1);
+  for (let i = 0; i < 6; i++) { const fx = ((i * 53 + t * 6) % (STAGE_W + 20)) - 10; g.fillStyle = "#f6fbff"; g.fillRect(Math.floor(fx), 120 + (i % 3) * 2, 8 + (i % 2) * 4, 2); }
+  // falling snow
+  for (let i = 0; i < 26; i++) {
+    const sx = ((i * 37 + Math.sin(t + i) * 6 + t * 4) % STAGE_W + STAGE_W) % STAGE_W, sy = (i * 29 + t * (10 + (i % 4) * 4)) % STAGE_H;
+    g.fillStyle = "#ffffff"; g.globalAlpha = 0.6 + (i % 3) * 0.13;
+    g.fillRect(Math.floor(sx), Math.floor(sy), i % 5 ? 1 : 2, i % 5 ? 1 : 2);
+  }
+  g.globalAlpha = 1;
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -683,6 +765,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "caverns") return cavernsBackdrop(g, t);
   if (theme === "rapids") return rapidsBackdrop(g, t);
   if (theme === "atoll") return atollBackdrop(g, t);
+  if (theme === "tundra") return tundraBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");

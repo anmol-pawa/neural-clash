@@ -9,6 +9,7 @@ import { NEURON_NEST_TILES } from "./tiles/neuron-nest-tiles";
 import { CONV_CAVERNS_TILES } from "./tiles/conv-caverns-tiles";
 import { RECURRENT_RAPIDS_TILES } from "./tiles/recurrent-rapids-tiles";
 import { ATOLL_TILES } from "./tiles/atoll-tiles";
+import { TOKEN_TUNDRA_TILES } from "./tiles/token-tundra-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -164,3 +165,21 @@ export const ATOLL_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const ATOLL_PREVIEW = mapSprite("attention-atoll-preview", "ATTENTION ATOLL (preview)", ATOLL_TILES, ATOLL_GRID, ATOLL_LEGEND);
+
+/** Token Tundra: a snowfield where text freezes into blocks. Pine stands, an ice-brick token road, a frozen meltwater inlet, a token totem, the BPE merge signboard and the guardian's four-token merge pad. Same tile names as the Vale. */
+export const TUNDRA_LEGEND: TileLegend = VALE_LEGEND;
+export const TUNDRA_GRID: readonly string[] = [
+  "TTTgGgggggTTggTTTTgg",
+  "tttgg<==>gttgfttttgg",
+  "gfggg<==>gggggggXggG",
+  "ggggSWNDWggFFFFgggfg",
+  "gggpppppppppppppppgg",
+  "TTgpggLggggggBgggpgT",
+  "ttgpgggggfgggggggpgt",
+  "gggpppppAApppppppgfg",
+  "gGgggggfAAggpggGgggg",
+  "ssssssgggggsppssssss",
+  "wwwwwwsssssswpwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const TUNDRA_PREVIEW = mapSprite("token-tundra-preview", "TOKEN TUNDRA (preview)", TOKEN_TUNDRA_TILES, TUNDRA_GRID, TUNDRA_LEGEND);

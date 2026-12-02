@@ -172,7 +172,10 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E2e. (done 2026-12-01) Lab module 16 `forge-kv-cache` (incremental decoding equals full recompute; cache shapes; known-wrong versions). T5 reuses it for the speed-up measurement.
   - [x] E2f. (done 2026-12-01) Lab module 17 `forge-tiny-lm` (a tiny char/BPE LM on the Lore Corpus that must beat the n-gram baselines on validation; finite-difference checks on its loss).
   - [x] E2g. (done 2026-12-02) `tokens` lessons + deck (`scripts/gen-tokens.mjs`, computed natively), `tokenization-lm` Readiness skill.
-  - [ ] E2h. Region art: Token Tundra tileset + preview map, guardian sprite (96x96), two trainers with walks + portraits, `tundra` battle backdrop.
+  - [x] E2h. Region art, split into:
+    - [x] E2h1. (done 2026-12-02) Token Tundra tileset (`scripts/art/token-tundra.mjs`) and `TUNDRA_PREVIEW` map.
+    - [x] E2h2. (done 2026-12-02) Guardian sprite: Mergodon (96x96, a mastodon built of lettered ice blocks; adjacent blocks fuse into merged tokens).
+    - [x] E2h3. (done 2026-12-02) Two trainers (Sledder Merrow, Glossarist Ilka; 16x24 walks + 48x48 portraits) and the `theme: "tundra"` battle backdrop.
   - [ ] E2i. Tundra guardian fight (`/guardian/tundra`, badge, Readiness evidence).
   - [ ] E2j. Companion -> Foundation sprite (64x64 front/back, all animations) and evolution requirements (`forge-bpe`, `forge-sampling`, `forge-tiny-lm`).
 - [ ] E3. Pretrain Peaks (T3), with cost solvers
