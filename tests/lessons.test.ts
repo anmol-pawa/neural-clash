@@ -11,13 +11,14 @@ import nnDeck from "../content/decks/nn.json";
 import cnnDeck from "../content/decks/cnn.json";
 import seqDeck from "../content/decks/seq.json";
 import attentionDeck from "../content/decks/attention.json";
-import { LESSONS, PYTHON_LESSONS, NUMPY_LESSONS, LINALG_LESSONS, CALCULUS_LESSONS, PROBABILITY_LESSONS, CLASSIC_LESSONS, METRICS_LESSONS, NN_LESSONS, CNN_LESSONS, SEQ_LESSONS, ATTENTION_LESSONS, lessonById, lessonForTopic } from "../lib/lessons/lessons";
+import tokensDeck from "../content/decks/tokens.json";
+import { LESSONS, PYTHON_LESSONS, NUMPY_LESSONS, LINALG_LESSONS, CALCULUS_LESSONS, PROBABILITY_LESSONS, CLASSIC_LESSONS, METRICS_LESSONS, NN_LESSONS, CNN_LESSONS, SEQ_LESSONS, ATTENTION_LESSONS, TOKENS_LESSONS, lessonById, lessonForTopic } from "../lib/lessons/lessons";
 
 const python = process.env.PYTHON ?? "python3";
 
 describe("Python Port lessons", () => {
   it("covers every topic used by the Python deck, once", () => {
-    for (const [cards, lessons] of [[deck.cards, PYTHON_LESSONS], [numpyDeck.cards, NUMPY_LESSONS], [linalgDeck.cards, LINALG_LESSONS], [calculusDeck.cards, CALCULUS_LESSONS], [probabilityDeck.cards, PROBABILITY_LESSONS], [classicDeck.cards, CLASSIC_LESSONS], [metricsDeck.cards, METRICS_LESSONS], [nnDeck.cards, NN_LESSONS], [cnnDeck.cards, CNN_LESSONS], [seqDeck.cards, SEQ_LESSONS], [attentionDeck.cards, ATTENTION_LESSONS]] as const) {
+    for (const [cards, lessons] of [[deck.cards, PYTHON_LESSONS], [numpyDeck.cards, NUMPY_LESSONS], [linalgDeck.cards, LINALG_LESSONS], [calculusDeck.cards, CALCULUS_LESSONS], [probabilityDeck.cards, PROBABILITY_LESSONS], [classicDeck.cards, CLASSIC_LESSONS], [metricsDeck.cards, METRICS_LESSONS], [nnDeck.cards, NN_LESSONS], [cnnDeck.cards, CNN_LESSONS], [seqDeck.cards, SEQ_LESSONS], [attentionDeck.cards, ATTENTION_LESSONS], [tokensDeck.cards, TOKENS_LESSONS]] as const) {
       const topics = new Set(cards.map((c) => c.topic));
       for (const t of topics) expect(lessonForTopic(t), `no lesson for ${t}`).toBeDefined();
       const claimed = lessons.flatMap((l) => l.topics);
@@ -42,7 +43,7 @@ describe("Python Port lessons", () => {
   it("shows the real stdout of every code example (re-run natively)", () => {
     for (const l of LESSONS) for (const s of l.sections) {
       if (!s.code) { expect(s.output).toBeUndefined(); continue; }
-      const pre = NUMPY_LESSONS.includes(l) || LINALG_LESSONS.includes(l) || CALCULUS_LESSONS.includes(l) || PROBABILITY_LESSONS.includes(l) || CLASSIC_LESSONS.includes(l) || METRICS_LESSONS.includes(l) || NN_LESSONS.includes(l) || CNN_LESSONS.includes(l) || SEQ_LESSONS.includes(l) || ATTENTION_LESSONS.includes(l) ? "import numpy as np\n" : "";
+      const pre = NUMPY_LESSONS.includes(l) || LINALG_LESSONS.includes(l) || CALCULUS_LESSONS.includes(l) || PROBABILITY_LESSONS.includes(l) || CLASSIC_LESSONS.includes(l) || METRICS_LESSONS.includes(l) || NN_LESSONS.includes(l) || CNN_LESSONS.includes(l) || SEQ_LESSONS.includes(l) || ATTENTION_LESSONS.includes(l) || TOKENS_LESSONS.includes(l) ? "import numpy as np\n" : "";
       const out = execFileSync(python, ["-I", "-c", pre + s.code.join("\n")], { encoding: "utf8" }).trim();
       expect(s.output, `${l.id}: ${s.heading}`).toBe(out);
     }
@@ -58,5 +59,6 @@ describe("Python Port lessons", () => {
     execFileSync("node", ["scripts/gen-metrics.mjs", "--check"], { stdio: "pipe" });
     execFileSync("node", ["scripts/gen-nn.mjs", "--check"], { stdio: "pipe" });
     execFileSync("node", ["scripts/gen-attention.mjs", "--check"], { stdio: "pipe" });
+    execFileSync("node", ["scripts/gen-tokens.mjs", "--check"], { stdio: "pipe" });
   }, 180_000); // runs ~15 generators natively; ~50 s alone, slower when the whole suite shares the CPU
 });
