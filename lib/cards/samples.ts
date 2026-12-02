@@ -10,6 +10,7 @@ import deckCnn from "@/content/decks/cnn.json";
 import deckSeq from "@/content/decks/seq.json";
 import deckDrift from "@/content/decks/drift.json";
 import deckAttention from "@/content/decks/attention.json";
+import deckTokens from "@/content/decks/tokens.json";
 import deckStrategy from "@/content/decks/foundations-strategy.json";
 import { loadDeck } from "./loader";
 import { GENERATORS } from "./generators";
@@ -84,6 +85,8 @@ export const SEQ_DECK = loadDeck(deckSeq);
 export const DRIFT_DECK = loadDeck(deckDrift);
 /** Attention Atoll (CUR G1): softmax, scaled dot-product attention, masks, heads, positions, the pre-LN block and its cost. */
 export const ATTENTION_DECK = loadDeck(deckAttention);
+/** Token Tundra (CUR T2): subword units, BPE, token budgets, next-token training, perplexity, decoding and the KV cache. */
+export const TOKENS_DECK = loadDeck(deckTokens);
 
 /** A varied deck: hand-written cards plus solver-generated ones, shuffled by a seed. */
 export function demoDeck(seed: number): Card[] {

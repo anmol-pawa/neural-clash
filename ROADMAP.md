@@ -171,7 +171,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E2d. (done 2026-11-30) Lab module 15 `forge-sampling` (greedy, temperature, top-k, top-p, beam; distribution tests on fixed seeds, known-wrong versions).
   - [x] E2e. (done 2026-12-01) Lab module 16 `forge-kv-cache` (incremental decoding equals full recompute; cache shapes; known-wrong versions). T5 reuses it for the speed-up measurement.
   - [x] E2f. (done 2026-12-01) Lab module 17 `forge-tiny-lm` (a tiny char/BPE LM on the Lore Corpus that must beat the n-gram baselines on validation; finite-difference checks on its loss).
-  - [ ] E2g. `tokens` lessons + deck (`scripts/gen-tokens.mjs`, computed natively), `tokenization-lm` Readiness skill.
+  - [x] E2g. (done 2026-12-02) `tokens` lessons + deck (`scripts/gen-tokens.mjs`, computed natively), `tokenization-lm` Readiness skill.
   - [ ] E2h. Region art: Token Tundra tileset + preview map, guardian sprite (96x96), two trainers with walks + portraits, `tundra` battle backdrop.
   - [ ] E2i. Tundra guardian fight (`/guardian/tundra`, badge, Readiness evidence).
   - [ ] E2j. Companion -> Foundation sprite (64x64 front/back, all animations) and evolution requirements (`forge-bpe`, `forge-sampling`, `forge-tiny-lm`).
