@@ -93,6 +93,32 @@ describe("evolutionState", () => {
     expect(FORMS[4]!.sprite).toBe("neuron-pup-transformer");
   });
 
+  it("reaches Foundation only after the three Tundra Labs, unassisted, and then is fully evolved", () => {
+    const tundra = ["forge-bpe", "forge-sampling", "forge-tiny-lm"];
+    const before = ["linear-gd", "forge-value", "forge-mlp", "forge-conv", "forge-rnn", "forge-embed-pos", "forge-attention", "forge-block"];
+    const all = new Set([...before, ...tundra]);
+    const labs: Record<string, { passed: boolean; assisted: boolean }> = Object.fromEntries(before.map((id) => [id, pass]));
+    expect(FORMS[5]!.requires).toEqual(tundra);
+    expect(heroBackSpriteId({ ...labs, "forge-bpe": pass, "forge-sampling": pass }, all)).toBe("neuron-pup-transformer-back");
+    expect(heroBackSpriteId({ ...labs, "forge-bpe": pass, "forge-sampling": pass, "forge-tiny-lm": { passed: true, assisted: true } }, all)).toBe("neuron-pup-transformer-back");
+    // ordered: the Tundra Labs alone do not skip the Transformer
+    expect(heroBackSpriteId({ ...labs, "forge-block": { passed: false, assisted: false }, "forge-bpe": pass, "forge-sampling": pass, "forge-tiny-lm": pass }, all)).toBe("neuron-pup-recurrent-back");
+    const done = { ...labs, "forge-bpe": pass, "forge-sampling": pass, "forge-tiny-lm": pass };
+    expect(heroBackSpriteId(done, all)).toBe("neuron-pup-foundation-back");
+    const s = evolutionState(done, all);
+    expect(s.current).toBe(FORMS.length - 1);
+    expect(s.next).toBeNull();
+    expect(s.nextProgress).toBe(1);
+    expect(FORMS[5]!.sprite).toBe("neuron-pup-foundation");
+  });
+
+  it("every form has art, and no form names a legacy Lab id", () => {
+    for (const f of FORMS) {
+      expect(f.sprite, f.id).not.toBeNull();
+      for (const r of f.requires) expect(["tokenizer", "tiny-lm", "sampling"]).not.toContain(r);
+    }
+  });
+
   it("every requirement of a form with art names a Lab that ships, and its sprites exist", () => {
     const ids = new Set(LABS.map((l) => l.id));
     for (const f of FORMS.filter((x) => x.sprite)) {

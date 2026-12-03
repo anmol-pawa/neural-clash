@@ -66,6 +66,11 @@ export default function Companion() {
           Next: <strong>{state.next.form.name}</strong> ({Math.round(state.nextProgress * 100)}% of its Labs done).
         </p>
       )}
+      {!state.next && cur && (
+        <p className="text-sm text-emerald-300" data-testid="companion-final">
+          Fully evolved: every part of a tiny language model, from tokenizer to sampler, is code you wrote.
+        </p>
+      )}
       <ol className="grid gap-3" aria-label="Evolution ladder">
         {state.forms.map((s, i) => (
           <li key={s.form.id} data-testid={`form-${s.form.id}`} data-reached={s.reached} className={`panel flex items-center gap-3 p-3 ${s.reached ? "" : "opacity-80"}`}>
@@ -85,7 +90,7 @@ export default function Companion() {
           </li>
         ))}
       </ol>
-      <p className="text-xs text-white/50">Assisted passes (hints, revealed answers, reference toggle) never evolve your Pup. Art for the later forms is still to come.</p>
+      <p className="text-xs text-white/50">Assisted passes (hints, revealed answers, reference toggle) never evolve your Pup.</p>
     </main>
   );
 }
