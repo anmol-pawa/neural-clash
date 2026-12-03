@@ -81,6 +81,24 @@ for (const [name, ctxOpts] of [["desktop", { viewport: { width: 1280, height: 90
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(shots, `companion-${name}-transformer.png`) });
   await overflow("transformer");
+
+  // the three Tundra Labs: the pup reaches its final Foundation form
+  await page.evaluate(async () => {
+    const ids = ["forge-bpe", "forge-sampling", "forge-tiny-lm"];
+    const db = await new Promise((res, rej) => { const r = indexedDB.open("neural-clash-save", 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const cur = await new Promise((res) => { const r = db.transaction("save", "readonly").objectStore("save").get("current"); r.onsuccess = () => res(r.result); });
+    for (const id of ids) cur.labs[id] = { passed: true, assisted: false };
+    await new Promise((res) => { const t = db.transaction("save", "readwrite"); t.objectStore("save").put(cur, "current"); t.oncomplete = res; });
+  });
+  await page.goto(`${origin}${BASE}/companion/`);
+  await page.getByTestId("companion-form").waitFor();
+  check((await page.getByTestId("form-foundation").getAttribute("data-reached")) === "true", `${name}: Tundra Labs unlock Foundation`);
+  check(/Foundation/.test(await page.getByTestId("companion-form").textContent()), `${name}: current form is Foundation`);
+  check(await page.getByTestId("companion-final").isVisible(), `${name}: fully-evolved note shown`);
+  await page.getByTestId("form-foundation").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: join(shots, `companion-${name}-foundation.png`) });
+  await overflow("foundation");
   check(errors.length === 0, `${name}: no console errors${errors.length ? ` (${errors[0]})` : ""}`);
   await ctx.close();
 }
