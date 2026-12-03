@@ -32,6 +32,7 @@ const BOSSES = [
   { slug: "rapids", name: "Loopwyrm", lab: "forge-rnn", badge: "Unrolled Badge" },
   { slug: "drift", name: "Drift", lab: "forge-rnn", badge: "Steady Course Badge" },
   { slug: "atoll", name: "Heedray", lab: "forge-attention", badge: "Softmax Badge" },
+  { slug: "tundra", name: "Mergodon", lab: "forge-bpe", badge: "Merge Badge" },
 ];
 
 const browser = await chromium.launch();

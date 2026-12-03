@@ -76,11 +76,13 @@ describe("tokenization-lm Readiness skill", () => {
     for (const id of labs) expect(labIds.has(id)).toBe(true);
     expect(skill.evidence.some((e) => e.kind === "deck" && e.id === "tokens")).toBe(true);
   });
-  it("scores Lab passes and stays below full until the guardian exists", () => {
+  it("scores Lab passes, then the Token Tundra guardian clear, with every evidence item available", () => {
     const labIds = new Set(LABS.map((l) => l.id));
     const labs = Object.fromEntries(["forge-bpe", "forge-sampling", "forge-kv-cache", "forge-tiny-lm"].map((id) => [id, { passed: true, assisted: false }]));
-    const r = scoreSkill(skill, { labIds, labs, decks: { tokens: TOKENS_DECK.cards.map((c) => c.id) }, srs: {}, cleared: [], journalRuns: 0, now: 0 });
+    const input = { labIds, labs, decks: { tokens: TOKENS_DECK.cards.map((c) => c.id) }, srs: {}, cleared: [] as string[], journalRuns: 0, now: 0 };
+    const r = scoreSkill(skill, input);
     expect(r.score).toBeCloseTo(4 / 6, 6);
-    expect(r.coverage).toBeCloseTo(5 / 6, 6);
+    expect(r.coverage).toBeCloseTo(1, 6);
+    expect(scoreSkill(skill, { ...input, cleared: ["guardian:token-tundra"] }).score).toBeCloseTo(5 / 6, 6);
   });
 });

@@ -36,6 +36,7 @@ export default function Home() {
         <Link href="/guardian/rapids" className="px-btn px-4 py-2 text-center">Loopwyrm (guardian)</Link>
         <Link href="/guardian/drift" className="px-btn px-4 py-2 text-center">Drift (boss)</Link>
         <Link href="/guardian/atoll" className="px-btn px-4 py-2 text-center">Heedray (guardian)</Link>
+        <Link href="/guardian/tundra" className="px-btn px-4 py-2 text-center">Mergodon (guardian)</Link>
         <AudioControls />
         <p className="text-xs text-white/50">The Python Port opens soon. Work in progress.</p>
       </div>

@@ -9,7 +9,7 @@ import EditorWorkbench from "@/components/EditorWorkbench";
 import { RevealFight } from "@/components/Train";
 import { drawBattle, STAGE_H, STAGE_W, type StageFx, type StageOpts } from "@/game/render/battle";
 import { spriteById } from "@/game/sprites/roster";
-import { CALCULUS_DECK, CLASSIC_DECK, CNN_DECK, LINALG_DECK, METRICS_DECK, NN_DECK, PROBABILITY_DECK, DRIFT_DECK, ATTENTION_DECK, PYTHON_DECK, SEQ_DECK } from "@/lib/cards/samples";
+import { CALCULUS_DECK, CLASSIC_DECK, CNN_DECK, LINALG_DECK, METRICS_DECK, NN_DECK, PROBABILITY_DECK, DRIFT_DECK, ATTENTION_DECK, PYTHON_DECK, SEQ_DECK, TOKENS_DECK } from "@/lib/cards/samples";
 import { PYTHON_GUARDIAN, type GuardianDef } from "@/lib/guardian/defs";
 import { shuffle, rng } from "@/lib/cards/rng";
 import type { Response } from "@/lib/cards/types";
@@ -23,7 +23,7 @@ import { getSaveManager, useSave } from "@/lib/save/react";
 
 /** Large (96px) foe: sits higher on its platform and moves its bar to the foot of the stage. */
 const stageOpts = (def: GuardianDef): StageOpts => ({ theme: def.theme, foeLabel: def.name.toUpperCase(), foeAt: { x: 128, y: 8 }, foePlatform: { cx: 176, cy: 100 }, foeBarAt: { x: 148, y: 108 } });
-const deckFor = (def: GuardianDef) => (def.id === "guardian:attention-atoll" ? ATTENTION_DECK : def.id === "guardian:drift" ? DRIFT_DECK : def.id === "guardian:vector-vale" ? LINALG_DECK : def.id === "guardian:gradient-gorge" ? CALCULUS_DECK : def.id === "guardian:probability-peaks" ? PROBABILITY_DECK : def.id === "guardian:classic-grove" ? CLASSIC_DECK : def.theme === "market" ? METRICS_DECK : def.theme === "nest" ? NN_DECK : def.theme === "caverns" ? CNN_DECK : def.theme === "rapids" ? SEQ_DECK : PYTHON_DECK);
+const deckFor = (def: GuardianDef) => (def.id === "guardian:token-tundra" ? TOKENS_DECK : def.id === "guardian:attention-atoll" ? ATTENTION_DECK : def.id === "guardian:drift" ? DRIFT_DECK : def.id === "guardian:vector-vale" ? LINALG_DECK : def.id === "guardian:gradient-gorge" ? CALCULUS_DECK : def.id === "guardian:probability-peaks" ? PROBABILITY_DECK : def.id === "guardian:classic-grove" ? CLASSIC_DECK : def.theme === "market" ? METRICS_DECK : def.theme === "nest" ? NN_DECK : def.theme === "caverns" ? CNN_DECK : def.theme === "rapids" ? SEQ_DECK : PYTHON_DECK);
 const freshFx = (): StageFx => ({ t: 0, attackAt: -1, hurtAt: -1, foeHitAt: -1, foeHp: 1, playerHp: 1, foeDown: false, playerDown: false, shake: 0, floaters: [] });
 
 /** The Warden's remaining resolve: each of the three trials removes a third of its bar. */
@@ -229,7 +229,7 @@ export default function Guardian({ def = PYTHON_GUARDIAN }: { def?: GuardianDef 
       {state.phase === "won" && (
         <section className="mx-auto w-full max-w-2xl grid gap-2 rounded border-2 border-amber-300 bg-amber-300/10 p-3" aria-label="Victory" data-testid="guardian-won">
           <h2 className="font-display text-xl text-amber-200">{def.badge} earned!</h2>
-          <p className="text-sm text-slate-200">You read it, wrote it, and built something that generalises. {def.region} is open.</p>
+          <p className="text-sm text-slate-200">You read it, wrote it, and built something that generalises. {def.region.charAt(0).toUpperCase() + def.region.slice(1)} is open.</p>
           <div className="flex flex-wrap gap-2"><Link href="/" className={primary}>Back to title</Link><button className="min-h-11 rounded border-2 border-indigo-300/40 px-4 py-2 text-sm" onClick={restart}>Rematch for practice</button></div>
         </section>
       )}
