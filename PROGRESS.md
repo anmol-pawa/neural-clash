@@ -1057,3 +1057,14 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors), typecheck, test (59 files, 962 pass), content:verify (all ok), build, build:pages. Playwright at desktop and iPhone 14 on `/battle/?theme=tundra` and `/dev/sprites` showed no overflow and no console errors. I looked at the screenshots and fixed two problems before committing. First, the token row sat behind the opponent sprite, so it moved to a left-side ice shelf. Second, two pines in the preview map had misaligned top and trunk tiles.
 - Known gaps: the guardian fight, badge and Readiness evidence are E2i. The tundra overworld is a preview map only; no region has a playable overworld yet.
 - Next: E2i (Tundra guardian fight `/guardian/tundra`).
+
+## 2026-12-03: E2i Mergodon guardian fight (`/guardian/tundra`)
+
+- `TUNDRA_GUARDIAN` in `lib/guardian/defs.ts`: Mergodon (`guardian:token-tundra`), Merge Badge, tundra backdrop. Trial 1 is the `tokens` deck, trial 2 is Lab `forge-bpe` (the guardian's BPE-merge theme), and trial 3 is the hidden-set fight. Route `app/guardian/tundra/page.tsx`, a title-screen link, and `deckFor` in `components/Guardian.tsx` maps it to `TOKENS_DECK`.
+- Readiness: the `tokenization-lm` skill's planned "Token Tundra guardian" item is now real evidence (`guardian:token-tundra`). The test checks full coverage and that clearing the guardian raises the score from 4/6 to 5/6.
+- Fix: the badge banner printed "the Token Tundra is open." with a lowercase first word, for every guardian. The region name is now capitalised there.
+- Tests: Mergodon deck/Lab/badge flow in `tests/guardian.test.ts`, a 96x96 sprite-registry check, and a tundra entry in `scripts/smoke-guardian-nest.mjs`.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors), typecheck, test (964 pass), content:verify (all ok), build, build:pages. `node scripts/smoke-guardian-nest.mjs` passed for all six bosses at desktop and iPhone 14, covering the deck card, the reference passing the Write trial, the badge being awarded and persisted, no overflow and no console errors. I looked at the screenshots: the tundra backdrop with Mergodon and a BPE predict card on desktop, and the iPhone won screen with Mergodon fading and the Merge Badge banner. All text was readable.
+- CI/Pages: Actions quota note expired (2026-11-01); checked runs after push (see summary).
+- Known gaps: the tundra overworld is still a preview map.
+- Next: E2j (Companion -> Foundation sprite and evolution requirements).

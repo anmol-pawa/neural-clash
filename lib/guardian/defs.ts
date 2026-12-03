@@ -183,7 +183,21 @@ export const ATOLL_GUARDIAN: GuardianDef = {
   lessonsHref: "/learn",
 };
 
-export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN];
+export const TUNDRA_GUARDIAN: GuardianDef = {
+  id: "guardian:token-tundra",
+  slug: "tundra",
+  name: "Mergodon",
+  badge: "Merge Badge",
+  region: "the Token Tundra",
+  spriteId: "mergodon",
+  labId: "forge-bpe",
+  theme: "tundra",
+  deckLabel: "tokens and language modelling",
+  trials: { read: "you can count tokens, trace a BPE merge and read a decoding knob", write: "train BPE merges that encode and decode losslessly", generalise: "keep the tokenizer right on text it has never seen" },
+  lessonsHref: "/learn",
+};
+
+export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN];
 
 export const guardianHref = (g: GuardianDef) => (g.slug ? `/guardian/${g.slug}` : "/guardian");
 
