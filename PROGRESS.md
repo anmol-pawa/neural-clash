@@ -1078,3 +1078,21 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors), typecheck, test (all pass; `py.core` after build stages Pyodide), content:verify, build, build:pages. `smoke:companion` at desktop and iPhone 14: all checks pass, no overflow, no console errors. Screenshots viewed: the evolution ladder shows all six forms unlocked with the Foundation sprite (crown, token ear tips, belly readout) and the three Forge Labs ticked; iPhone layout readable.
 - Known gaps: the belly readout is 1-2 px per bar, so it reads at 2x and above (battle and companion views), not at 1x. No playable overworld exists yet for any region.
 - Next: E3 (Pretrain Peaks, T3), split into run-sized boxes first.
+
+## 2026-12-04: E3a Pretraining solvers (`lib/solvers/pretrain.ts`)
+
+- Split E3 (Pretrain Peaks) into E3a-E3f: solvers, Lab 18 `forge-moe`, Lab 19 `forge-data-pipeline`, lessons + deck + Readiness skill, region art, guardian fight.
+- `lib/solvers/pretrain.ts` (exported as `solvers.pretrain`):
+  - Compute: `trainingFlops6ND`, plus an exact count consistent with Forge 13 / `transformer.ts`. `forwardFlopsPerToken` = 2 x matmul params + 4 L T d; training is 3x forward. `gpuHours`, `wallClockDays`, `trainingCost` and `measuredMfu` take hardware speed and price as parameters, so no hardware or price facts are baked in.
+  - Scaling laws: `parametricLoss` with the Hoffmann et al. 2022 fit and the Besiroglu et al. 2024 replication refit (constants web-checked December 2026). Also the closed-form `computeOptimal` (N* = G (C/6)^(b/(a+b))) and `ratioRule` (20 tokens per parameter).
+  - Memory and parallelism: mixed-precision Adam at 16 bytes per parameter, `zeroBytesPerGpu` for ZeRO stages 0-3, `pipelineBubble` (p-1)/(m+p-1), `ringAllReduceBytes` 2(n-1)/n, and `checkpointMemory` / `bestCheckpointSegments` with the 4/3 recompute factor.
+  - Number formats: `roundToFormat` (ties to even, subnormals, overflow to infinity) for FP16, BF16 and FP8 E5M2, plus `maxFinite`, `epsilon` and `smallestSubnormal`. E4M3 is not modelled and the code says why.
+  - MoE: total vs active parameters, expert capacity, dropped tokens, and the Switch-style balance loss.
+  - Data: shingles, Jaccard, the LSH candidate probability and threshold, `mixtureWeights` (size^alpha) and `epochsPerSource`.
+- `tests/pretrain-solvers.test.ts` has 22 tests with independent checks:
+  - Native numpy cross-checks: the closed-form optimum against a native numpy log-grid search at four budgets for both fits; FP16 rounding against `np.float16` on 413 values (subnormal, tie and overflow cases); BF16 against the float32 round-to-nearest-even bit trick.
+  - TS simulations: a GPipe schedule simulation for the pipeline bubble; a ring all-reduce simulation that checks both the summed result and the bytes sent; a seeded MinHash simulation for the LSH S-curve.
+  - Computed finding for the lessons: at Chinchilla's budget (5.88e23 FLOPs), the 2022 fit's optimum is about 41B params at about 59 tokens/param. The 2024 refit gives about 73B at about 18 tokens/param. This agrees with the replication's point and is now asserted by a test.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors), typecheck, test (61 files, 1004 pass after build stages Pyodide), content:verify (all ok), build, build:pages. Pure logic only, no UI change, so no screenshots this run.
+- Coverage check: Phase F is the curriculum's own "applied-AI interview core" (RAG, evals, agents) and is still thin: only the retrieval metrics in `evalMetrics.ts` exist. The Code Dojo has 9 problems. Act II finishes in three more boxes (E3-E5), so the order stays as it is. If Phase F has not started by mid-December, it should be pulled ahead of E5.
+- Next: E3b (Lab module 18 `forge-moe`).

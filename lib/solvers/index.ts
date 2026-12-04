@@ -13,3 +13,4 @@ export * as transformer from "./transformer";
 export * as bpe from "./bpe";
 export * as decoding from "./decoding";
 export * as kvcache from "./kvcache";
+export * as pretrain from "./pretrain";
