@@ -180,7 +180,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E2j. (done 2026-12-03) Companion -> Foundation sprite (64x64 front/back, all animations) and evolution requirements (`forge-bpe`, `forge-sampling`, `forge-tiny-lm`).
 - [ ] E3. Pretrain Peaks (T3), with cost solvers (split below)
   - [x] E3a. (done 2026-12-04) Pretraining solvers (`lib/solvers/pretrain.ts`): training FLOPs (6ND and the exact per-token count from `transformer.ts`), GPU-hours/days/cost (illustrative), Chinchilla parametric loss (Hoffmann 2022 and the 2024 replication fits) with closed-form compute-optimal N and D, mixed-precision memory and ZeRO stages, pipeline bubble, ring all-reduce traffic, fp16/bf16 rounding, MoE total vs active params, capacity and Switch-style balance loss, MinHash/LSH probabilities, mixture weights, checkpoint segments; tests incl. native numpy cross-checks.
-  - [ ] E3b. Lab module 18 `forge-moe` (top-k router, renormalised gates, capacity drop, load-balance loss; finite-difference checks on the differentiable parts, known-wrong versions).
+  - [x] E3b. (done 2026-12-04) Lab module 18 `forge-moe` (top-k router, renormalised gates, capacity drop, load-balance loss; finite-difference checks on the differentiable parts, known-wrong versions).
   - [ ] E3c. Lab module 19 `forge-data-pipeline` (exact + MinHash near-dup dedup, a heuristic quality filter, temperature mixture sampling; known-wrong versions).
   - [ ] E3d. `pretrain` lessons + deck (`scripts/gen-pretrain.mjs`, computed natively, solver-checked), `pretraining-scale` Readiness skill.
   - [ ] E3e. Region art: Pretrain Peaks tileset + preview map, a 96x96 guardian, two trainers + portraits, `theme: "peaks-pretrain"` backdrop.

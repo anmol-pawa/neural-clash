@@ -22,6 +22,12 @@ function Lesson({ text }: { text: string }) {
       {paras.map((p, i) =>
         p.startsWith("## ") ? (
           <h2 key={i} className="font-display text-lg text-white">{p.slice(3).split("\n")[0]}</h2>
+        ) : /^- /.test(p) ? (
+          <ul key={i} className="ml-5 grid list-disc gap-1">
+            {p.split(/\n(?=- )/).map((item, j) => (
+              <li key={j}><Rich text={item.slice(2).replace(/\n\s*/g, " ")} /></li>
+            ))}
+          </ul>
         ) : (
           <p key={i}><Rich text={p.replace(/\n/g, " ")} /></p>
         ),
