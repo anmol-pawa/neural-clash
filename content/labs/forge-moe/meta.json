@@ -1,0 +1,43 @@
+{
+  "id": "forge-moe",
+  "title": "Forge 18: A mixture-of-experts layer (router, top-k, capacity, load balancing)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "softmax_rows",
+    "top_k_route",
+    "expert_capacity",
+    "dispatch",
+    "balance_loss",
+    "MoELayer"
+  ],
+  "wrong": {
+    "softmax_unstable.py": "router softmax without the max shift: logits in the thousands overflow exp and the probabilities become nan",
+    "top_k_ties_high.py": "equal router probabilities go to the higher expert id instead of the lower one",
+    "top_k_no_bounds_check.py": "accepts k = 0 or k larger than the number of experts instead of raising ValueError",
+    "gates_ignore_renormalise.py": "never renormalises the chosen probabilities, so the gates of a top-2 token sum to less than 1",
+    "gates_softmax_of_probs.py": "renormalises with a softmax over the chosen probabilities (exp of probabilities) instead of dividing by their sum",
+    "capacity_floor.py": "rounds the capacity down, so 2.5 slots become 2 and extra tokens are dropped",
+    "capacity_ignores_k.py": "leaves k out of the capacity, so top-2 routing gets half the slots it needs",
+    "dispatch_token_major.py": "fills slots token by token, so an early token's second choice can take the slot a later token needed for its first choice",
+    "dispatch_never_drops.py": "ignores the capacity: every assignment is kept, so the layer's memory and compute are unbounded",
+    "balance_uses_kept_choices.py": "the layer's balance loss counts only assignments that survived the capacity drop, hiding how unbalanced the router really is",
+    "balance_no_expert_factor.py": "leaves out the n_experts factor, so uniform routing scores 1 / n_experts and the loss scale changes with the expert count",
+    "router_grad_skips_softmax_jacobian.py": "with unrenormalised gates, treats dL/dgate as dL/dlogit, skipping the softmax Jacobian",
+    "renormalised_grad_uses_full_softmax.py": "with renormalised gates, back-propagates through the full softmax instead of the softmax over the k chosen logits",
+    "balance_grad_missing.py": "adds the balance loss to the value but not to the gradient, so the router never learns to spread tokens",
+    "balance_grad_no_softmax_jacobian.py": "adds the balance-loss gradient straight to the logits without the softmax Jacobian",
+    "expert_grad_ignores_gate.py": "back-propagates into the expert without multiplying by its gate",
+    "expert_grad_no_tanh_derivative.py": "forgets the tanh derivative (1 - a^2) inside the expert",
+    "forward_keeps_dropped.py": "forward adds the output of dropped assignments, so capacity has no effect on the result",
+    "grads_flow_through_dropped.py": "loss_and_grads loops over every assignment, dropped ones included, so its loss and gradients describe a layer with no capacity limit",
+    "x_grad_misses_router_path.py": "the input gradient comes only from the experts and misses the path through the router logits"
+  },
+  "hints": [
+    "softmax_rows is the stable row softmax you have written before. top_k_route: np.argsort(-probs, axis=1, kind=\"stable\")[:, :k] ranks most-likely first with ties to the lower id; np.take_along_axis picks the gates; divide by their row sum when renormalise is on.",
+    "expert_capacity is one line with math.ceil. dispatch needs a per-expert counter: loop over choices j first and tokens t second, keep the assignment if the counter is below capacity, then increment it.",
+    "balance_loss: f = np.bincount(idx.ravel(), minlength=n_experts) / idx.size and P = probs.mean(axis=0). forward: for each expert, rows, slots = np.nonzero((idx == e) & keep), run the expert on x[rows] and add gates[rows, slots][:, None] * h into y.",
+    "Backward through one expert: dh = gate * dy; dW2 = a.T @ dh; du = (dh @ W2[e].T) * (1 - a**2); dW1 = x.T @ du; dx += du @ W1[e].T. The gate's own gradient is the dot product dy_t . h.",
+    "Gates to logits: renormalised gates are a softmax over the k chosen logits, so dz on those columns is g * (dg - sum(g * dg)) and 0 elsewhere. Unrenormalised gates are probabilities: scatter dg into a full row b and use p * (b - sum(p * b)). The balance loss adds c_i = alpha * E * f_i / N per row through the same p * (c - sum(p * c)). Finally dWr = x.T @ dz and dx += dz @ Wr.T."
+  ]
+}
