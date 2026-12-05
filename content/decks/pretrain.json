@@ -1,0 +1,768 @@
+{
+  "id": "pretrain",
+  "title": "Pretrain Peaks: data, scaling, compute, precision, parallelism and experts",
+  "cards": [
+    {
+      "id": "pt-flops-6nd",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-compute",
+      "prompt": "What does this print? (Training FLOPs for a 7B-parameter model on 1.4 trillion tokens with the standard estimate.)",
+      "code": [
+        "N, D = 7e9, 1.4e12",
+        "print(f'{6 * N * D:.3g}')"
+      ],
+      "choices": [
+        "1.96e+22",
+        "5.88e+22",
+        "3.92e+22",
+        "9.8e+21"
+      ],
+      "answer": 1,
+      "explanation": "Each token costs about 2 FLOPs per parameter in the forward pass (one multiply and one add per weight) and about 4 in the backward pass (gradients for the activations and for the weights), so 6ND = 5.88e22. 2ND is the forward pass alone, which is also the rough cost of generating one token at inference time."
+    },
+    {
+      "id": "pt-gpu-hours",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-compute",
+      "prompt": "What does this print? (GPU-hours to deliver 5.88e22 FLOPs on accelerators with an illustrative peak of 1e15 FLOP/s each, running at 40% model FLOPs utilisation.)",
+      "code": [
+        "flops, peak, mfu = 5.88e22, 1e15, 0.4",
+        "print(round(flops / (peak * mfu) / 3600))"
+      ],
+      "choices": [
+        "40833",
+        "16333",
+        "102083",
+        "2450000"
+      ],
+      "answer": 0,
+      "explanation": "Useful throughput is peak x MFU = 4e14 FLOP/s per GPU, so the run needs 5.88e22 / 4e14 = 1.47e8 GPU-seconds, or 40,833 GPU-hours. Forgetting MFU (16,333) assumes the hardware never waits on memory or communication; real large runs often reach well under half of peak."
+    },
+    {
+      "id": "pt-wallclock",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-compute",
+      "prompt": "What does this print? (Wall-clock days for 40,833 GPU-hours spread over 256 GPUs, rounded to 2 places.)",
+      "code": [
+        "print(round(40833 / 256 / 24, 2))"
+      ],
+      "choices": [
+        "159.5",
+        "0.28",
+        "1701.38",
+        "6.65"
+      ],
+      "answer": 3,
+      "explanation": "40,833 / 256 = 159.5 hours per GPU, which is 6.65 days. This assumes perfect scaling to 256 GPUs; the MFU already has to absorb communication and pipeline bubbles, and restarts after failures add more time on top."
+    },
+    {
+      "id": "pt-mfu",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-compute",
+      "prompt": "What does this print? (Measured MFU: a 7B model trains at 600,000 tokens per second on 64 GPUs, each with an illustrative peak of 1e15 FLOP/s. Rounded to 3 places.)",
+      "code": [
+        "tok_s, N, gpus, peak = 6e5, 7e9, 64, 1e15",
+        "print(round(tok_s * 6 * N / (gpus * peak), 3))"
+      ],
+      "choices": [
+        "0.131",
+        "0.263",
+        "0.394",
+        "25.2"
+      ],
+      "answer": 2,
+      "explanation": "Useful FLOP/s is tokens/s x 6N = 2.52e16, and the cluster's peak is 64 x 1e15 = 6.4e16, so MFU = 0.394. MFU counts only the model's own FLOPs, so recomputation for activation checkpointing does not raise it; that is what makes it comparable across set-ups. Using 2N (0.131) measures the forward pass only."
+    },
+    {
+      "id": "pt-ratio-rule",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-scaling",
+      "prompt": "What does this print? (The 20-tokens-per-parameter rule of thumb applied to a budget of 5.88e23 FLOPs: parameters in billions and tokens in trillions.)",
+      "code": [
+        "C = 5.88e23",
+        "N = (C / (6 * 20)) ** 0.5",
+        "print(round(N / 1e9, 1), round(20 * N / 1e12, 2))"
+      ],
+      "choices": [
+        "7.0 14.0",
+        "70.0 1.4",
+        "125.0 0.78",
+        "17.5 5.6"
+      ],
+      "answer": 1,
+      "explanation": "With C = 6ND and D = 20N, C = 120 N^2, so N = sqrt(C / 120) = 70B and D = 1.4T. Both grow as the square root of compute: 4x the budget means 2x the parameters and 2x the tokens, not 4x the parameters."
+    },
+    {
+      "id": "pt-loss-compare",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-scaling",
+      "prompt": "What does this print? (The Hoffmann et al. 2022 parametric loss for 70B parameters on 1.4T tokens and for 280B parameters on 300B tokens. Both budgets are similar in FLOPs. Rounded to 3 places.)",
+      "code": [
+        "E, A, B, a, b = 1.6934, 406.4, 410.7, 0.3392, 0.2849",
+        "def loss(N, D):",
+        "    return E + A / N ** a + B / D ** b",
+        "print(round(loss(70e9, 1.4e12), 3), round(loss(280e9, 300e9), 3))"
+      ],
+      "choices": [
+        "1.921 1.967",
+        "1.967 1.921",
+        "1.921 1.921",
+        "2.104 1.694"
+      ],
+      "answer": 0,
+      "explanation": "The smaller model trained on more data reaches the lower loss (1.921 vs 1.967) for a similar budget (5.9e23 vs 5.0e23 FLOPs). This is the central finding behind compute-optimal training: many earlier large models were under-trained for their size. The loss can never go below E = 1.693 in this fit, the irreducible part."
+    },
+    {
+      "id": "pt-compute-optimal",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-scaling",
+      "prompt": "What does this print? (The closed-form compute-optimal model size under the Hoffmann 2022 fit at 5.88e23 FLOPs: parameters in billions, then tokens per parameter, both rounded.)",
+      "code": [
+        "A, B, a, b = 406.4, 410.7, 0.3392, 0.2849",
+        "C = 5.88e23",
+        "G = (a * A / (b * B)) ** (1 / (a + b))",
+        "N = G * (C / 6) ** (b / (a + b))",
+        "print(round(N / 1e9), round(C / 6 / N / N))"
+      ],
+      "choices": [
+        "70 20",
+        "7 200",
+        "280 1",
+        "41 59"
+      ],
+      "answer": 3,
+      "explanation": "Minimising A/N^a + B/D^b subject to 6ND = C gives N* = G (C/6)^(b/(a+b)): about 41B parameters at about 59 tokens per parameter, not the famous 70B at 20. The 2024 replication's refit of the same data gives about 18 tokens per parameter instead. The fitted constants matter, so treat 20 tokens per parameter as a rule of thumb, not a law."
+    },
+    {
+      "id": "pt-fp16-range",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-precision",
+      "prompt": "What does this print? (Casting 70,000 to fp16, and the largest finite fp16 value.)",
+      "code": [
+        "import warnings",
+        "warnings.simplefilter('ignore')",
+        "print(np.float16(70000.0), float(np.finfo(np.float16).max))"
+      ],
+      "choices": [
+        "70000.0 65504.0",
+        "65504.0 65504.0",
+        "inf 65504.0",
+        "nan 65535.0"
+      ],
+      "answer": 2,
+      "explanation": "fp16 has 5 exponent bits, so its largest finite value is 65,504 and 70,000 overflows to inf. One inf in a loss or an activation turns the next update into nan. bf16 has the same 8 exponent bits as fp32 (max about 3.4e38), which is the main reason it replaced fp16 for training."
+    },
+    {
+      "id": "pt-fp16-underflow",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-precision",
+      "prompt": "What does this print? (A gradient of 1e-8 cast to fp16 directly, and the same gradient scaled by 1024 before the cast and unscaled in float64 after.)",
+      "code": [
+        "g = 1e-8",
+        "print(float(np.float16(g)), f'{float(np.float16(g * 1024)) / 1024:.3g}')"
+      ],
+      "choices": [
+        "1e-08 1e-08",
+        "0.0 1e-08",
+        "0.0 0.0",
+        "6e-08 1e-08"
+      ],
+      "answer": 1,
+      "explanation": "The smallest positive fp16 value is about 6e-8, so 1e-8 rounds to 0 and the update is lost. Multiplying the loss by a scale factor (here 1024) shifts every gradient into fp16's range; the optimizer divides it back out in fp32. Dynamic loss scaling halves the factor whenever an inf appears and slowly raises it otherwise."
+    },
+    {
+      "id": "pt-fp16-accum",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-precision",
+      "prompt": "What does this print? (Adding 0.01 ten thousand times into an fp16 accumulator.)",
+      "code": [
+        "acc = np.float16(0)",
+        "for _ in range(10000):",
+        "    acc += np.float16(0.01)",
+        "print(acc)"
+      ],
+      "choices": [
+        "32.0",
+        "100.0",
+        "99.94",
+        "inf"
+      ],
+      "answer": 0,
+      "explanation": "The sum stalls at 32.0. Between 32 and 64 adjacent fp16 values are 0.03125 apart, so adding 0.01 rounds back to the same number every time. This is why mixed precision keeps an fp32 master copy of the weights and accumulates matmul sums in fp32: many small updates must not vanish against a large total."
+    },
+    {
+      "id": "pt-adam-bytes",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-parallel",
+      "prompt": "What does this print? (GB of model state for a 7B model trained with mixed-precision Adam: 2-byte weights, 2-byte gradients and 12 bytes of fp32 master weights, m and v per parameter.)",
+      "code": [
+        "N = 7e9",
+        "print(N * (2 + 2 + 12) / 1e9)"
+      ],
+      "choices": [
+        "14.0",
+        "28.0",
+        "56.0",
+        "112.0"
+      ],
+      "answer": 3,
+      "explanation": "16 bytes per parameter gives 112 GB before a single activation is stored, far more than the 14 GB the fp16 weights alone need. The optimizer state is three quarters of it, which is exactly what ZeRO stage 1 shards first."
+    },
+    {
+      "id": "pt-zero-stages",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-parallel",
+      "prompt": "What does this print? (GB per GPU of model state for a 7B model over 8 data-parallel GPUs with ZeRO stages 1, 2 and 3.)",
+      "code": [
+        "N, g = 7e9, 8",
+        "s1 = (2 + 2 + 12 / g) * N",
+        "s2 = (2 + (2 + 12) / g) * N",
+        "s3 = 16 / g * N",
+        "print([round(s / 1e9, 2) for s in (s1, s2, s3)])"
+      ],
+      "choices": [
+        "[112.0, 112.0, 14.0]",
+        "[14.0, 14.0, 14.0]",
+        "[38.5, 26.25, 14.0]",
+        "[98.0, 84.0, 14.0]"
+      ],
+      "answer": 2,
+      "explanation": "Stage 1 shards the 12 optimizer bytes (38.5 GB per GPU), stage 2 also the gradients (26.25 GB), stage 3 also the weights (14 GB = 112 / 8). Stage 3, like FSDP's full sharding, must gather each layer's weights before using it, so it trades memory for extra communication."
+    },
+    {
+      "id": "pt-bubble",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-parallel",
+      "prompt": "What does this print? (Idle fraction of a 4-stage pipeline schedule with 4 micro-batches and with 32 micro-batches, rounded to 3 places.)",
+      "code": [
+        "p = 4",
+        "print(round((p - 1) / (4 + p - 1), 3), round((p - 1) / (32 + p - 1), 3))"
+      ],
+      "choices": [
+        "0.75 0.094",
+        "0.429 0.086",
+        "0.25 0.031",
+        "0.0 0.0"
+      ],
+      "answer": 1,
+      "explanation": "Each stage waits p - 1 slots to receive its first micro-batch and the last stage drains p - 1 slots after the others finish, so the bubble is (p - 1) / (m + p - 1): 43% with 4 micro-batches and 8.6% with 32. More micro-batches shrink the bubble but each must still be large enough to keep the GPU busy."
+    },
+    {
+      "id": "pt-allreduce",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-parallel",
+      "prompt": "What does this print? (GB each of 8 ranks sends in a ring all-reduce of 14 GB of fp16 gradients.)",
+      "code": [
+        "n, size = 8, 14",
+        "print(2 * (n - 1) / n * size)"
+      ],
+      "choices": [
+        "24.5",
+        "14.0",
+        "98.0",
+        "1.75"
+      ],
+      "answer": 0,
+      "explanation": "A ring all-reduce runs a reduce-scatter and then an all-gather, and each phase sends (n - 1)/n of the buffer: 2 x 7/8 x 14 = 24.5 GB per rank. The cost per rank barely grows with n, which is why ring and tree all-reduce scale. Sending every gradient to every other rank would cost 98 GB."
+    },
+    {
+      "id": "pt-checkpoint",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-parallel",
+      "prompt": "What does this print? (Activation checkpointing over 32 layers with k segments keeps k boundary activations plus one segment of ceil(32/k) layers being recomputed. The smallest memory in layer-activations over all k.)",
+      "code": [
+        "L = 32",
+        "print(min(k + -(-L // k) for k in range(1, L + 1)))"
+      ],
+      "choices": [
+        "32",
+        "6",
+        "1",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "The best k is near sqrt(32), giving 12 layer-activations instead of 32. The price is one extra forward pass, about 4/3 of the training FLOPs. Checkpointing every layer is the usual practical choice; the sqrt split is the textbook optimum when only memory matters."
+    },
+    {
+      "id": "pt-moe-params",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-moe",
+      "prompt": "What does this print? (A mixture-of-experts model with 1.3B shared parameters and 8 experts of 5.6B parameters each, routing every token to its top 2 experts: total and active parameters in billions.)",
+      "code": [
+        "dense, expert, E, k = 1.3e9, 5.6e9, 8, 2",
+        "print(round((dense + E * expert) / 1e9, 1), round((dense + k * expert) / 1e9, 1))"
+      ],
+      "choices": [
+        "46.1 46.1",
+        "12.5 46.1",
+        "46.1 12.5",
+        "45.0 11.2"
+      ],
+      "answer": 2,
+      "explanation": "All 46.1B parameters must sit in memory, but each token only runs through 12.5B of them. Compute per token follows the active count, memory follows the total. That is the MoE trade: more capacity for the same FLOPs, paid for in memory and in communication between devices holding different experts."
+    },
+    {
+      "id": "pt-moe-capacity",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-moe",
+      "prompt": "What does this print? (1,024 tokens, 8 experts, top-2 routing, capacity factor 1.25. The capacity per expert, then the number of assignments dropped given how many each expert received.)",
+      "code": [
+        "import math",
+        "N, E, k, cf = 1024, 8, 2, 1.25",
+        "cap = math.ceil(cf * N * k / E)",
+        "counts = [400, 300, 250, 330, 200, 280, 140, 148]",
+        "print(cap, sum(max(0, c - cap) for c in counts))"
+      ],
+      "choices": [
+        "256 182",
+        "320 90",
+        "320 0",
+        "160 1088"
+      ],
+      "answer": 1,
+      "explanation": "Capacity is ceil(1.25 x 1024 x 2 / 8) = 320 slots. Expert 0 overflows by 80 and expert 3 by 10, so 90 assignments are dropped and those tokens pass through on the residual path only. A higher capacity factor drops fewer tokens but pads every expert's batch, wasting compute and memory."
+    },
+    {
+      "id": "pt-balance-loss",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-moe",
+      "prompt": "What does this print? (Switch-style balance loss E x sum(f_i x P_i) for 4 experts when every token goes to expert 0 and the router gives it mean probability 0.97.)",
+      "code": [
+        "f = [1.0, 0.0, 0.0, 0.0]",
+        "P = [0.97, 0.01, 0.01, 0.01]",
+        "print(round(len(f) * sum(fi * pi for fi, pi in zip(f, P)), 3))"
+      ],
+      "choices": [
+        "3.88",
+        "1.0",
+        "0.97",
+        "4.0"
+      ],
+      "answer": 0,
+      "explanation": "The loss equals 1 when routing is perfectly uniform and rises towards E (here 4) as it collapses onto one expert: 4 x 0.97 = 3.88. f is a hard count and has no gradient, so the loss pushes down P for overloaded experts, which in turn moves future routing."
+    },
+    {
+      "id": "pt-jaccard",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-data",
+      "prompt": "What does this print? (Character 3-shingle counts and the Jaccard similarity of two near-duplicate sentences, rounded to 3 places.)",
+      "code": [
+        "def shingles(t, k=3):",
+        "    return {t[i:i + k] for i in range(len(t) - k + 1)}",
+        "a, b = shingles('the cat sat on the mat'), shingles('the cat sat on a mat')",
+        "print(len(a), len(b), round(len(a & b) / len(a | b), 3))"
+      ],
+      "choices": [
+        "20 18 0.85",
+        "17 17 1.0",
+        "17 17 0.412",
+        "17 17 0.7"
+      ],
+      "answer": 3,
+      "explanation": "Each sentence has 17 distinct 3-shingles (repeated ones like 'at ' count once), and they share 14 of the 20 in the union, so J = 0.7. A typical near-dup threshold sits around 0.7 to 0.8, so this pair is borderline: the threshold is a precision/recall choice for the pipeline, not a fact."
+    },
+    {
+      "id": "pt-lsh-curve",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-data",
+      "prompt": "What does this print? (Chance that two documents become LSH candidates with 16 bands of 4 MinHash rows, at Jaccard 0.8 and 0.3, rounded to 4 places.)",
+      "code": [
+        "b, r = 16, 4",
+        "print(round(1 - (1 - 0.8 ** r) ** b, 4), round(1 - (1 - 0.3 ** r) ** b, 4))"
+      ],
+      "choices": [
+        "0.8 0.3",
+        "0.4096 0.0081",
+        "0.9998 0.122",
+        "1.0 0.0"
+      ],
+      "answer": 2,
+      "explanation": "A band matches with probability s^r and a pair is a candidate if any of the b bands matches: 1 - (1 - s^r)^b. That gives 0.9998 at s = 0.8 and 0.122 at s = 0.3, an S-curve that is steep near (1/b)^(1/r) = 0.5. The candidates are then confirmed with exact Jaccard, which removes the false positives."
+    },
+    {
+      "id": "pt-mixture",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-data",
+      "prompt": "What does this print? (Sampling weights for three sources of 1000, 100 and 10 units of text with temperature alpha = 0.5, i.e. proportional to size ** 0.5. Rounded to 3 places.)",
+      "code": [
+        "sizes = np.array([1000, 100, 10])",
+        "w = sizes ** 0.5",
+        "print(np.round(w / w.sum(), 3).tolist())"
+      ],
+      "choices": [
+        "[0.901, 0.09, 0.009]",
+        "[0.706, 0.223, 0.071]",
+        "[0.333, 0.333, 0.333]",
+        "[0.5, 0.35, 0.15]"
+      ],
+      "answer": 1,
+      "explanation": "Sampling by size would give [0.901, 0.09, 0.009]. With alpha = 0.5 the small sources rise to [0.706, 0.223, 0.071], so a rare language or code source is not drowned out. The cost is that small sources are repeated more often, so alpha < 1 trades coverage for overfitting risk."
+    },
+    {
+      "id": "pt-epochs",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "pt-data",
+      "prompt": "What does this print? (A 1e12-token run samples 90% from a 1e12-token web source and 10% from a 1e10-token curated source. Epochs of each source.)",
+      "code": [
+        "sizes = [1e12, 1e10]",
+        "w, total = [0.9, 0.1], 1e12",
+        "print([wi * total / s for wi, s in zip(w, sizes)])"
+      ],
+      "choices": [
+        "[0.9, 10.0]",
+        "[0.9, 0.1]",
+        "[1.0, 1.0]",
+        "[0.9, 0.001]"
+      ],
+      "answer": 0,
+      "explanation": "The web source is seen 0.9 times, but the curated source is repeated 10 times. A few repeats of high-quality data are usually fine; many repeats start to act like memorisation and the returns fall off. Always compute epochs per source before you up-weight a small one."
+    },
+    {
+      "id": "pt-shape-router",
+      "kind": "shape",
+      "topic": "pt-moe",
+      "prompt": "With `x = np.zeros((64, 512))` and `Wr = np.zeros((512, 8))`, what is the shape of `x @ Wr`? Type \"error\" if it raises.",
+      "answer": [
+        64,
+        8
+      ],
+      "explanation": "Result shape (64, 8). The router is one linear layer that gives each of the 64 tokens a logit per expert. A softmax over the last axis and a top-k pick follow, so the router itself is tiny compared with the experts."
+    },
+    {
+      "id": "pt-shape-topk",
+      "kind": "shape",
+      "topic": "pt-moe",
+      "prompt": "With `logits = np.zeros((64, 8))`, what is the shape of `np.argsort(-logits, axis=1)[:, :2]`? Type \"error\" if it raises.",
+      "answer": [
+        64,
+        2
+      ],
+      "explanation": "Result shape (64, 2). Sorting each row by descending logit and keeping the first two columns gives every token its two expert ids. Forge 18 breaks ties towards the lower id so that routing is deterministic."
+    },
+    {
+      "id": "pt-shape-tp",
+      "kind": "shape",
+      "topic": "pt-parallel",
+      "prompt": "With `W = np.zeros((512, 2048))`, what is the shape of `np.split(W, 4, axis=1)[0]`? Type \"error\" if it raises.",
+      "answer": [
+        512,
+        512
+      ],
+      "explanation": "Result shape (512, 512). Column-parallel tensor parallelism gives each of 4 GPUs a quarter of the output columns. Each GPU computes its slice of x @ W without any communication; the matching row-parallel layer that follows then needs one all-reduce."
+    },
+    {
+      "id": "pt-shape-bands",
+      "kind": "shape",
+      "topic": "pt-data",
+      "prompt": "With `sig = np.zeros((1000, 128), dtype=np.uint64)`, what is the shape of `sig.reshape(len(sig), 32, -1)`? Type \"error\" if it raises.",
+      "answer": [
+        1000,
+        32,
+        4
+      ],
+      "explanation": "Result shape (1000, 32, 4). A 128-hash MinHash signature per document splits into 32 contiguous bands of 4 rows. Documents that agree on every row of at least one band land in the same bucket and become candidate pairs."
+    },
+    {
+      "id": "pt-derive-budget",
+      "kind": "derive",
+      "topic": "pt-compute",
+      "prompt": "A 1B-parameter model is trained on 20B tokens. Accelerators have an illustrative peak of 1e15 FLOP/s, run at 40% MFU and cost an illustrative $2 per GPU-hour. Enter the training FLOPs in units of 1e18, the GPU-hours and the cost in dollars.",
+      "fields": [
+        "FLOPs / 1e18",
+        "GPU-hours",
+        "$"
+      ],
+      "answers": [
+        120,
+        83.333333,
+        166.666667
+      ],
+      "tol": 0.01,
+      "explanation": "6 x 1e9 x 2e10 = 1.2e20 FLOPs. At 4e14 useful FLOP/s that is 3e5 GPU-seconds, about 83.3 GPU-hours, and about $167. Small models are cheap; the same arithmetic at 70B parameters and 1.4T tokens is 4,900 times the compute. Prices and peak speeds change, so keep them as inputs."
+    },
+    {
+      "id": "pt-derive-zero",
+      "kind": "derive",
+      "topic": "pt-parallel",
+      "prompt": "A 13B-parameter model is trained with mixed-precision Adam (16 bytes of model state per parameter) on 16 data-parallel GPUs. Enter the GB of model state per GPU with plain data parallelism and with ZeRO stage 3.",
+      "fields": [
+        "GB, no ZeRO",
+        "GB, ZeRO-3"
+      ],
+      "answers": [
+        208,
+        13
+      ],
+      "tol": 0.01,
+      "explanation": "Plain data parallelism replicates all 208 GB on every GPU, which no single accelerator holds. ZeRO-3 shards weights, gradients and optimizer state 16 ways, leaving 13 GB each plus activations. The price is extra traffic: every layer's weights are gathered before its forward and again before its backward."
+    },
+    {
+      "id": "pt-derive-ratio",
+      "kind": "derive",
+      "topic": "pt-scaling",
+      "prompt": "Using the 20-tokens-per-parameter rule, how large a model and how many tokens fit a budget of 1.2e21 FLOPs? Enter parameters in billions and tokens in billions.",
+      "fields": [
+        "params (B)",
+        "tokens (B)"
+      ],
+      "answers": [
+        3.162278,
+        63.245553
+      ],
+      "tol": 0.01,
+      "explanation": "C = 6 N (20 N) = 120 N^2, so N = sqrt(1e19) = 3.16B parameters and D = 63.2B tokens. Teams that will serve a model to many users often train a smaller model on far more tokens than this, because inference cost scales with parameters, not with training tokens."
+    },
+    {
+      "id": "pt-why-dedup",
+      "kind": "mcq",
+      "topic": "pt-data",
+      "prompt": "Why do pre-training pipelines remove near-duplicate documents?",
+      "choices": [
+        "Duplicates make the tokenizer's vocabulary too large",
+        "Duplicates make the loss impossible to compute",
+        "Duplicates waste compute, raise the chance the model memorises and regurgitates text, and can leak evaluation data into training",
+        "Deduplication is only needed to save disk space"
+      ],
+      "answer": 2,
+      "explanation": "Repeated text is effectively up-weighted: it spends compute on the same content, encourages verbatim memorisation (a privacy and copyright risk) and inflates benchmark scores if test items are among the copies. Exact hashing catches only identical copies; MinHash LSH finds edited ones."
+    },
+    {
+      "id": "pt-contamination",
+      "kind": "mcq",
+      "topic": "pt-data",
+      "prompt": "A team suspects a benchmark's test questions appear in their pre-training data. What is the standard check?",
+      "choices": [
+        "Retrain the model with a different random seed",
+        "Search the training corpus for long n-gram overlaps with each test item and report scores on the clean subset separately",
+        "Lower the learning rate and compare losses",
+        "Count how many tokens the benchmark uses"
+      ],
+      "answer": 1,
+      "explanation": "Long shared n-grams (often 8 to 13 tokens) flag likely leakage. Reporting results on contaminated and clean subsets shows whether the score depends on memorised items. Paraphrased leakage can slip past n-gram checks, so fresh, held-out evaluations stay important."
+    },
+    {
+      "id": "pt-quality-filter",
+      "kind": "mcq",
+      "topic": "pt-data",
+      "prompt": "Why do heuristic quality filters (minimum length, share of alphabetic characters, repeated lines) need a human-reviewed sample before they run at scale?",
+      "choices": [
+        "Each rule can silently remove useful text (code, tables, poetry, some languages), so its precision and what it drops must be checked against labelled examples",
+        "The rules are random and give different results each run",
+        "Heuristic filters always remove less than 1% of the data",
+        "They cannot run on text with numbers"
+      ],
+      "answer": 0,
+      "explanation": "A non-alpha threshold that cleans web spam also deletes source code and maths, and a word-length rule can hit languages without spaces. Measure what each rule removes on a reviewed sample, and report removal rates per source, before trusting it on billions of documents."
+    },
+    {
+      "id": "pt-train-past-optimal",
+      "kind": "mcq",
+      "topic": "pt-scaling",
+      "prompt": "Why do many teams train models on far more than about 20 tokens per parameter, beyond the compute-optimal point?",
+      "choices": [
+        "Scaling laws do not apply to models above 1B parameters",
+        "Training longer always lowers loss below the irreducible term E",
+        "Smaller models need fewer GPUs to store their tokenizer",
+        "Compute-optimal minimises training loss for a fixed training budget; a smaller model trained longer costs more to train but much less to serve to many users"
+      ],
+      "answer": 3,
+      "explanation": "The compute-optimal split ignores inference. If a model will answer billions of requests, extra training tokens are a one-off cost while a smaller model is cheaper on every call. The loss still improves, just more slowly than it would with a larger model for the same training compute."
+    },
+    {
+      "id": "pt-bf16-vs-fp16",
+      "kind": "mcq",
+      "topic": "pt-precision",
+      "prompt": "Why is bf16 usually preferred over fp16 for training large models?",
+      "choices": [
+        "bf16 has more mantissa bits than fp16, so it is more precise",
+        "bf16 uses half the memory of fp16",
+        "bf16 keeps fp32's 8 exponent bits, so it has the same range and rarely needs loss scaling; it gives up mantissa precision instead",
+        "bf16 never needs an fp32 master copy of the weights"
+      ],
+      "answer": 2,
+      "explanation": "Both are 16 bits. fp16 spends them on precision (10 mantissa bits) and overflows above 65,504 or underflows small gradients. bf16 spends them on range (7 mantissa bits). Training is more sensitive to range than to precision, but bf16's coarse steps are why the master weights and accumulators stay in fp32."
+    },
+    {
+      "id": "pt-fp8",
+      "kind": "mcq",
+      "topic": "pt-precision",
+      "prompt": "What makes fp8 training harder than bf16 training?",
+      "choices": [
+        "fp8 cannot represent negative numbers",
+        "With only 8 bits, each tensor needs its own scale factor to fit its values into a very small range, and the two fp8 variants trade range for precision differently",
+        "fp8 matmuls are slower than bf16 matmuls",
+        "fp8 has no exponent bits"
+      ],
+      "answer": 1,
+      "explanation": "An 8-bit float has so few values that per-tensor (or finer) scaling factors must be tracked and updated, usually from recent maximum absolute values. One fp8 layout with more exponent bits suits gradients and one with more mantissa bits suits weights and activations. Sensitive parts such as the optimizer state stay in higher precision."
+    },
+    {
+      "id": "pt-parallel-kinds",
+      "kind": "mcq",
+      "topic": "pt-parallel",
+      "prompt": "Which split matches data, tensor and pipeline parallelism?",
+      "choices": [
+        "Data: each GPU has the whole model and different examples. Tensor: one layer's matrices are split across GPUs. Pipeline: consecutive layers live on different GPUs",
+        "Data: layers are split across GPUs. Tensor: examples are split. Pipeline: optimizer states are split",
+        "All three split the batch; they differ only in the communication library",
+        "Tensor parallelism splits the vocabulary and nothing else"
+      ],
+      "answer": 0,
+      "explanation": "Data parallelism all-reduces gradients once per step, so it scales well across nodes. Tensor parallelism communicates inside every layer and is usually kept within a fast-linked node. Pipeline parallelism passes activations between stages and pays a bubble. Large runs combine all three (3D parallelism), often with ZeRO or FSDP on the data axis."
+    },
+    {
+      "id": "pt-moe-why",
+      "kind": "mcq",
+      "topic": "pt-moe",
+      "prompt": "What does a mixture-of-experts layer buy compared with a dense layer of the same active size?",
+      "choices": [
+        "Lower memory use, because only active experts are stored",
+        "Exactly the same model quality with fewer parameters",
+        "No need for a load-balancing mechanism",
+        "More total parameters (capacity) for about the same FLOPs per token, at the cost of more memory, routing complexity and communication"
+      ],
+      "answer": 3,
+      "explanation": "Each token runs through only k experts, so compute follows the active count, but every expert must be stored and often lives on a different device, so tokens are exchanged in all-to-all steps. Without balancing, a few experts take most tokens and the rest are wasted."
+    },
+    {
+      "id": "pt-loss-spike",
+      "kind": "mcq",
+      "topic": "pt-parallel",
+      "prompt": "A large pre-training run's loss suddenly spikes and does not recover. What is the usual first response?",
+      "choices": [
+        "Delete all checkpoints and restart from scratch",
+        "Increase the learning rate to escape the spike faster",
+        "Roll back to a recent checkpoint, skip or inspect the batches around the spike, and resume, possibly with a lower learning rate",
+        "Ignore it, because loss spikes never affect the final model"
+      ],
+      "answer": 2,
+      "explanation": "Frequent checkpoints exist for exactly this. Spikes often come from bad data batches, numerical overflow or too high a learning rate. Rolling back and skipping the offending data is cheaper than a restart, and logging gradient norms helps catch the next one early."
+    },
+    {
+      "id": "pt-multi-zero3",
+      "kind": "multi",
+      "topic": "pt-parallel",
+      "prompt": "Which parts of model state does ZeRO stage 3 shard across data-parallel GPUs? Pick all that apply.",
+      "choices": [
+        "The fp32 optimizer states (master weights, m and v)",
+        "The gradients",
+        "The 16-bit weights",
+        "The activations of each micro-batch"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Stage 1 shards the optimizer state, stage 2 adds gradients and stage 3 adds the weights. Activations are per example, already divided by data parallelism; they are reduced by activation checkpointing or by tensor and sequence parallelism instead."
+    },
+    {
+      "id": "pt-multi-same-math",
+      "kind": "multi",
+      "topic": "pt-parallel",
+      "prompt": "Which of these change only memory or time, not the gradients the model is trained with? Pick all that apply.",
+      "choices": [
+        "Activation checkpointing (recompute activations in the backward pass)",
+        "ZeRO stage 3 sharding",
+        "Gradient accumulation over micro-batches that add up to the same global batch",
+        "Casting gradients to fp16 without loss scaling"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Recomputation, sharding and accumulation all reproduce the same gradient (up to floating-point summation order). Casting to fp16 without a loss scale changes the maths: small gradients underflow to zero and those updates are lost."
+    },
+    {
+      "id": "pt-bug-train-flops",
+      "kind": "bug",
+      "topic": "pt-compute",
+      "prompt": "This should estimate training FLOPs for 1B parameters on 20B tokens (1.2e20), but it returns 4e19. Tap the line to fix.",
+      "code": [
+        "def train_flops(N, D):",
+        "    per_token = 2 * N",
+        "    return per_token * D"
+      ],
+      "line": 2,
+      "explanation": "2N is the forward pass only. Training also runs the backward pass, which costs about twice the forward (gradients with respect to both activations and weights), so the total is about 6N per token. Under-counting by 3x makes every GPU-hour and cost estimate too optimistic."
+    },
+    {
+      "id": "pt-bug-bubble",
+      "kind": "bug",
+      "topic": "pt-parallel",
+      "prompt": "The pipeline bubble for 4 stages and 4 micro-batches should be 3/7 = 0.429, but this returns 0.75. Tap the line to fix.",
+      "code": [
+        "def bubble(p, m):",
+        "    total = m",
+        "    return round((p - 1) / total, 3)"
+      ],
+      "line": 2,
+      "explanation": "A schedule with p stages and m micro-batches takes m + p - 1 time slots, of which p - 1 are idle for any one stage. Dividing by m alone overstates the bubble, and for m < p - 1 it would even report more than 100% idle time."
+    },
+    {
+      "id": "pt-bug-capacity",
+      "kind": "bug",
+      "topic": "pt-moe",
+      "prompt": "Expert capacity for 10 tokens, 4 experts, top-1 and capacity factor 1.0 should be 3 slots, so no expert is forced to drop a token when the load is as even as it can be. This returns 2. Tap the line to fix.",
+      "code": [
+        "import math",
+        "def capacity(N, E, k, cf):",
+        "    return int(cf * N * k / E)"
+      ],
+      "line": 3,
+      "explanation": "10 tokens over 4 experts is 2.5 per expert. Rounding down gives 2 slots, so 8 tokens fit and 2 are dropped even under perfectly even routing. Rounding up keeps a balanced load lossless. Forge 18 has the same floor-capacity wrong version."
+    },
+    {
+      "id": "pt-bug-jaccard",
+      "kind": "bug",
+      "topic": "pt-data",
+      "prompt": "Jaccard similarity of {1, 2, 3, 4} and {3, 4} should be 0.5, but this returns 1.0. Tap the line to fix.",
+      "code": [
+        "def jaccard(a, b):",
+        "    inter = len(a & b)",
+        "    return inter / min(len(a), len(b))"
+      ],
+      "line": 3,
+      "explanation": "Dividing by the smaller set measures containment (overlap coefficient), so any short document inside a long one scores 1.0 and would be removed as a duplicate. Jaccard divides by the union, which is also what MinHash estimates."
+    },
+    {
+      "id": "pt-bug-fp16-accum",
+      "kind": "bug",
+      "topic": "pt-precision",
+      "prompt": "Summing ten thousand gradients of 0.01 should give about 100, but this accumulator stalls at 32. Tap the line to fix.",
+      "code": [
+        "import numpy as np",
+        "def total(n):",
+        "    acc = np.float16(0)",
+        "    for _ in range(n):",
+        "        acc += np.float16(0.01)",
+        "    return float(acc)"
+      ],
+      "line": 3,
+      "explanation": "In fp16 the gap between neighbouring values near 32 is 0.03125, so adding 0.01 rounds away. The inputs can stay 16-bit, but the accumulator must be fp32, as in mixed-precision matmuls and master weights. The remaining tiny error comes from 0.01 itself not being exact in fp16."
+    }
+  ]
+}
