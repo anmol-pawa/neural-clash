@@ -1,0 +1,52 @@
+{
+  "id": "forge-data-pipeline",
+  "title": "Forge 19: A pre-training data pipeline (dedup, MinHash LSH, quality rules, mixtures)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "normalize_text",
+    "exact_dedup",
+    "shingles",
+    "jaccard",
+    "minhash_signature",
+    "lsh_candidates",
+    "near_dedup",
+    "quality_filter",
+    "mixture_weights",
+    "sample_sources",
+    "epochs_per_source"
+  ],
+  "wrong": {
+    "epochs_inverted.py": "inverts the ratio: source size over tokens drawn from it",
+    "exact_dedup_case_sensitive.py": "compares raw text, so a copy that differs only in case or spacing is kept",
+    "exact_dedup_keeps_last.py": "keeps the last copy of each group instead of the first",
+    "jaccard_empty_zero.py": "scores two empty sets as 0 instead of 1",
+    "lsh_any_row.py": "makes two documents candidates when any single row matches, instead of every row of a band",
+    "lsh_no_shape_check.py": "does not check bands * rows against the signature length, so part of the signature is silently ignored",
+    "lsh_wrong_band_slice.py": "takes strided positions b, b + bands, ... as a band instead of the contiguous rows",
+    "minhash_int64_overflow.py": "vectorises with int64 numpy arrays: a * x needs about 93 bits, wraps around silently and gives the wrong minimum",
+    "minhash_max.py": "takes the maximum hash instead of the minimum (still a valid sketch, but not the specified one)",
+    "minhash_one_hash_reused.py": "uses the first hash function for every position, so the signature holds one value repeated and estimates nothing",
+    "mixture_inverse_alpha.py": "uses size ** (1 / alpha), confusing the exponent with the temperature, so alpha < 1 sharpens instead of flattening",
+    "mixture_naive_power.py": "raises sizes to alpha directly: 1e300 ** 2 overflows to inf and the weights become nan",
+    "near_dedup_keeps_highest.py": "keeps the highest index of each cluster instead of the lowest",
+    "near_dedup_no_verify.py": "trusts every LSH candidate without the exact Jaccard check, so false positives delete distinct documents",
+    "near_dedup_not_transitive.py": "greedy: removes a document only when it is directly similar to a kept one, so the end of a chain of edits survives",
+    "normalize_keeps_newlines.py": "splits on spaces only, so tabs, newlines and runs of spaces survive and reformatted copies are not caught",
+    "quality_counts_blank_lines.py": "counts blank lines, so paragraph breaks look like repeated lines",
+    "quality_lines_not_stripped.py": "compares lines without stripping them, so a repeated line with different indentation is not caught",
+    "quality_non_alpha_isalpha.py": "counts only all-letter words as alphabetic, so a word like 'v2.0' counts as junk",
+    "quality_strict_word_count.py": "rejects a document with exactly 20 words",
+    "sample_no_clip.py": "does not clamp the index, so when rounding leaves the CDF just below u it returns a source that does not exist",
+    "sample_side_left.py": "searchsorted with side='left': a u exactly on a boundary goes to the lower source, and zero-weight sources can be picked",
+    "shingles_off_by_one.py": "the loop stops one position early and misses the final shingle",
+    "shingles_skip_normalize.py": "shingles the raw text, so case and spacing differences lower the similarity of true copies"
+  },
+  "hints": [
+    "normalize_text is one line with str.split() (no argument: it splits on any whitespace run). exact_dedup walks the documents once with a set of normalized texts it has already seen.",
+    "shingles: a set comprehension over i in range(len(t) - k + 1). jaccard: intersection size over union size, with the both-empty case first. minhash_signature: for each (a, b), the min over the set of (a * shingle_id(s) + b) % MERSENNE, using plain Python ints (numpy int64 would overflow).",
+    "lsh_candidates: check bands * rows first. For each band, a dict from tuple(sig[b * rows:(b + 1) * rows]) to the list of documents with that key; every pair inside one list is a candidate. Collect pairs in a set, then return sorted(pairs).",
+    "near_dedup: build sets and signatures, then a union-find (parent list). For each candidate pair with jaccard >= threshold, join the two roots with the smaller index as the new root. Keep i when find(i) == i.",
+    "quality_filter: words = doc.split(), then each rule in the listed order. For repeated_lines, strip lines, drop empty ones, and count lines already seen. mixture_weights: work in logs, alpha * log(size), subtract the max, exp, normalise. sample_sources: np.searchsorted(np.cumsum(w), u, side=\"right\"), clamped to the last index."
+  ]
+}
