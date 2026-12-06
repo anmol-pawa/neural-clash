@@ -112,12 +112,13 @@ describe("pretraining-scale Readiness skill", () => {
     for (const id of labs) expect(labIds.has(id)).toBe(true);
     expect(skill.evidence.some((e) => e.kind === "deck" && e.id === "pretrain")).toBe(true);
   });
-  it("scores Lab passes over the available evidence; the planned guardian adds nothing yet", () => {
+  it("scores Lab passes, then the Pretrain Peaks guardian clear, with every evidence item available", () => {
     const labIds = new Set(LABS.map((l) => l.id));
     const labs = Object.fromEntries(["forge-moe", "forge-data-pipeline"].map((id) => [id, { passed: true, assisted: false }]));
     const input = { labIds, labs, decks: { pretrain: PRETRAIN_DECK.cards.map((c) => c.id) }, srs: {}, cleared: [] as string[], journalRuns: 0, now: 0 };
     const res = scoreSkill(skill, input);
     expect(res.score).toBeCloseTo(2 / 4, 6);
-    expect(res.coverage).toBeCloseTo(3 / 4, 6);
+    expect(res.coverage).toBeCloseTo(1, 6);
+    expect(scoreSkill(skill, { ...input, cleared: ["guardian:pretrain-peaks"] }).score).toBeCloseTo(3 / 4, 6);
   });
 });

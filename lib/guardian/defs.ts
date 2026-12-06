@@ -197,7 +197,21 @@ export const TUNDRA_GUARDIAN: GuardianDef = {
   lessonsHref: "/learn",
 };
 
-export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN];
+export const PRETRAIN_GUARDIAN: GuardianDef = {
+  id: "guardian:pretrain-peaks",
+  slug: "pretrain",
+  name: "Routhorn",
+  badge: "Router Badge",
+  region: "Pretrain Peaks",
+  spriteId: "routhorn",
+  labId: "forge-moe",
+  theme: "peaks-pretrain",
+  deckLabel: "pre-training at scale",
+  trials: { read: "you can budget FLOPs, memory and tokens, and read a scaling law", write: "build a mixture-of-experts layer whose router, capacity drops and balance loss pass gradient checks", generalise: "keep the routing right when experts, k or capacity change" },
+  lessonsHref: "/learn",
+};
+
+export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN];
 
 export const guardianHref = (g: GuardianDef) => (g.slug ? `/guardian/${g.slug}` : "/guardian");
 

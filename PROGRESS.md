@@ -1141,3 +1141,13 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: the guardian has a front view only, like the other guardians. The map's stacked roof rows each show a snow band, as in the Tundra. The overworld is still a preview map only.
 - Next: E3f (Pretrain Peaks guardian fight `/guardian/peaks-pretrain`, badge, Readiness evidence).
 
+
+## 2026-12-06: E3f Routhorn guardian fight (`/guardian/pretrain`, closes E3)
+
+- `PRETRAIN_GUARDIAN` in `lib/guardian/defs.ts`: Routhorn (`guardian:pretrain-peaks`, slug `pretrain` because `peaks` already belongs to Probability Peaks), Router Badge, `peaks-pretrain` backdrop. Trial 1 is the `pretrain` deck, trial 2 is Lab `forge-moe` (Routhorn's router picks the top-2 of four experts), and trial 3 is the hidden-set fight. Route `app/guardian/pretrain/page.tsx`, a title-screen link, and `deckFor` in `components/Guardian.tsx` maps it to `PRETRAIN_DECK`.
+- Readiness: the `pretraining-scale` skill's planned "Pretrain Peaks guardian" item is now real evidence. The test checks full coverage and that clearing the guardian raises the score from 2/4 to 3/4.
+- Tests: the Routhorn deck/Lab/badge flow, unique badge and slug, and `/guardian/pretrain` href in `tests/guardian.test.ts`, plus a 96x96 sprite-registry check for `routhorn`. Added a `pretrain` entry to `scripts/smoke-guardian-nest.mjs`.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, existing warnings only), typecheck, test (64 files, 1052 pass), content:verify (all ok), build, build:pages. `node scripts/smoke-guardian-nest.mjs` passed for all bosses at desktop and iPhone 14. For Routhorn it covered the boss name, the trial-1 card, the reference passing the Write trial, the Router Badge being awarded and persisted, no overflow and no console errors. I looked at the screenshots. Desktop shows the golden-hour peaks backdrop with the router pylons, Routhorn on its platform, and a pt-moe shape card. The iPhone won screen shows all three trials ticked, the Router Badge banner and "Pretrain Peaks is open.". All text was readable.
+- Known gaps: the Pretrain Peaks overworld is still a preview map only, as in every region. The Generalise trial reuses the shared companion fight.
+- Coverage check: Phase F (RAG, evals, agents) is still thin, and it is now mid-December. Per the E3a note, it should be pulled ahead of E5. E4 (Tuning Terraces) is next in order. The next run should decide whether to insert F-boxes before E5.
+- Next: E4 (Tuning Terraces: LoRA maths and the decision guide; split first).

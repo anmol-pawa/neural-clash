@@ -178,7 +178,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E2h3. (done 2026-12-02) Two trainers (Sledder Merrow, Glossarist Ilka; 16x24 walks + 48x48 portraits) and the `theme: "tundra"` battle backdrop.
   - [x] E2i. (done 2026-12-03) Tundra guardian fight (`/guardian/tundra`, badge, Readiness evidence).
   - [x] E2j. (done 2026-12-03) Companion -> Foundation sprite (64x64 front/back, all animations) and evolution requirements (`forge-bpe`, `forge-sampling`, `forge-tiny-lm`).
-- [ ] E3. Pretrain Peaks (T3), with cost solvers (split below)
+- [x] E3. Pretrain Peaks (T3), with cost solvers (split below)
   - [x] E3a. (done 2026-12-04) Pretraining solvers (`lib/solvers/pretrain.ts`): training FLOPs (6ND and the exact per-token count from `transformer.ts`), GPU-hours/days/cost (illustrative), Chinchilla parametric loss (Hoffmann 2022 and the 2024 replication fits) with closed-form compute-optimal N and D, mixed-precision memory and ZeRO stages, pipeline bubble, ring all-reduce traffic, fp16/bf16 rounding, MoE total vs active params, capacity and Switch-style balance loss, MinHash/LSH probabilities, mixture weights, checkpoint segments; tests incl. native numpy cross-checks.
   - [x] E3b. (done 2026-12-04) Lab module 18 `forge-moe` (top-k router, renormalised gates, capacity drop, load-balance loss; finite-difference checks on the differentiable parts, known-wrong versions).
   - [x] E3c. (done 2026-12-05) Lab module 19 `forge-data-pipeline` (exact + MinHash near-dup dedup, a heuristic quality filter, temperature mixture sampling; known-wrong versions).
@@ -187,7 +187,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E3e1. (done 2026-12-06) Pretrain Peaks tileset (`scripts/art/pretrain-peaks.mjs`) and `PRETRAIN_PREVIEW` map.
     - [x] E3e2. (done 2026-12-06) Guardian sprite: Routhorn (96x96, a mountain ram with four crystal expert spines; a brow router gem lights the top-2).
     - [x] E3e3. (done 2026-12-06) Two trainers (Quarrier Tamsin, Guide Corrie; 16x24 walks + 48x48 portraits) and the `theme: "peaks-pretrain"` battle backdrop.
-  - [ ] E3f. Pretrain Peaks guardian fight (route, badge, Readiness evidence).
+  - [x] E3f. (done 2026-12-06) Routhorn guardian fight `/guardian/pretrain` (pretrain deck, Lab `forge-moe`, peaks-pretrain backdrop, Router Badge) and `pretraining-scale` Readiness evidence.
 - [ ] E4. Tuning Terraces (T4), with LoRA maths and the decision guide
 - [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths
 

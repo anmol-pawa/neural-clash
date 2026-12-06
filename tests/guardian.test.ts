@@ -202,7 +202,7 @@ describe("Warden Split sprite", () => {
 });
 
 describe("Metric Market boss sprites", () => {
-  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon"]) {
+  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon", "routhorn"]) {
     it(`${id} is a registered 96×96 sprite with distinct animation frames`, () => {
       const s = spriteById(id);
       expect(s).toBeDefined();
@@ -351,6 +351,26 @@ describe("Metric Market bosses", () => {
     g = guardianLabResult(guardianAdvanceFromCards(g), true);
     g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
     expect(summarizeGuardian(g, TUNDRA_GUARDIAN.badge).badge).toBe(TUNDRA_GUARDIAN.badge);
+  });
+  it("Routhorn runs on the pretrain deck with the MoE Lab and awards its badge", async () => {
+    const { PRETRAIN_GUARDIAN, GUARDIANS, guardianHref } = await import("@/lib/guardian/defs");
+    const { PRETRAIN_DECK } = await import("@/lib/cards/samples");
+    const s = spriteById(PRETRAIN_GUARDIAN.spriteId);
+    expect(s?.w).toBe(96);
+    expect(labById(PRETRAIN_GUARDIAN.labId)).toBeTruthy();
+    expect(PRETRAIN_GUARDIAN.theme).toBe("peaks-pretrain");
+    expect(guardianHref(PRETRAIN_GUARDIAN)).toBe("/guardian/pretrain");
+    expect(GUARDIANS.filter((d) => d.badge === PRETRAIN_GUARDIAN.badge)).toHaveLength(1);
+    expect(GUARDIANS.filter((d) => d.slug === PRETRAIN_GUARDIAN.slug)).toHaveLength(1);
+    let g = startGuardian(PRETRAIN_DECK.cards, PRETRAIN_GUARDIAN.labId);
+    for (let i = 0; i < 100 && g.phase === "cards" && g.cards.current; i++) {
+      g = guardianAnswer(g, correctResponse(g.cards.current));
+      if (g.phase === "cards") g = guardianNext(g);
+    }
+    expect(g.cards.phase).toBe("won");
+    g = guardianLabResult(guardianAdvanceFromCards(g), true);
+    g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
+    expect(summarizeGuardian(g, PRETRAIN_GUARDIAN.badge).badge).toBe(PRETRAIN_GUARDIAN.badge);
   });
   it("guardian ids are unique", async () => {
     const { GUARDIANS } = await import("@/lib/guardian/defs");
