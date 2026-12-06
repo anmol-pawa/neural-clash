@@ -10,6 +10,7 @@ import { CONV_CAVERNS_TILES } from "./tiles/conv-caverns-tiles";
 import { RECURRENT_RAPIDS_TILES } from "./tiles/recurrent-rapids-tiles";
 import { ATOLL_TILES } from "./tiles/atoll-tiles";
 import { TOKEN_TUNDRA_TILES } from "./tiles/token-tundra-tiles";
+import { PRETRAIN_PEAKS_TILES } from "./tiles/pretrain-peaks-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -183,3 +184,21 @@ export const TUNDRA_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const TUNDRA_PREVIEW = mapSprite("token-tundra-preview", "TOKEN TUNDRA (preview)", TOKEN_TUNDRA_TILES, TUNDRA_GRID, TUNDRA_LEGEND);
+
+/** Pretrain Peaks: an alpine quarry where a corpus is sieved and refined. Fir stands, a scree road of data shards, compute braziers, the scaling-law signboard, the dedup cairn, an ore cart, a glacier stream and the guardian's four-expert router pad. Same tile names as the Vale. */
+export const PRETRAIN_LEGEND: TileLegend = VALE_LEGEND;
+export const PRETRAIN_GRID: readonly string[] = [
+  "TTgTGgggggTgggTTgTgg",
+  "ttgtg<==>gtgfgttgtgG",
+  "gfggg<==>ggggggggXgg",
+  "gggSgWNDWgFFFgggggfg",
+  "GggppppppppppppppggT",
+  "TggpgLgBggggggLgpggt",
+  "tgfpggggggfgggggpgfg",
+  "gggppppppAApppppppgg",
+  "ggGgggfggAAggpgggGgg",
+  "sssssssgggggspsssssg",
+  "wwwwwwwssssswpwwwwws",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const PRETRAIN_PREVIEW = mapSprite("pretrain-peaks-preview", "PRETRAIN PEAKS (preview)", PRETRAIN_PEAKS_TILES, PRETRAIN_GRID, PRETRAIN_LEGEND);
