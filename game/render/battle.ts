@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -755,6 +755,87 @@ function tundraBackdrop(g: CanvasRenderingContext2D, t: number) {
   g.globalAlpha = 1;
 }
 
+/** Pretrain Peaks: granite summits at golden hour above an alpine meadow and a glacier stream. On a rock shelf on the far slope stand a router stone and four expert pylons. Every 1.5 s the router scores the next token (four logit bars), the two tallest bars light their pylons (top-2 routing) and a packet of light splits and travels to both; the other two pylons stay dark. Wind-blown mist and drifting clouds frame the arena. */
+function peaksPretrainBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const sky = g.createLinearGradient(0, 0, 0, 76);
+  sky.addColorStop(0, "#3a5a8c");
+  sky.addColorStop(0.6, "#e8a878");
+  sky.addColorStop(1, "#f6d8a8");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, STAGE_W, STAGE_H);
+  // low sun and drifting clouds
+  g.fillStyle = "#fff4c8"; g.globalAlpha = 0.85; g.beginPath(); g.arc(196, 30, 9, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  for (let i = 0; i < 4; i++) {
+    const cx = ((i * 83 + t * (3 + i)) % (STAGE_W + 60)) - 30, cy = 10 + i * 7;
+    g.fillStyle = i % 2 ? "#f8e2d0" : "#ffffff"; g.globalAlpha = 0.7;
+    g.fillRect(Math.floor(cx), cy, 26, 3); g.fillRect(Math.floor(cx) + 5, cy - 2, 14, 2);
+  }
+  g.globalAlpha = 1;
+  // jagged granite summits, far then near, with snow caps on the high points
+  for (const [base, col, cap, amp, f] of [[58, "#6a6080", "#f2eaf6", 34, 0.05], [70, "#4e4658", "#e2eaf6", 22, 0.09]] as const) {
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(0, 82);
+    for (let x = 0; x <= STAGE_W; x += 3) g.lineTo(x, base - (Math.abs(Math.sin(x * f + base)) ** 1.6) * amp);
+    g.lineTo(STAGE_W, 82); g.fill();
+    g.fillStyle = cap;
+    for (let x = 0; x <= STAGE_W; x += 3) { const y = base - (Math.abs(Math.sin(x * f + base)) ** 1.6) * amp; if (y < base - amp * 0.55) g.fillRect(x, Math.floor(y), 3, 3); }
+  }
+  // alpine meadow
+  const meadow = g.createLinearGradient(0, 76, 0, STAGE_H);
+  meadow.addColorStop(0, "#5e9e58");
+  meadow.addColorStop(1, "#2e5a3c");
+  g.fillStyle = meadow;
+  g.fillRect(0, 76, STAGE_W, STAGE_H - 76);
+  for (let i = 0; i < 14; i++) { g.fillStyle = i % 3 ? "#9ccc74" : "#e070a0"; g.fillRect((i * 37) % STAGE_W, 82 + ((i * 17) % 34), i % 3 ? 3 : 1, 1); }
+  // firs at both edges
+  for (const [x, h] of [[10, 36], [24, 26], [222, 30], [236, 40]] as const) {
+    g.fillStyle = "#46301e"; g.fillRect(x - 1, 80, 2, 6);
+    for (let k = 0; k < 4; k++) {
+      const w = 4 + k * 3, y = 80 - h + k * (h / 4);
+      g.fillStyle = "#163a2a"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y + h / 4 + 2); g.lineTo(x - w, y + h / 4 + 2); g.fill();
+      g.fillStyle = "#e2eaf6"; g.fillRect(x - w + 2, Math.floor(y + h / 4), w - 1, 1);
+    }
+  }
+  // the router shelf: a granite ledge with a router stone and four expert pylons
+  g.fillStyle = "#4e4658"; g.fillRect(26, 62, 116, 5);
+  g.fillStyle = "#968ea0"; g.fillRect(26, 61, 116, 2);
+  const period = 1.5, stepN = Math.floor(t / period), k = t / period - stepN;
+  // deterministic router logits for this step (a tiny hash), and the top-2 by value
+  const logits = [0, 1, 2, 3].map((e) => { const v = Math.sin((stepN + 1) * 12.9898 + e * 78.233) * 43758.5453; return v - Math.floor(v); });
+  const order = [0, 1, 2, 3].sort((a, b) => logits[b] - logits[a]);
+  const picks = [order[0], order[1]];
+  const rx = 38, PY = [64, 88, 112, 136], cols = ["#c0507a", "#2a9a8a", "#c0507a", "#2a9a8a"], lit = ["#ffb6d0", "#aef2e0", "#ffb6d0", "#aef2e0"];
+  // router stone with its logit bars
+  g.fillStyle = "#1a1624"; g.fillRect(rx - 8, 39, 17, 23);
+  g.fillStyle = "#6e6678"; g.fillRect(rx - 7, 40, 15, 22);
+  g.fillStyle = "#ffd04a"; g.fillRect(rx - 2, 43, 4, 4);
+  logits.forEach((v, e) => { const h = 2 + Math.round(v * 9); g.fillStyle = picks.includes(e) ? "#ffd04a" : "#33384c"; g.fillRect(rx - 6 + e * 4, 60 - h, 3, h); });
+  PY.forEach((px, e) => {
+    const on = picks.includes(e);
+    g.fillStyle = "#1a1624"; g.fillRect(px - 5, 41, 11, 21);
+    g.fillStyle = on ? cols[e] : "#3c3a58"; g.fillRect(px - 4, 42, 9, 20);
+    g.fillStyle = on ? lit[e] : "#5c5a80"; g.fillRect(px - 4, 42, 9, 3);
+    g.fillStyle = on ? "#fff4b0" : "#1a1624"; g.fillRect(px - 1, 49, 3, 6);
+    if (on && k > 0.6) { g.globalAlpha = 0.5 * (1 - k); g.fillStyle = "#fff4b0"; g.fillRect(px - 7, 38, 15, 26); g.globalAlpha = 1; }
+  });
+  // the token packet splits at the router and travels to both chosen experts
+  if (k < 0.6) {
+    const u = k / 0.6;
+    for (const e of picks) { const x = Math.round(rx + (PY[e] - rx) * u), y = Math.round(44 - Math.sin(u * Math.PI) * 8); g.fillStyle = "#fff4b0"; g.fillRect(x - 1, y - 1, 3, 3); g.fillStyle = "#ff8c2e"; g.fillRect(x, y, 1, 1); }
+  }
+  // glacier stream in the foreground
+  g.fillStyle = "#2f78a6"; g.fillRect(0, 118, STAGE_W, 10);
+  g.fillStyle = "#c4ecf8"; g.fillRect(0, 117, STAGE_W, 1);
+  for (let i = 0; i < 7; i++) { const fx = ((i * 41 + t * 9) % (STAGE_W + 20)) - 10; g.fillStyle = i % 2 ? "#62b4d8" : "#ffffff"; g.fillRect(Math.floor(fx), 120 + (i % 3) * 2, 5 + (i % 3) * 3, 1); }
+  // wind-blown mist
+  for (let i = 0; i < 12; i++) {
+    const mx = ((i * 53 + t * (14 + (i % 3) * 6)) % (STAGE_W + 40)) - 20, my = 70 + ((i * 23) % 44);
+    g.fillStyle = "#ffffff"; g.globalAlpha = 0.18 + (i % 3) * 0.06;
+    g.fillRect(Math.floor(mx), my, 12 + (i % 4) * 4, 1);
+  }
+  g.globalAlpha = 1;
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -766,6 +847,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "rapids") return rapidsBackdrop(g, t);
   if (theme === "atoll") return atollBackdrop(g, t);
   if (theme === "tundra") return tundraBackdrop(g, t);
+  if (theme === "peaks-pretrain") return peaksPretrainBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");

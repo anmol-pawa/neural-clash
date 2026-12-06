@@ -183,7 +183,10 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E3b. (done 2026-12-04) Lab module 18 `forge-moe` (top-k router, renormalised gates, capacity drop, load-balance loss; finite-difference checks on the differentiable parts, known-wrong versions).
   - [x] E3c. (done 2026-12-05) Lab module 19 `forge-data-pipeline` (exact + MinHash near-dup dedup, a heuristic quality filter, temperature mixture sampling; known-wrong versions).
   - [x] E3d. (done 2026-12-05) `pretrain` lessons + deck (`scripts/gen-pretrain.mjs`, computed natively, solver-checked), `pretraining-scale` Readiness skill.
-  - [ ] E3e. Region art: Pretrain Peaks tileset + preview map, a 96x96 guardian, two trainers + portraits, `theme: "peaks-pretrain"` backdrop.
+  - [x] E3e. Region art, split into:
+    - [x] E3e1. (done 2026-12-06) Pretrain Peaks tileset (`scripts/art/pretrain-peaks.mjs`) and `PRETRAIN_PREVIEW` map.
+    - [x] E3e2. (done 2026-12-06) Guardian sprite: Routhorn (96x96, a mountain ram with four crystal expert spines; a brow router gem lights the top-2).
+    - [x] E3e3. (done 2026-12-06) Two trainers (Quarrier Tamsin, Guide Corrie; 16x24 walks + 48x48 portraits) and the `theme: "peaks-pretrain"` battle backdrop.
   - [ ] E3f. Pretrain Peaks guardian fight (route, badge, Readiness evidence).
 - [ ] E4. Tuning Terraces (T4), with LoRA maths and the decision guide
 - [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths
