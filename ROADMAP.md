@@ -188,7 +188,13 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E3e2. (done 2026-12-06) Guardian sprite: Routhorn (96x96, a mountain ram with four crystal expert spines; a brow router gem lights the top-2).
     - [x] E3e3. (done 2026-12-06) Two trainers (Quarrier Tamsin, Guide Corrie; 16x24 walks + 48x48 portraits) and the `theme: "peaks-pretrain"` battle backdrop.
   - [x] E3f. (done 2026-12-06) Routhorn guardian fight `/guardian/pretrain` (pretrain deck, Lab `forge-moe`, peaks-pretrain backdrop, Router Badge) and `pretraining-scale` Readiness evidence.
-- [ ] E4. Tuning Terraces (T4), with LoRA maths and the decision guide
+- [ ] E4. Tuning Terraces (T4), with LoRA maths and the decision guide (split below)
+  - [x] E4a. (done 2026-12-08) Tuning solvers (`lib/solvers/tuning.ts`): LoRA params per layer and per model, alpha/r scaling (and rsLoRA), forward/merge/backward with B = 0 init, rank bound; fine-tuning memory calculator (full Adam vs LoRA vs QLoRA with NF4 block constants and double quantisation); Bradley-Terry reward-model loss, DPO loss + gradient + implicit rewards, the KL-regularised optimal policy, per-token KL-shaped RLHF reward, PPO clipped objective; distillation KD loss with the T^2 factor; a house decision guide (prompt vs RAG vs fine-tune vs train). Tests incl. finite differences and native numpy cross-checks.
+  - [ ] E4b. Lab module 20 `forge-lora` (`LoRALinear`: forward, backward, merge/unmerge, B = 0 init; finite-difference checks, frozen-base check, known-wrong versions).
+  - [ ] E4c. Lab module 21 `forge-dpo` (reward-model BT loss, DPO loss and gradient, implicit reward accuracy; finite-difference checks, known-wrong versions).
+  - [ ] E4d. `tuning` lessons + deck (`scripts/gen-tuning.mjs`, computed natively, solver-checked) incl. the decision guide, `adaptation-alignment` Readiness skill.
+  - [ ] E4e. Region art: Tuning Terraces tileset + map, guardian sprite (96x96), two trainers + `theme: "terraces"` backdrop (split into e1-e3 when started).
+  - [ ] E4f. Tuning Terraces guardian fight (`/guardian/terraces`, deck + Lab `forge-lora`, badge, Readiness evidence).
 - [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths
 
 ## Phase F: Act III regions (applied-AI core)

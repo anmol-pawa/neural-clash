@@ -1151,3 +1151,26 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: the Pretrain Peaks overworld is still a preview map only, as in every region. The Generalise trial reuses the shared companion fight.
 - Coverage check: Phase F (RAG, evals, agents) is still thin, and it is now mid-December. Per the E3a note, it should be pulled ahead of E5. E4 (Tuning Terraces) is next in order. The next run should decide whether to insert F-boxes before E5.
 - Next: E4 (Tuning Terraces: LoRA maths and the decision guide; split first).
+
+
+## 2026-12-08: E4a tuning solvers (`lib/solvers/tuning.ts`; E4 split)
+
+- Split E4 (Tuning Terraces) into E4a-E4f in `ROADMAP.md`: solvers, Lab 20 `forge-lora`, Lab 21 `forge-dpo`, lessons and deck, region art, and the guardian fight.
+- `lib/solvers/tuning.ts` (exported as `tuning` from `lib/solvers`):
+  - LoRA: params per layer `r (dIn + dOut)` and per model by target matrix, `alpha / r` and rsLoRA `alpha / sqrt(r)`, forward without forming `B A`, merge, and backward with W frozen.
+  - The fine-tuning memory calculator: full fine-tuning with mixed-precision Adam (16 B/param), LoRA (frozen 16-bit base plus adapters), and QLoRA (NF4 base plus quantisation constants: 0.5 bits single, about 0.127 bits double quantised, from the QLoRA paper's 64/256 blocks). Activations are excluded.
+  - Preference optimisation: stable softplus and sigma, the Bradley-Terry reward-model loss and gradient, DPO loss, gradient and implicit rewards with batch accuracy, the KL-regularised optimal policy, the KL-shaped per-token RLHF reward, and PPO's clipped surrogate with its gradient.
+  - KD distillation loss with the T^2 factor, its gradient, and a forgetting metric.
+  - The house decision guide `adaptationAdvice` (prompt -> +RAG for knowledge or citations -> +fine-tune for behaviour with at least 100 examples, or to shorten a working prompt; pretrain only when no usable base model exists). It is documented in CUR T4 as a heuristic, not a law.
+- `tests/tuning-solvers.test.ts` has 29 tests:
+  - Finite-difference checks on the LoRA dA, dB and dx, the reward-model loss, DPO and KD gradients.
+  - With B = 0, the adapted layer equals the base layer, and A gets zero gradient.
+  - Native numpy cross-checks: the merged weight with `rank(dW) <= r`, and a 50-pair DPO batch loss and accuracy.
+  - The KL optimum beats perturbed policies, and its implicit reward recovers r up to a constant. It tends to the argmax as beta -> 0 and to the reference as beta -> inf.
+  - The PPO clipping cases.
+  - The KD high-T limit tends to `(s - t) / K`.
+  - Decision-guide scenarios.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, existing warnings only; new files are clean), typecheck, test (65 files, 1081 pass), content:verify (all ok), build, build:pages. No UI changed, so there were no screenshots this run.
+- Coverage check: Phase F (RAG, evals, agents) is still the biggest interview gap. E4 continues because fine-tune vs RAG and LoRA/DPO are core applied-AI interview topics too. After E4f, consider pulling F2-F4 ahead of E5.
+- Known gaps: the memory calculator counts model states only (no activations or KV cache). PPO is covered at the objective level only, with no value or GAE solver.
+- Next: E4b (Lab module 20 `forge-lora`).
