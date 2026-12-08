@@ -1174,3 +1174,24 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Coverage check: Phase F (RAG, evals, agents) is still the biggest interview gap. E4 continues because fine-tune vs RAG and LoRA/DPO are core applied-AI interview topics too. After E4f, consider pulling F2-F4 ahead of E5.
 - Known gaps: the memory calculator counts model states only (no activations or KV cache). PPO is covered at the objective level only, with no value or GAE solver.
 - Next: E4b (Lab module 20 `forge-lora`).
+
+## 2026-12-08: E4b Lab module 20 `forge-lora`
+
+- New Lab `content/labs/forge-lora` ("Forge 20"): `lora_scale` (alpha / r and the rsLoRA alpha / sqrt(r)), `lora_param_count`, and `LoRALinear` with a frozen copied base W. It has A random and B = 0 at init, a forward that never forms B A, a backward that returns dA, dB and dx with no gradient for W, idempotent merge and unmerge, and an SGD `step` that refuses to train while merged.
+- Lesson (original wording): why B starts at zero (and why A = B = 0 is a dead adapter), the alpha/r scale vs rsLoRA, backward with a frozen base, merging for zero extra latency, and what rank buys you (Eckart-Young), stated as an empirical finding rather than a guarantee. It ends with further reading.
+- 19 hidden tests:
+  - A loop oracle for forward.
+  - Finite-difference checks on A, B and x across four configs, including rsLoRA.
+  - dA = 0 and dB != 0 at init.
+  - W stays bitwise unchanged through training.
+  - The merge/unmerge round trip, including merged gradients and idempotence; the caller's array is not aliased; and `step` raises while merged.
+  - Gradient descent fits a rank-2 change exactly and stops exactly at the Eckart-Young bound for a full-rank change at r = 1, 2 and 3.
+- 19 documented known-wrong versions, each failing at least one hidden test. There is a 4-rung hint ladder.
+- `tests/forge-lora.test.ts` cross-checks the Lab reference against `lib/solvers/tuning.ts` (`loraScale`, `loraParams`, `loraForward`, `loraMerge`, `loraBackward`).
+- Verification (`PATH=/usr/bin:$PATH`):
+  - lint (0 errors, existing warnings only), typecheck.
+  - test (66 files pass; `py.core` needs the Pyodide staging from `npm run build` in a fresh container).
+  - content:verify (`labs/forge-lora` ok), build, build:pages.
+  - `LAB=forge-lora node scripts/smoke-labs.mjs`: the reference is accepted 19/19 in in-browser Pyodide at desktop and iPhone 14, with no overflow and no console errors. The screenshots showed a readable lesson, the hint ladder and the results list.
+- Known gaps: no adapter dropout, no multi-target or QLoRA-quantised base in the Lab (covered by the solver only). `forge-lora` is not yet wired to Readiness or a guardian (E4d/E4f).
+- Next: E4c (Lab module 21 `forge-dpo`).

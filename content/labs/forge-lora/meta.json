@@ -1,0 +1,38 @@
+{
+  "id": "forge-lora",
+  "title": "Forge 20: LoRA, a low-rank adapter on a frozen layer (forward, backward, merge)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "lora_scale",
+    "lora_param_count",
+    "LoRALinear"
+  ],
+  "wrong": {
+    "scale_ignores_rank.py": "uses alpha as the scale, so changing the rank silently changes how big the update is",
+    "rslora_divides_by_r.py": "the rsLoRA option still divides by r instead of sqrt(r)",
+    "scale_no_rank_check.py": "accepts a rank of 0 or below instead of raising ValueError",
+    "param_count_full_matrix.py": "counts d_in * d_out trainable parameters, the full matrix, instead of r (d_in + d_out)",
+    "init_b_random.py": "initialises B randomly, so the adapted model no longer equals the pre-trained model at step 0",
+    "init_both_zero.py": "initialises A to zero as well as B, so both gradients are zero and the adapter can never start learning",
+    "init_no_rank_check.py": "accepts a rank of 0 or one larger than min(d_in, d_out)",
+    "shares_callers_weight.py": "keeps the caller's array as W and merges in place, so merging changes the pre-trained weight it was given",
+    "forward_no_scale.py": "leaves the scale out of the low-rank path in forward",
+    "forward_merged_double_counts.py": "after merging, forward still adds the low-rank path, so the update is applied twice",
+    "dA_missing_scale.py": "leaves the scale out of dA",
+    "dB_missing_scale.py": "leaves the scale out of dB",
+    "dx_base_path_only.py": "the input gradient flows only through W and misses the adapter path",
+    "dx_merged_double_counts.py": "after merging, the input gradient adds the adapter path on top of the merged W",
+    "returns_base_gradient.py": "returns a gradient for W and step trains it, so the base is not frozen any more",
+    "merge_not_idempotent.py": "a second merge adds the update again",
+    "unmerge_always_subtracts.py": "unmerge subtracts the update even when the layer is not merged",
+    "merge_without_scale.py": "merges B @ A without the scale, so the merged layer gives different outputs",
+    "step_while_merged.py": "lets step train a merged layer, leaving a stale update baked into W"
+  },
+  "hints": [
+    "lora_scale is alpha / r (or alpha / math.sqrt(r)) after a rank check. In __init__, copy W with np.array(W, dtype=float), draw A from np.random.default_rng(seed) exactly as the docstring says, and make B with np.zeros((d_out, r)).",
+    "forward: x @ self.W.T + self.scale * ((x @ self.A.T) @ self.B.T) when unmerged, only x @ self.W.T when merged. merge and unmerge add or subtract self.delta() and flip self.merged, but only when the flag says they need to.",
+    "backward: with h = x @ A.T and gyB = gy @ B, dB = scale * gy.T @ h and dA = scale * gyB.T @ x. Check the shapes: dB is (d_out, r) and dA is (r, d_in).",
+    "dx is gy @ W plus scale * gyB @ A when unmerged. When merged, W already contains the update, so dx is just gy @ W. Never return a gradient for W, and refuse to step while merged."
+  ]
+}
