@@ -1225,3 +1225,14 @@ Append a dated entry after every run: what changed, how it was verified (command
   - Not yet wired to Readiness or a guardian (E4d and E4f).
 - CI: GitHub Actions should run again from 2026-11-01. Checked after pushing.
 - Next: E4d (`tuning` lessons + deck, `adaptation-alignment` Readiness skill).
+
+## 2026-12-09: E4d Tuning Terraces lessons + deck, `adaptation-alignment` Readiness skill
+
+- New `scripts/gen-tuning.mjs` writes `content/decks/tuning.json` (47 cards: 18 predict, 4 shape, 3 derive, 15 concept, 2 multi-select, 5 tap-the-bug) and `content/lessons/tuning.json` (3 lessons). Every predict, shape and derive answer and every lesson output is computed by native Python/numpy; `--check` fails if the JSON is stale.
+  - Topics: `tn-lora` (params, alpha/r vs rsLoRA, B = 0 init, rank, merging), `tn-memory` (full vs LoRA vs QLoRA, NF4 constants and double quantisation), `tn-preference` (Bradley-Terry, RM loss, RLHF shaped rewards, PPO clip, KL-optimal policy, DPO margin, loss, gradient weight, RLAIF, reward hacking), `tn-sft` (response-only SFT loss, distillation with T^2, forgetting, evaluating tuned models), `tn-decide` (the house prompt vs RAG vs fine-tune vs train guide).
+  - Lessons (original wording): "LoRA and the memory of fine-tuning", "Preference tuning: reward models, RLHF and DPO", "SFT, distillation, forgetting and the decision guide".
+- `tests/tuning-deck.test.ts` cross-checks the answers against `lib/solvers/tuning.ts` (`loraParams`, `loraModelParams`, `loraScale`, `loraForward`/`loraBackward`, `tuneMemory`, `quantConstantBits`, `btProb`, `rewardModelLoss`, `dpoLoss`, `dpoBatch`, `klOptimalPolicy`, `shapedRewards`, `ppoClip`, `kdLoss`, `forgetting`). The four decision-scenario cards must equal `adaptationAdvice()`.
+- New Readiness skill `adaptation-alignment` (tuning deck, Labs `forge-lora` and `forge-dpo`, guardian `guardian:tuning-terraces`), weighted in the applied-AI System design round. The deck is wired into Daily Sync and Readiness.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (68 files, 1097 pass), content:verify (all ok), build, build:pages. `smoke-learn` and `smoke-readiness` at desktop and iPhone 14 all PASS: no overflow, no console errors. I looked at the screenshots. The preference lesson is readable on iPhone, with outputs shown and long code lines scrolling inside their blocks. Readiness lists the new skill under System design.
+- Known gaps: the decision guide is a house heuristic (stated as such). No GRPO/IPO/KTO cards. The guardian fight comes in E4f, so the guardian evidence cannot be earned yet.
+- Next: E4e (Tuning Terraces region art, split into e1-e3).

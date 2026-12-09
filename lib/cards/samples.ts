@@ -12,6 +12,7 @@ import deckDrift from "@/content/decks/drift.json";
 import deckAttention from "@/content/decks/attention.json";
 import deckTokens from "@/content/decks/tokens.json";
 import deckPretrain from "@/content/decks/pretrain.json";
+import deckTuning from "@/content/decks/tuning.json";
 import deckStrategy from "@/content/decks/foundations-strategy.json";
 import { loadDeck } from "./loader";
 import { GENERATORS } from "./generators";
@@ -90,6 +91,8 @@ export const ATTENTION_DECK = loadDeck(deckAttention);
 export const TOKENS_DECK = loadDeck(deckTokens);
 /** Pretrain Peaks (CUR T3): data pipelines, scaling laws, compute and cost, number formats, parallelism and mixture of experts. */
 export const PRETRAIN_DECK = loadDeck(deckPretrain);
+/** Tuning Terraces (CUR T4): LoRA and QLoRA, fine-tuning memory, reward models, RLHF and DPO, SFT, distillation, forgetting and the decision guide. */
+export const TUNING_DECK = loadDeck(deckTuning);
 
 /** A varied deck: hand-written cards plus solver-generated ones, shuffled by a seed. */
 export function demoDeck(seed: number): Card[] {
