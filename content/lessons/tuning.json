@@ -1,0 +1,207 @@
+{
+  "id": "tuning-lessons",
+  "title": "Tuning Terraces lessons",
+  "lessons": [
+    {
+      "id": "tuning-lora-memory-lesson",
+      "title": "LoRA and the memory of fine-tuning",
+      "topics": [
+        "tn-lora",
+        "tn-memory"
+      ],
+      "intro": "Fine-tuning every weight of a large model needs gradients and optimiser state for every weight. LoRA freezes the base and learns a low-rank change instead, and QLoRA also stores the frozen base in 4 bits. This lesson counts what each choice costs, using the same maths as Forge 20.",
+      "takeaways": [
+        "LoRA trains r (d_in + d_out) parameters per layer; the update B A has rank at most r.",
+        "B = 0 and A random: the model starts exactly at the base, and B gets a gradient first.",
+        "Merging W + s B A serves at the base model's cost; unmerged adapters can be swapped per request.",
+        "Full Adam needs about 16 bytes per parameter; LoRA about 2 plus adapters; QLoRA about 0.52 plus adapters."
+      ],
+      "trap": "Initialising both LoRA matrices randomly (the model starts off worse than the base) or both at zero (neither ever gets a gradient).",
+      "sections": [
+        {
+          "heading": "Freeze W, learn B A",
+          "text": "A LoRA layer computes y = x W^T + s (x A^T) B^T, with W frozen, A of shape (r, d_in), B of shape (d_out, r) and s the scale. Only A and B train, so a layer costs r (d_in + d_out) parameters instead of d_in x d_out.",
+          "code": [
+            "d = 4096",
+            "for r in [4, 8, 16, 64]:",
+            "    p = r * (d + d)",
+            "    print(f'r={r:3d}  {p:8,d} params  {p / (d * d):.2%} of the layer')"
+          ],
+          "output": "r=  4    32,768 params  0.20% of the layer\nr=  8    65,536 params  0.39% of the layer\nr= 16   131,072 params  0.78% of the layer\nr= 64   524,288 params  3.12% of the layer"
+        },
+        {
+          "heading": "Why B starts at zero",
+          "text": "If B = 0 at the start, the adapter adds nothing and training starts from the base model. The gradient for A is proportional to B, so it is zero on the first step, but the gradient for B is not: B moves first, then A starts learning. If both started at zero, both gradients would stay zero forever.",
+          "code": [
+            "rng = np.random.default_rng(0)",
+            "W = rng.normal(size=(6, 4))",
+            "A, B = rng.normal(size=(2, 4)) * 0.5, np.zeros((6, 2))",
+            "x, gy, s = rng.normal(size=(3, 4)), rng.normal(size=(3, 6)), 2.0",
+            "y = x @ W.T + s * (x @ A.T) @ B.T",
+            "dA = s * (gy @ B).T @ x",
+            "dB = s * gy.T @ (x @ A.T)",
+            "print('same as base:', np.array_equal(y, x @ W.T))",
+            "print('|dA| =', float(np.abs(dA).max()), ' |dB| =', round(float(np.abs(dB).max()), 3))"
+          ],
+          "output": "same as base: True\n|dA| = 0.0  |dB| = 3.441"
+        },
+        {
+          "heading": "alpha / r, and rsLoRA",
+          "text": "The update is scaled by alpha / r, so that changing r does not require retuning the learning rate from scratch. In practice, at a fixed alpha the update shrinks quickly as r grows; rank-stabilised LoRA divides by sqrt(r) instead.",
+          "code": [
+            "alpha = 16",
+            "for r in [4, 8, 16, 64]:",
+            "    print(r, alpha / r, round(alpha / r ** 0.5, 3))"
+          ],
+          "output": "4 4.0 8.0\n8 2.0 5.657\n16 1.0 4.0\n64 0.25 2.0"
+        },
+        {
+          "heading": "Merging for zero extra latency",
+          "text": "Because the update is linear, W' = W + s B A gives exactly the same outputs. A merged model costs the same to serve as the base. An unmerged adapter costs a little more compute, but many adapters can share one base.",
+          "code": [
+            "rng = np.random.default_rng(2)",
+            "W = rng.normal(size=(8, 6))",
+            "A, B = rng.normal(size=(2, 6)), rng.normal(size=(8, 2))",
+            "x, s = rng.normal(size=(5, 6)), 0.5",
+            "y_adapter = x @ W.T + s * (x @ A.T) @ B.T",
+            "y_merged = x @ (W + s * B @ A).T",
+            "print(np.allclose(y_adapter, y_merged), np.linalg.matrix_rank(s * B @ A))"
+          ],
+          "output": "True 2"
+        },
+        {
+          "heading": "Full vs LoRA vs QLoRA memory",
+          "text": "Full fine-tuning with mixed-precision Adam needs about 16 bytes per parameter. LoRA keeps a 2-byte frozen base and pays 16 bytes per adapter parameter. QLoRA stores the base in 4-bit NF4 with one scale per 64 weights, and double quantisation shrinks those scales to about 0.127 extra bits per weight. These figures cover model state only; activations come on top.",
+          "code": [
+            "N, T = 7e9, 4e7",
+            "dq = 8 / 64 + 32 / (64 * 256)",
+            "for name, gb in [('full', 16 * N), ('lora', 2 * N + 16 * T), ('qlora', N * (4 + dq) / 8 + 16 * T)]:",
+            "    print(f'{name:6s}{gb / 1e9:7.2f} GB')"
+          ],
+          "output": "full   112.00 GB\nlora    14.64 GB\nqlora    4.25 GB"
+        }
+      ]
+    },
+    {
+      "id": "tuning-preference-lesson",
+      "title": "Preference tuning: reward models, RLHF and DPO",
+      "topics": [
+        "tn-preference"
+      ],
+      "intro": "Supervised fine-tuning teaches a model what a good answer looks like. Preference tuning teaches it which of two answers people prefer. This lesson builds the Bradley-Terry reward model, the RLHF objective with its KL leash, and DPO, which gets the same optimum without a separate reward model. Forge 21 implements all of it.",
+      "takeaways": [
+        "Bradley-Terry: P(a beats b) = sigma(r_a - r_b); only reward differences matter.",
+        "RLHF maximises reward minus beta KL to a reference; PPO clips the ratio so updates stay small.",
+        "DPO's implicit reward is beta log(pi / pi_ref); the loss is softplus(-margin), and the gradient weight is sigma(-margin).",
+        "Training-pair accuracy is not generation quality; evaluate what the model writes."
+      ],
+      "trap": "Reading a rising reward-model score or a high DPO pair accuracy as proof of better answers. Both are proxies; only held-out generation evals (human or calibrated judge) show quality.",
+      "sections": [
+        {
+          "heading": "Bradley-Terry",
+          "text": "A reward model gives each response a score, and the chance that response a beats b is sigma(r_a - r_b). Training minimises -log sigma(r_chosen - r_rejected). Only differences matter, so scores have no absolute meaning.",
+          "code": [
+            "import math",
+            "for gap in [-2, 0, 0.5, 1.5, 4]:",
+            "    p = 1 / (1 + math.exp(-gap))",
+            "    print(f'gap {gap:4}: P(chosen wins) = {p:.4f}, loss = {-math.log(p):.4f}')"
+          ],
+          "output": "gap   -2: P(chosen wins) = 0.1192, loss = 2.1269\ngap    0: P(chosen wins) = 0.5000, loss = 0.6931\ngap  0.5: P(chosen wins) = 0.6225, loss = 0.4741\ngap  1.5: P(chosen wins) = 0.8176, loss = 0.2014\ngap    4: P(chosen wins) = 0.9820, loss = 0.0181"
+        },
+        {
+          "heading": "RLHF: reward plus a KL leash",
+          "text": "RLHF with PPO maximises the reward model's score minus beta times the KL divergence from a reference policy. In practice each token pays -beta (log pi - log pi_ref), and the final token also receives the score. PPO then clips the probability ratio so that no single update moves the policy too far.",
+          "code": [
+            "beta = 0.1",
+            "lp, lref = np.array([-1.0, -2.0, -0.5]), np.array([-1.2, -2.5, -1.0])",
+            "r = -beta * (lp - lref)",
+            "r[-1] += 1.0",
+            "print('shaped rewards', np.round(r, 3).tolist())",
+            "clip = lambda rho, a: min(rho * a, float(np.clip(rho, 0.8, 1.2)) * a)",
+            "print('ppo', [round(clip(rho, a), 3) for rho, a in [(1.5, 1), (0.9, 1), (0.5, -1)]])"
+          ],
+          "output": "shaped rewards [-0.02, -0.05, 0.95]\nppo [1.2, 0.9, -0.8]"
+        },
+        {
+          "heading": "The KL-optimal policy",
+          "text": "The objective E[r] - beta KL(pi || pi_ref) has a closed-form optimum: pi*(y) is proportional to pi_ref(y) exp(r(y) / beta). A small beta chases the reward, and a large beta stays near the reference.",
+          "code": [
+            "ref, r = np.array([0.5, 0.3, 0.2]), np.array([1.0, 0.0, 0.0])",
+            "for beta in [4.0, 1.0, 0.25, 0.05]:",
+            "    w = ref * np.exp(r / beta)",
+            "    print(beta, np.round(w / w.sum(), 3).tolist())"
+          ],
+          "output": "4.0 [0.562, 0.263, 0.175]\n1.0 [0.731, 0.161, 0.108]\n0.25 [0.982, 0.011, 0.007]\n0.05 [1.0, 0.0, 0.0]"
+        },
+        {
+          "heading": "DPO: the reward is hidden in the policy",
+          "text": "Solve the optimum for r: r(y) = beta log(pi(y) / pi_ref(y)) + beta log Z. Inside a pair the log Z cancels, so the Bradley-Terry loss can be written directly in the policy's log-probs. Each pair's gradient is weighted by sigma(-margin), so pairs the policy still ranks wrongly get the largest push.",
+          "code": [
+            "beta = 0.1",
+            "pairs = [(-12.0, -14.0, -15.0, -14.0), (-9.0, -9.0, -9.0, -9.0), (-20.0, -18.0, -10.0, -13.0)]",
+            "for pc, rc, pr, rr in pairs:",
+            "    m = beta * ((pc - rc) - (pr - rr))",
+            "    print(f'margin {m:5.2f}  loss {np.logaddexp(0, -m):.4f}  weight {1 / (1 + np.exp(m)):.3f}')"
+          ],
+          "output": "margin  0.30  loss 0.5544  weight 0.426\nmargin  0.00  loss 0.6931  weight 0.500\nmargin -0.50  loss 0.9741  weight 0.622"
+        },
+        {
+          "heading": "RLAIF and constitutional-style training",
+          "text": "The same pipelines work when an AI model, rather than a person, produces the preference labels or critiques, guided by a written list of principles. This is cheaper and faster, but the labelling model's biases become the policy's, so you measure its agreement with human labels on an audited sample, exactly as you would calibrate an LLM judge. As with any learned reward, optimising too hard against it finds its blind spots."
+        }
+      ]
+    },
+    {
+      "id": "tuning-sft-decide-lesson",
+      "title": "SFT, distillation, forgetting and the decision guide",
+      "topics": [
+        "tn-sft",
+        "tn-decide"
+      ],
+      "intro": "Before any tuning, decide whether tuning is the right tool at all. This lesson covers supervised fine-tuning on responses, distilling a large teacher into a small student, measuring what tuning makes the model forget, and the house decision guide for prompt vs RAG vs fine-tune vs train.",
+      "takeaways": [
+        "SFT is cross-entropy over response tokens only.",
+        "Distillation uses T^2 KL between softened teacher and student distributions.",
+        "Measure forgetting with a general suite and safety checks scored before and after tuning.",
+        "Knowledge gap: retrieval. Behaviour gap with enough examples: fine-tune. Nothing usable: pretrain."
+      ],
+      "trap": "Fine-tuning to teach the model facts that change. The facts go stale with every update, cannot be cited, and are less reliable than retrieving them.",
+      "sections": [
+        {
+          "heading": "SFT trains on the response only",
+          "text": "Supervised fine-tuning is next-token cross-entropy on prompt-response pairs, with the prompt tokens masked out so the mean is taken over the response tokens only. Averaging over the wrong set of tokens changes what the model learns and how pairs of different lengths are weighted.",
+          "code": [
+            "nll = np.array([2.1, 1.7, 3.0, 0.4, 0.6, 0.2, 0.3])",
+            "is_response = np.array([0, 0, 0, 1, 1, 1, 1])",
+            "print('all tokens  ', round(float(nll.mean()), 4))",
+            "print('response only', round(float((nll * is_response).sum() / is_response.sum()), 4))"
+          ],
+          "output": "all tokens   1.1857\nresponse only 0.375"
+        },
+        {
+          "heading": "Distillation with soft targets",
+          "text": "A student learns from the teacher's probabilities softened by a temperature T, through T^2 KL(teacher_T || student_T). Softening shows how the teacher ranks the wrong answers, and the T^2 factor keeps the gradient size comparable as T changes.",
+          "code": [
+            "t, s = np.array([4.0, 1.0, 0.0]), np.array([1.0, 2.0, 0.0])",
+            "def soft(z, T):",
+            "    e = np.exp(z / T - (z / T).max())",
+            "    return e / e.sum()",
+            "for T in [1.0, 2.0, 4.0, 8.0]:",
+            "    p, q = soft(t, T), soft(s, T)",
+            "    kl = float(np.sum(p * np.log(p / q)))",
+            "    print(f'T={T}: teacher {np.round(p, 3).tolist()}  KL {kl:.4f}  T^2 KL {T * T * kl:.4f}')"
+          ],
+          "output": "T=1.0: teacher [0.936, 0.047, 0.017]  KL 1.1038  T^2 KL 1.1038\nT=2.0: teacher [0.736, 0.164, 0.1]  KL 0.3960  T^2 KL 1.5839\nT=4.0: teacher [0.543, 0.257, 0.2]  KL 0.1028  T^2 KL 1.6451\nT=8.0: teacher [0.436, 0.3, 0.264]  KL 0.0246  T^2 KL 1.5760"
+        },
+        {
+          "heading": "Catastrophic forgetting and evaluating a tuned model",
+          "text": "Tuning on a narrow task can erode skills you did not train for. Measure it: score a fixed general-skills suite and your safety checks before and after tuning, next to the task eval on held-out data. Lower learning rates, LoRA, fewer epochs and mixing in some general data are the usual mitigations, and each should show up as a smaller drop on that suite. Training loss and the model grading itself are not evidence."
+        },
+        {
+          "heading": "Prompt vs RAG vs fine-tune vs train",
+          "text": "The house decision guide (a stated heuristic, not a law): start with a prompt and an eval set. Add retrieval when the gap is knowledge, especially knowledge that changes or must be cited. Add fine-tuning (LoRA first) when the gap is behaviour that prompting cannot hold, or when a working prompt is too long or slow at volume, and only with about 100 or more good examples. Pretrain or continue pretraining only when no usable base model covers your language, modality or domain. Retrieval and fine-tuning solve different problems, so many products use both."
+        }
+      ]
+    }
+  ]
+}

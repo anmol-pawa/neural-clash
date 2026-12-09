@@ -1,0 +1,789 @@
+{
+  "id": "tuning",
+  "title": "Tuning Terraces: LoRA, fine-tuning memory, preference optimisation, distillation and the decision guide",
+  "cards": [
+    {
+      "id": "tn-lora-params",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-lora",
+      "prompt": "What does this print? (Trainable LoRA parameters for one 4096 x 4096 projection at rank 8, and the fraction of the layer they represent, rounded to 4 places.)",
+      "code": [
+        "d_in, d_out, r = 4096, 4096, 8",
+        "p = r * (d_in + d_out)",
+        "print(p, round(p / (d_in * d_out), 4))"
+      ],
+      "choices": [
+        "32768 0.002",
+        "65536 0.0039",
+        "16777216 1.0",
+        "131072 0.0078"
+      ],
+      "answer": 1,
+      "explanation": "A is r x d_in and B is d_out x r, so the adapter has r (d_in + d_out) = 8 x 8192 = 65,536 parameters, about 0.4% of the 16.8M in the frozen matrix. The update B A is still a full 4096 x 4096 matrix, just one of rank at most 8."
+    },
+    {
+      "id": "tn-lora-model",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-lora",
+      "prompt": "What does this print? (LoRA at rank 16 on the q and v projections of a 32-layer model with d_model = 4096: trainable parameters in millions, rounded to 2 places.)",
+      "code": [
+        "d, r, layers = 4096, 16, 32",
+        "per_layer = 2 * r * (d + d)",
+        "print(round(layers * per_layer / 1e6, 2))"
+      ],
+      "choices": [
+        "8.39",
+        "4.19",
+        "16.78",
+        "0.26"
+      ],
+      "answer": 0,
+      "explanation": "Each targeted square projection adds r (d + d) = 131,072 parameters; two targets per layer over 32 layers gives 8.39M. Adding k, o and the two FFN matrices grows this several times over, which is why the choice of targets matters as much as the rank."
+    },
+    {
+      "id": "tn-lora-scale",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-lora",
+      "prompt": "What does this print? (The update scale for alpha = 16 at ranks 8 and 64, first with standard LoRA's alpha / r, then with rsLoRA's alpha / sqrt(r), rounded to 3 places.)",
+      "code": [
+        "alpha = 16",
+        "print([alpha / r for r in (8, 64)], [round(alpha / r ** 0.5, 3) for r in (8, 64)])"
+      ],
+      "choices": [
+        "[2.0, 2.0] [2.0, 2.0]",
+        "[0.5, 4.0] [0.177, 0.5]",
+        "[2.0, 0.25] [2.0, 0.25]",
+        "[2.0, 0.25] [5.657, 2.0]"
+      ],
+      "answer": 3,
+      "explanation": "With alpha / r, raising the rank from 8 to 64 shrinks the scale 8 times, so a fixed alpha makes higher ranks learn more slowly. rsLoRA divides by sqrt(r) instead; its scale still falls with r, but only by sqrt(8), which keeps the update's size more stable as rank grows."
+    },
+    {
+      "id": "tn-lora-init",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-lora",
+      "prompt": "What does this print? (A LoRA layer at initialisation, with A random and B = 0: is the output identical to the frozen base, and what is the largest entry of the gradient for A?)",
+      "code": [
+        "rng = np.random.default_rng(0)",
+        "W = rng.normal(size=(6, 4))",
+        "A, B = rng.normal(size=(2, 4)) * 0.5, np.zeros((6, 2))",
+        "x, gy, s = rng.normal(size=(3, 4)), rng.normal(size=(3, 6)), 2.0",
+        "y = x @ W.T + s * (x @ A.T) @ B.T",
+        "dA = s * (gy @ B).T @ x",
+        "print(np.array_equal(y, x @ W.T), float(np.abs(dA).max()))"
+      ],
+      "choices": [
+        "False 0.0",
+        "True 1.0",
+        "True 0.0",
+        "False nan"
+      ],
+      "answer": 2,
+      "explanation": "With B = 0 the adapter adds exactly zero, so training starts from the base model's behaviour. dA is proportional to B, so it is zero on the first step, but dB = s gy^T (x A^T) is not, so B moves first and A follows. Setting both to zero would leave both gradients at zero forever."
+    },
+    {
+      "id": "tn-lora-rank",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-lora",
+      "prompt": "What does this print? (Ranks of a rank-4 LoRA update B A for a 64 x 64 layer, and of the merged weight W + B A.)",
+      "code": [
+        "rng = np.random.default_rng(1)",
+        "W = rng.normal(size=(64, 64))",
+        "B, A = rng.normal(size=(64, 4)), rng.normal(size=(4, 64))",
+        "print(np.linalg.matrix_rank(B @ A), np.linalg.matrix_rank(W + B @ A))"
+      ],
+      "choices": [
+        "64 64",
+        "4 64",
+        "4 4",
+        "8 68"
+      ],
+      "answer": 1,
+      "explanation": "B A is a product through a 4-dimensional bottleneck, so its rank is at most 4. The merged weight is still full rank: LoRA restricts the change, not the model. That is the bet LoRA makes, that a useful fine-tuning change is close to low rank."
+    },
+    {
+      "id": "tn-mem-full-lora",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-memory",
+      "prompt": "What does this print? (GB of model state for a 7B model: full fine-tuning with mixed-precision Adam at 16 bytes per parameter, then LoRA with a frozen 2-byte base and 40M trainable adapter parameters at 16 bytes each.)",
+      "code": [
+        "N, T = 7e9, 4e7",
+        "print(16 * N / 1e9, (2 * N + 16 * T) / 1e9)"
+      ],
+      "choices": [
+        "112.0 14.64",
+        "14.0 14.0",
+        "112.0 112.64",
+        "56.0 7.32"
+      ],
+      "answer": 0,
+      "explanation": "Full fine-tuning pays for gradients and Adam state on every weight: 112 GB before activations. LoRA keeps only the base weights (14 GB) and pays the full 16 bytes on 40M adapter parameters (0.64 GB). Activations still scale with batch and sequence length in both cases."
+    },
+    {
+      "id": "tn-qlora-bits",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-memory",
+      "prompt": "What does this print? (Extra bits per base weight for NF4 quantisation constants: one fp32 absmax per 64-weight block, then with double quantisation storing those constants in 8 bits plus one fp32 per 256 of them, rounded to 3 places.)",
+      "code": [
+        "print(32 / 64, round(8 / 64 + 32 / (64 * 256), 3))"
+      ],
+      "choices": [
+        "0.5 0.5",
+        "0.125 0.002",
+        "4.5 4.127",
+        "0.5 0.127"
+      ],
+      "answer": 3,
+      "explanation": "One 32-bit scale shared by 64 weights costs 0.5 bits per weight, an eighth of the 4-bit payload. Quantising the scales themselves to 8 bits (with a second-level fp32 scale every 256 blocks) cuts that to about 0.127 bits: roughly 3 GB saved on a 65B model."
+    },
+    {
+      "id": "tn-qlora-mem",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-memory",
+      "prompt": "What does this print? (GB of model state for QLoRA on a 7B model: a 4-bit NF4 base with double-quantised constants, plus 40M adapter parameters at 16 bytes each, rounded to 2 places.)",
+      "code": [
+        "N, T = 7e9, 4e7",
+        "dq = 8 / 64 + 32 / (64 * 256)",
+        "print(round((N * (4 + dq) / 8 + 16 * T) / 1e9, 2))"
+      ],
+      "choices": [
+        "3.5",
+        "14.64",
+        "4.25",
+        "28.0"
+      ],
+      "answer": 2,
+      "explanation": "The base costs 7e9 x 4.127 / 8 = 3.61 GB and the adapters 0.64 GB. That is why a 7B model can be fine-tuned on a single consumer-class GPU, while full fine-tuning needs a multi-GPU node. Compute still runs in 16 bits: weights are dequantised block by block for each matmul."
+    },
+    {
+      "id": "tn-bt-prob",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (Bradley-Terry probability that a response with reward 2.0 is preferred over one with reward 0.5, rounded to 4 places.)",
+      "code": [
+        "import math",
+        "print(round(1 / (1 + math.exp(-(2.0 - 0.5))), 4))"
+      ],
+      "choices": [
+        "0.1824",
+        "0.8176",
+        "0.5",
+        "0.6225"
+      ],
+      "answer": 1,
+      "explanation": "Bradley-Terry models a preference as sigma(r_chosen - r_rejected), so only the difference of rewards matters: sigma(1.5) = 0.8176. Adding a constant to every reward changes nothing, which is why a reward model's raw scores have no absolute meaning."
+    },
+    {
+      "id": "tn-rm-loss",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (The reward-model loss -log sigma(r_c - r_r) for a tied pair, and for a pair where the rejected response scores 2 higher, rounded to 4 places.)",
+      "code": [
+        "def rm_loss(rc, rr):",
+        "    return float(np.logaddexp(0, rr - rc))",
+        "print(round(rm_loss(1.0, 1.0), 4), round(rm_loss(0.0, 2.0), 4))"
+      ],
+      "choices": [
+        "0.6931 2.1269",
+        "0.0 2.0",
+        "0.5 0.1192",
+        "0.6931 0.1269"
+      ],
+      "answer": 0,
+      "explanation": "-log sigma(z) = softplus(-z) = log(1 + e^-z). A tie costs log 2 = 0.6931. Getting the order wrong by 2 costs 2.1269, close to the margin itself: the loss grows about linearly for confident mistakes and falls towards 0 for confident right answers."
+    },
+    {
+      "id": "tn-dpo-margin",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (DPO with beta = 0.1. Summed log-probs: policy chosen -12, reference chosen -14, policy rejected -15, reference rejected -14. The implicit rewards and the loss, rounded.)",
+      "code": [
+        "beta = 0.1",
+        "pc, rc, pr, rr = -12.0, -14.0, -15.0, -14.0",
+        "r_c, r_r = beta * (pc - rc), beta * (pr - rr)",
+        "print(round(r_c, 3), round(r_r, 3), round(float(np.logaddexp(0, -(r_c - r_r))), 4))"
+      ],
+      "choices": [
+        "0.2 -0.1 0.8544",
+        "-0.2 0.1 0.8544",
+        "1.2 1.5 0.5544",
+        "0.2 -0.1 0.5544"
+      ],
+      "answer": 3,
+      "explanation": "The implicit reward of a response is beta times how much more likely the policy makes it than the reference. The chosen response gained 2 nats (+0.2) and the rejected lost 1 (-0.1), so the margin is 0.3 and the loss is softplus(-0.3) = 0.5544, below log 2 because the pair is already ranked correctly."
+    },
+    {
+      "id": "tn-dpo-init",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (DPO at the start of training, when the policy is still a copy of the reference: the mean loss over three pairs, rounded to 4 places, and the implicit-reward accuracy with ties counted as wrong.)",
+      "code": [
+        "beta = 0.1",
+        "pc, pr = np.array([-10.0, -8.0, -12.0]), np.array([-11.0, -9.0, -7.0])",
+        "rc, rr = pc.copy(), pr.copy()",
+        "m = beta * ((pc - rc) - (pr - rr))",
+        "print(round(float(np.logaddexp(0, -m).mean()), 4), float((m > 0).mean()))"
+      ],
+      "choices": [
+        "0.0 1.0",
+        "0.6931 0.5",
+        "0.6931 0.0",
+        "0.6931 1.0"
+      ],
+      "answer": 2,
+      "explanation": "Every margin is exactly 0 at the start, whatever the raw log-probs are, so every pair costs log 2 and no pair is ranked yet. The raw log-probs (the rejected response of the third pair is more likely than the chosen one) do not matter; only the change from the reference does."
+    },
+    {
+      "id": "tn-dpo-grad",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (The DPO gradient with respect to the chosen log-prob, -beta sigma(-margin), with beta = 0.1, for a margin of 0 and a margin of 3, rounded to 4 places.)",
+      "code": [
+        "beta = 0.1",
+        "g = lambda m: -beta / (1 + np.exp(m))",
+        "print(round(float(g(0.0)), 4), round(float(g(3.0)), 4))"
+      ],
+      "choices": [
+        "-0.05 -0.05",
+        "-0.05 -0.0047",
+        "-0.05 -0.0953",
+        "0.05 0.0047"
+      ],
+      "answer": 1,
+      "explanation": "sigma(-m) weights each pair by how wrong the policy still is: an unranked pair gets half of beta, while a pair already ahead by 3 gets under 5% of beta. This self-weighting is why DPO keeps working on the hard pairs instead of piling margin onto easy ones."
+    },
+    {
+      "id": "tn-kl-optimal",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (The optimum of expected reward minus beta KL(pi || pi_ref) over three responses with reference probabilities [0.5, 0.3, 0.2] and rewards [1, 0, 0], for beta = 1 and beta = 0.25, rounded to 3 places.)",
+      "code": [
+        "ref, r = np.array([0.5, 0.3, 0.2]), np.array([1.0, 0.0, 0.0])",
+        "def opt(beta):",
+        "    w = ref * np.exp(r / beta)",
+        "    return np.round(w / w.sum(), 3).tolist()",
+        "print([opt(1.0), opt(0.25)])"
+      ],
+      "choices": [
+        "[[0.731, 0.161, 0.108], [0.982, 0.011, 0.007]]",
+        "[[0.5, 0.3, 0.2], [0.5, 0.3, 0.2]]",
+        "[[1.0, 0.0, 0.0], [1.0, 0.0, 0.0]]",
+        "[[0.576, 0.212, 0.212], [0.731, 0.161, 0.108]]"
+      ],
+      "answer": 0,
+      "explanation": "The optimal policy reweights the reference by exp(r / beta). A large beta keeps it close to the reference; a small beta pushes almost all mass onto the best response. DPO inverts this formula: the reward is beta log(pi / pi_ref) plus a constant that cancels within a pair."
+    },
+    {
+      "id": "tn-shaped",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (RLHF per-token rewards with beta = 0.1: each token pays -beta (log pi - log pi_ref), and the last token also gets the reward-model score 1.0. Policy log-probs [-1, -2, -0.5], reference [-1.2, -2.5, -1.0], rounded to 3 places.)",
+      "code": [
+        "beta, score = 0.1, 1.0",
+        "lp, lref = np.array([-1.0, -2.0, -0.5]), np.array([-1.2, -2.5, -1.0])",
+        "r = -beta * (lp - lref)",
+        "r[-1] += score",
+        "print(np.round(r, 3).tolist())"
+      ],
+      "choices": [
+        "[0.0, 0.0, 1.0]",
+        "[0.02, 0.05, 1.05]",
+        "[-0.02, -0.05, -0.05]",
+        "[-0.02, -0.05, 0.95]"
+      ],
+      "answer": 3,
+      "explanation": "Each token the policy makes more likely than the reference pays a small KL penalty, and the sequence-level score arrives only at the end. The penalty is the leash that stops PPO from drifting into text that fools the reward model."
+    },
+    {
+      "id": "tn-ppo-clip",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-preference",
+      "prompt": "What does this print? (PPO's clipped objective min(rho A, clip(rho, 0.8, 1.2) A) for (rho, A) = (1.5, +1), (0.5, +1) and (0.5, -1).)",
+      "code": [
+        "def ppo(rho, adv, eps=0.2):",
+        "    return min(rho * adv, float(np.clip(rho, 1 - eps, 1 + eps)) * adv)",
+        "print([round(ppo(*c), 3) for c in [(1.5, 1), (0.5, 1), (0.5, -1)]])"
+      ],
+      "choices": [
+        "[1.5, 0.5, -0.5]",
+        "[1.2, 0.8, -0.8]",
+        "[1.2, 0.5, -0.8]",
+        "[1.2, 0.8, -0.5]"
+      ],
+      "answer": 2,
+      "explanation": "Taking the minimum makes the objective pessimistic. A good action can gain at most 1.2 x A, so there is no reward for moving the ratio past the band, while a step that made a good action less likely (rho = 0.5 with A = +1) is not clipped, so its gradient still pulls the policy back. With A < 0, pushing a bad action's probability below the band earns nothing extra: the objective is capped at -0.8 rather than -0.5, and its gradient is zero."
+    },
+    {
+      "id": "tn-kd-soft",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-sft",
+      "prompt": "What does this print? (A teacher's logits [4, 1, 0] turned into probabilities at temperature 1 and at temperature 4, rounded to 3 places.)",
+      "code": [
+        "t = np.array([4.0, 1.0, 0.0])",
+        "def soft(T):",
+        "    e = np.exp(t / T - (t / T).max())",
+        "    return np.round(e / e.sum(), 3).tolist()",
+        "print(soft(1), soft(4))"
+      ],
+      "choices": [
+        "[0.8, 0.2, 0.0] [0.8, 0.2, 0.0]",
+        "[0.936, 0.047, 0.017] [0.543, 0.257, 0.2]",
+        "[0.936, 0.047, 0.017] [0.936, 0.047, 0.017]",
+        "[0.543, 0.257, 0.2] [0.936, 0.047, 0.017]"
+      ],
+      "answer": 1,
+      "explanation": "At T = 1 the teacher's opinion about the wrong classes is almost invisible. At T = 4 it shows that class 1 is closer to right than class 2, and that ranking among wrong answers is what the student learns from soft targets and cannot get from one-hot labels."
+    },
+    {
+      "id": "tn-forgetting",
+      "kind": "mcq",
+      "variant": "predict",
+      "topic": "tn-sft",
+      "prompt": "What does this print? (A base model scores 0.71 on a held-out general-skills suite. After full fine-tuning on a narrow task it scores 0.58; after LoRA on the same task it scores 0.68. Accuracy forgotten by each, rounded to 2 places.)",
+      "code": [
+        "base, full, lora = 0.71, 0.58, 0.68",
+        "print(round(base - full, 2), round(base - lora, 2))"
+      ],
+      "choices": [
+        "0.13 0.03",
+        "0.58 0.68",
+        "-0.13 -0.03",
+        "0.03 0.13"
+      ],
+      "answer": 0,
+      "explanation": "Forgetting is measured as the drop on tasks you did not train for, so you need a general suite scored before and after. These numbers are an illustrative scenario: LoRA often forgets less because the change is low rank, but it is not immune, and the trade-off has to be measured on your own eval."
+    },
+    {
+      "id": "tn-shape-down",
+      "kind": "shape",
+      "topic": "tn-lora",
+      "prompt": "With `x = np.zeros((16, 4096))` and `A = np.zeros((8, 4096))`, what is the shape of `x @ A.T`? Type \"error\" if it raises.",
+      "answer": [
+        16,
+        8
+      ],
+      "explanation": "Result shape (16, 8). A projects each of the 16 tokens down to the rank-8 bottleneck. B then projects back up to d_out, so the full d_out x d_in update B A is never formed during training."
+    },
+    {
+      "id": "tn-shape-delta",
+      "kind": "shape",
+      "topic": "tn-lora",
+      "prompt": "With `B = np.zeros((4096, 8))` and `A = np.zeros((8, 4096))`, what is the shape of `B @ A`? Type \"error\" if it raises.",
+      "answer": [
+        4096,
+        4096
+      ],
+      "explanation": "Result shape (4096, 4096). B A has the shape of the frozen weight, which is what lets you add it into W at merge time and serve the tuned model at exactly the base model's cost."
+    },
+    {
+      "id": "tn-shape-wrong-order",
+      "kind": "shape",
+      "topic": "tn-lora",
+      "prompt": "With `A = np.zeros((8, 4096))` and `B = np.zeros((4096, 8))`, what is the shape of `A @ B`? Type \"error\" if it raises.",
+      "answer": [
+        8,
+        8
+      ],
+      "explanation": "Result shape (8, 8). Multiplying in the wrong order contracts over d instead of r and gives a tiny r x r matrix. Shapes line up, so numpy does not complain, but it is not a weight update."
+    },
+    {
+      "id": "tn-shape-gather",
+      "kind": "shape",
+      "topic": "tn-preference",
+      "prompt": "With `logp = np.zeros((4, 32, 1000))` and `ids = np.zeros((4, 32), dtype=int)`, what is the shape of `np.take_along_axis(logp, ids[..., None], axis=-1)`? Type \"error\" if it raises.",
+      "answer": [
+        4,
+        32,
+        1
+      ],
+      "explanation": "Result shape (4, 32, 1). Each of the 4 responses picks the log-prob of its actual token at each of the 32 positions. Squeeze the last axis, mask the prompt and padding, and sum over positions to get the sequence log-prob that DPO and reward models use."
+    },
+    {
+      "id": "tn-derive-lora",
+      "kind": "derive",
+      "topic": "tn-lora",
+      "prompt": "A 24-layer model has d_model = 2048. LoRA at rank 8 targets the four attention projections q, k, v and o (each 2048 x 2048). Enter the trainable parameters in millions, and the MB they need at 16 bytes per trainable parameter.",
+      "fields": [
+        "params (M)",
+        "MB"
+      ],
+      "answers": [
+        3.145728,
+        50.331648
+      ],
+      "tol": 0.01,
+      "explanation": "Each projection adds r (d + d) = 32,768 parameters; four per layer over 24 layers gives 3.15M, which needs about 50 MB with weights, gradients and Adam state. Compare 16 bytes x the whole base for full fine-tuning."
+    },
+    {
+      "id": "tn-derive-qlora",
+      "kind": "derive",
+      "topic": "tn-memory",
+      "prompt": "A 13B-parameter model is fine-tuned with QLoRA: a 4-bit NF4 base with double-quantised constants (4 + 8/64 + 32/(64 x 256) bits per weight) and 50M adapter parameters at 16 bytes each. Enter the base GB, the adapter GB and the total GB (model state only).",
+      "fields": [
+        "base GB",
+        "adapters GB",
+        "total GB"
+      ],
+      "answers": [
+        6.706299,
+        0.8,
+        7.506299
+      ],
+      "tol": 0.01,
+      "explanation": "The base is 13e9 x 4.127 / 8 = 6.71 GB and the adapters 0.8 GB, so 7.5 GB of model state against 208 GB for full mixed-precision Adam. Activations, the KV of long sequences and framework overhead come on top, so leave headroom."
+    },
+    {
+      "id": "tn-derive-dpo",
+      "kind": "derive",
+      "topic": "tn-preference",
+      "prompt": "DPO with beta = 0.2. Summed log-probs: policy chosen -20, reference chosen -21, policy rejected -25, reference rejected -23. Enter the implicit reward of the chosen response, of the rejected response, and the loss.",
+      "fields": [
+        "reward chosen",
+        "reward rejected",
+        "loss"
+      ],
+      "answers": [
+        0.2,
+        -0.4,
+        0.437488
+      ],
+      "tol": 0.001,
+      "explanation": "The chosen response became 1 nat more likely (+0.2) and the rejected 2 nats less likely (-0.4), so the margin is 0.6 and the loss is softplus(-0.6) = 0.4375. Note the loss can fall by pushing the rejected response down alone; DPO does not promise the chosen response gets more likely."
+    },
+    {
+      "id": "tn-decide-docs",
+      "kind": "mcq",
+      "topic": "tn-decide",
+      "prompt": "An internal help-desk assistant must answer from company policy documents that change every week, and each answer must cite the policy it used. A general instruction-tuned model writes the right tone already. Following the house decision guide, what do you build?",
+      "choices": [
+        "Prompt + fine-tune (LoRA first)",
+        "Prompt + retrieval + fine-tune",
+        "Prompt + retrieval (RAG)",
+        "Pretrain or continue pretraining"
+      ],
+      "answer": 2,
+      "explanation": "The gap is knowledge, not behaviour. Re-indexing changed documents takes minutes, while a fine-tune would be stale within a week, and only retrieved passages give the answer something to cite. Nothing about the tone needs tuning."
+    },
+    {
+      "id": "tn-decide-format",
+      "kind": "mcq",
+      "topic": "tn-decide",
+      "prompt": "A model must turn messy support emails into a strict JSON record in a house format. On a 300-email eval set, the best prompt still breaks the format 15% of the time. No outside knowledge is needed, and there are 2,000 labelled email-record pairs. What does the house decision guide say?",
+      "choices": [
+        "Prompt + retrieval (RAG)",
+        "Prompt + fine-tune (LoRA first)",
+        "Prompt + retrieval + fine-tune",
+        "Prompt and an eval set only; collect more examples before any tuning"
+      ],
+      "answer": 1,
+      "explanation": "This is a behaviour gap (a format that prompting cannot hold reliably), there is no missing knowledge for retrieval to add, and 2,000 good examples is well above the ~100 the guide asks for. Start with LoRA and keep the same eval set to prove the gain. Constrained decoding is also worth trying where your serving stack supports it."
+    },
+    {
+      "id": "tn-decide-few",
+      "kind": "mcq",
+      "topic": "tn-decide",
+      "prompt": "Same JSON task, but only 40 labelled examples exist so far. What does the house decision guide recommend now?",
+      "choices": [
+        "Prompt and an eval set only; collect more examples before any tuning",
+        "Prompt + fine-tune (LoRA first)",
+        "Prompt + retrieval (RAG)",
+        "Pretrain or continue pretraining"
+      ],
+      "answer": 0,
+      "explanation": "With fewer than about 100 good examples, a fine-tune is likely to overfit, and you cannot hold out enough data to measure it. Keep iterating on the prompt (the 40 examples make a fine few-shot pool and a seed eval set) and collect or synthesise more pairs before tuning. The threshold is a house rule of thumb, not a law."
+    },
+    {
+      "id": "tn-decide-both",
+      "kind": "mcq",
+      "topic": "tn-decide",
+      "prompt": "A shopping assistant must quote facts from a private product catalogue and answer in a strict brand voice that prompting keeps drifting away from on the eval set. There are 600 approved example answers. What does the house decision guide build?",
+      "choices": [
+        "Prompt + retrieval (RAG)",
+        "Prompt + fine-tune (LoRA first)",
+        "Pretrain or continue pretraining",
+        "Prompt + retrieval + fine-tune"
+      ],
+      "answer": 3,
+      "explanation": "Two different gaps need two tools: retrieval for the catalogue facts (updatable and citable) and a fine-tune for the voice (behaviour, with enough examples). Tuning the facts into the weights would go stale with every catalogue change."
+    },
+    {
+      "id": "tn-why-reference",
+      "kind": "mcq",
+      "topic": "tn-preference",
+      "prompt": "Why does DPO need a frozen reference model at all?",
+      "choices": [
+        "The reference model generates new responses during training",
+        "The reference model is the reward model that labels the pairs",
+        "The loss scores how much the policy changed each response's log-prob relative to the reference; that is the KL anchor that stops the policy drifting into degenerate text",
+        "It only exists to save memory during training"
+      ],
+      "answer": 2,
+      "explanation": "DPO comes from the KL-regularised objective, so the implicit reward is beta log(pi / pi_ref). Drop the reference and the loss rewards any way of making chosen text more likely than rejected text, including collapse. The reference costs one extra forward pass per pair (often precomputed), not a second training run."
+    },
+    {
+      "id": "tn-reward-hacking",
+      "kind": "mcq",
+      "topic": "tn-preference",
+      "prompt": "During RLHF the reward-model score keeps rising, but human raters say the answers are getting worse (longer, more flattering). What is happening and what is a sensible response?",
+      "choices": [
+        "The reward model is working; keep training",
+        "The policy is exploiting the reward model's blind spots; raise the KL penalty, stop at the checkpoint human evals prefer, and refresh the reward model with comparisons of the new outputs",
+        "The learning rate is too low; increase it",
+        "Switch the reward model's loss to mean squared error"
+      ],
+      "answer": 1,
+      "explanation": "A reward model is a learned proxy, and optimising hard against a proxy finds its errors (Goodhart's law). The KL term, early stopping on a held-out human or judge eval, and retraining the reward model on the policy's new outputs are the standard levers."
+    },
+    {
+      "id": "tn-rlaif",
+      "kind": "mcq",
+      "topic": "tn-preference",
+      "prompt": "What is RLAIF (and constitutional-style training) at a conceptual level?",
+      "choices": [
+        "An AI model produces the preference labels or critiques, guided by a written list of principles, replacing much of the human labelling; it is cheaper but inherits the labelling model's biases, so a human-audited sample is still needed",
+        "Reinforcement learning without any reward signal",
+        "Training a model only on its own outputs with no feedback",
+        "A way to fine-tune without gradients"
+      ],
+      "answer": 0,
+      "explanation": "The pipeline is the same shape as RLHF or DPO; only the source of the comparisons changes. It scales labelling cheaply, but the labelling model's blind spots become the policy's blind spots, so you audit agreement with humans on a sample, as you would calibrate any LLM judge."
+    },
+    {
+      "id": "tn-dpo-accuracy",
+      "kind": "mcq",
+      "topic": "tn-preference",
+      "prompt": "After DPO, implicit-reward accuracy on the training pairs is 0.98. What does that tell you about the model?",
+      "choices": [
+        "The model is now 98% correct on the task",
+        "The model will win 98% of human side-by-side comparisons",
+        "Training has converged and the reference model can be deleted",
+        "Only that the policy ranks those training pairs the right way; check held-out pairs and, above all, the quality of generated answers, because the margin can grow just by pushing rejected responses down"
+      ],
+      "answer": 3,
+      "explanation": "Accuracy on training pairs is a ranking score on data the model was fitted to. It says nothing about the text the model will generate, and DPO can widen margins by making both responses less likely. Generation evals on a held-out set are the real test."
+    },
+    {
+      "id": "tn-lora-vs-full",
+      "kind": "mcq",
+      "topic": "tn-lora",
+      "prompt": "When is full fine-tuning a better choice than LoRA?",
+      "choices": [
+        "Whenever you have fewer than 100 examples",
+        "Whenever you need to serve many task variants from one base model",
+        "When the change is large and broad (such as a new language or domain with lots of data) and you can afford the memory, since a low-rank update may not capture it",
+        "Never; LoRA is always at least as good"
+      ],
+      "answer": 2,
+      "explanation": "LoRA works well for narrow behaviour changes and makes it cheap to keep many adapters on one base. A broad shift with lots of data is where the low-rank restriction is most likely to cost quality, so compare both on your eval if you can afford it."
+    },
+    {
+      "id": "tn-merge",
+      "kind": "mcq",
+      "topic": "tn-lora",
+      "prompt": "What is the trade-off of merging a LoRA adapter into the base weights before serving?",
+      "choices": [
+        "Merging makes the model larger in memory",
+        "Merging removes the extra matmuls, so latency equals the base model's, but you can no longer switch adapters per request on one shared copy of the base",
+        "Merging changes the model's outputs",
+        "Merging is required before you can run inference at all"
+      ],
+      "answer": 1,
+      "explanation": "W' = W + s B A gives the same outputs as the unmerged layer, at the base model's cost. Unmerged adapters cost a little extra compute but let one server hold a single base and many small adapters, choosing one per request."
+    },
+    {
+      "id": "tn-qlora-what",
+      "kind": "mcq",
+      "topic": "tn-memory",
+      "prompt": "In QLoRA, what is stored in 4 bits?",
+      "choices": [
+        "Only the frozen base weights (NF4, with per-block scales); they are dequantised to 16 bits for each matmul, while the LoRA adapters and their optimiser state stay in higher precision",
+        "Everything, including the adapters and Adam state",
+        "Only the activations",
+        "The gradients of the base weights"
+      ],
+      "answer": 0,
+      "explanation": "The base is frozen, so it never needs gradients or optimiser state and can be compressed hard. The small trainable part stays in 16 or 32 bits, where precision matters for learning."
+    },
+    {
+      "id": "tn-sft-mask",
+      "kind": "mcq",
+      "topic": "tn-sft",
+      "prompt": "Why is the supervised fine-tuning loss usually computed on the response tokens only?",
+      "choices": [
+        "Prompt tokens cannot be tokenised",
+        "It makes the loss value larger",
+        "Masking is needed for the KV cache to work",
+        "The goal is to learn to produce responses; training on the prompt tokens spends capacity on modelling user input and can teach the model to imitate prompts"
+      ],
+      "answer": 3,
+      "explanation": "The prompt is conditioning, not a target. Masking it (a label of -100 in many frameworks, or a 0/1 mask) means the mean is taken over response tokens only, and the same masking appears when you score responses for DPO."
+    },
+    {
+      "id": "tn-eval-tuned",
+      "kind": "mcq",
+      "topic": "tn-sft",
+      "prompt": "How should a fine-tuned model be evaluated before it replaces the base model?",
+      "choices": [
+        "By the final training loss alone",
+        "By asking the fine-tuned model to grade its own answers",
+        "On a held-out task eval, plus a general-skills regression suite and safety checks scored before and after, with side-by-side comparison against the base on the same prompts",
+        "On the training examples, since they are the most relevant"
+      ],
+      "answer": 2,
+      "explanation": "The task eval shows the gain, the regression suite measures forgetting, and safety checks catch refusals or guardrails weakened by tuning. Training loss and self-grading are not evidence of quality on new inputs."
+    },
+    {
+      "id": "tn-kd-why",
+      "kind": "mcq",
+      "topic": "tn-sft",
+      "prompt": "In knowledge distillation, why train the student on the teacher's softened probabilities rather than on hard labels alone?",
+      "choices": [
+        "Soft targets make the student larger",
+        "The relative probabilities of the wrong answers carry information about similarity that one-hot labels lack, and the T^2 factor keeps the gradient size comparable as the temperature changes",
+        "Hard labels cannot be used with a cross-entropy loss",
+        "The temperature makes training deterministic"
+      ],
+      "answer": 1,
+      "explanation": "A teacher that puts 5% on a near miss and 0.1% on a nonsense answer is telling the student how the classes relate. Softening with T reveals that, and multiplying the KL by T^2 undoes the 1/T^2 shrinkage of its gradient, so the hard-label and soft-label terms stay balanced."
+    },
+    {
+      "id": "tn-facts-in-weights",
+      "kind": "mcq",
+      "topic": "tn-decide",
+      "prompt": "Why does the house decision guide prefer retrieval over fine-tuning for adding facts?",
+      "choices": [
+        "Retrieved facts can be updated by re-indexing and cited in the answer, while fine-tuning teaches behaviour far more reliably than it stores facts and needs a new training run whenever they change",
+        "Fine-tuning cannot change a model's weights",
+        "Retrieval always gives lower latency than a fine-tuned model",
+        "Fine-tuning is not allowed on factual data"
+      ],
+      "answer": 0,
+      "explanation": "This is a heuristic, not a law: continued pretraining on a large domain corpus does add knowledge. But for a product's changing facts, retrieval is cheaper to update, auditable through citations and testable with retrieval metrics."
+    },
+    {
+      "id": "tn-multi-dpo-needs",
+      "kind": "multi",
+      "topic": "tn-preference",
+      "prompt": "What does offline DPO need during training? Pick all that apply.",
+      "choices": [
+        "Pairs of chosen and rejected responses for each prompt",
+        "A frozen reference model (or its precomputed log-probs)",
+        "A separately trained reward model",
+        "New samples generated by the policy at every step"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "DPO folds the reward model into the policy's own log-ratios, so it needs only preference pairs and the reference's log-probs. Generating fresh samples is optional (online or iterative variants do it), and that is part of why DPO is simpler and cheaper to run than PPO-based RLHF."
+    },
+    {
+      "id": "tn-multi-memory",
+      "kind": "multi",
+      "topic": "tn-memory",
+      "prompt": "Which of these reduce the GPU memory needed to fine-tune a 7B model? Pick all that apply.",
+      "choices": [
+        "Training LoRA adapters instead of every weight",
+        "Storing the frozen base in 4-bit NF4",
+        "Activation (gradient) checkpointing",
+        "Raising the micro-batch size"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "LoRA removes gradients and Adam state for the base, 4-bit storage shrinks the base itself, and checkpointing trades recomputation for activation memory. A larger micro-batch adds activation memory; gradient accumulation is the way to get a larger effective batch without it."
+    },
+    {
+      "id": "tn-bug-lora-init",
+      "kind": "bug",
+      "topic": "tn-lora",
+      "prompt": "A fresh LoRA layer should behave exactly like the frozen base, but this prints False. Tap the line to fix.",
+      "code": [
+        "import numpy as np",
+        "rng = np.random.default_rng(0)",
+        "W = rng.normal(size=(6, 4))",
+        "A = rng.normal(size=(2, 4)) * 0.5",
+        "B = rng.normal(size=(6, 2)) * 0.5",
+        "x = rng.normal(size=(3, 4))",
+        "y = x @ W.T + 2.0 * (x @ A.T) @ B.T"
+      ],
+      "line": 5,
+      "explanation": "With both A and B random, the adapter adds a random change on step 0 and the tuned model starts somewhere worse than the base. B = 0 makes the initial update exactly zero while A stays random, so dB is non-zero and learning can start."
+    },
+    {
+      "id": "tn-bug-scale",
+      "kind": "bug",
+      "topic": "tn-lora",
+      "prompt": "With alpha = 16 and rank 8 the LoRA scale should be 2.0, but this returns 0.5. Tap the line to fix.",
+      "code": [
+        "def lora_scale(alpha, r):",
+        "    return r / alpha"
+      ],
+      "line": 2,
+      "explanation": "The update is (alpha / r) B A. Inverting it makes higher ranks scale up instead of down, so changing the rank would also change the effective learning rate in the opposite direction from the one hyperparameter guides assume."
+    },
+    {
+      "id": "tn-bug-dpo-sign",
+      "kind": "bug",
+      "topic": "tn-preference",
+      "prompt": "This DPO margin should be 0.3 for the pair below (chosen up 2 nats, rejected down 1, beta 0.1), but it returns 0.1. Tap the line to fix.",
+      "code": [
+        "def margin(pc, rc, pr, rr, beta=0.1):",
+        "    return beta * ((pc - rc) + (pr - rr))"
+      ],
+      "line": 2,
+      "explanation": "The margin is the chosen implicit reward minus the rejected one. Adding them rewards making both responses more likely, which pushes the policy away from the reference on every pair without learning which response is better."
+    },
+    {
+      "id": "tn-bug-logsig",
+      "kind": "bug",
+      "topic": "tn-preference",
+      "prompt": "log sigma(-1000) should be -1000.0, but this returns -inf (and warns about overflow). Tap the line to fix.",
+      "code": [
+        "import numpy as np",
+        "import warnings",
+        "warnings.simplefilter('ignore')",
+        "def log_sigmoid(z):",
+        "    return np.log(1 / (1 + np.exp(-z)))"
+      ],
+      "line": 5,
+      "explanation": "exp(1000) overflows to inf, 1 / inf is 0 and log 0 is -inf, which turns the DPO or reward-model loss into inf and the gradients into nan. log sigma(z) = -log(1 + e^-z) = -logaddexp(0, -z) never forms the huge exponential."
+    },
+    {
+      "id": "tn-bug-kd-t2",
+      "kind": "bug",
+      "topic": "tn-sft",
+      "prompt": "This distillation loss should include the T^2 factor so its size stays comparable across temperatures. At T = 4 it returns about 1/16 of the right value. Tap the line to fix.",
+      "code": [
+        "import numpy as np",
+        "def soft(z, T):",
+        "    e = np.exp(z / T - (z / T).max())",
+        "    return e / e.sum()",
+        "def kd(t, s, T):",
+        "    p, q = soft(t, T), soft(s, T)",
+        "    return float(np.sum(p * np.log(p / q)))"
+      ],
+      "line": 7,
+      "explanation": "Softening both distributions by T shrinks the KL's gradient with respect to the student logits by about 1/T^2. Without the T^2 factor, raising the temperature silently down-weights the distillation term against the hard-label loss."
+    }
+  ]
+}
