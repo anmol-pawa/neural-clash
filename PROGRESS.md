@@ -1195,3 +1195,33 @@ Append a dated entry after every run: what changed, how it was verified (command
   - `LAB=forge-lora node scripts/smoke-labs.mjs`: the reference is accepted 19/19 in in-browser Pyodide at desktop and iPhone 14, with no overflow and no console errors. The screenshots showed a readable lesson, the hint ladder and the results list.
 - Known gaps: no adapter dropout, no multi-target or QLoRA-quantised base in the Lab (covered by the solver only). `forge-lora` is not yet wired to Readiness or a guardian (E4d/E4f).
 - Next: E4c (Lab module 21 `forge-dpo`).
+
+## 2026-12-09: E4c Lab module 21 `forge-dpo`
+
+- New Lab `content/labs/forge-dpo` ("Forge 21"). The player writes:
+  - stable `log_sigmoid` and `sigmoid`;
+  - `sequence_logprob`, the masked sum of the response's token log-probs, with its gradient `onehot - softmax`;
+  - `reward_model_loss`, the Bradley-Terry mean loss, its gradients and accuracy;
+  - `dpo_loss`, which returns the implicit rewards, the margin, the mean loss, the gradients with respect to the policy log-probs and the implicit-reward accuracy. Ties count as wrong, and beta must be greater than 0.
+- Lesson (original wording): stable log sigma, why the score is a masked sum and not a mean, Bradley-Terry, and DPO from the KL-optimal policy. It explains why the reference is required, and that accuracy is not quality. It ends with further reading.
+- 17 hidden tests:
+  - Loop and math oracles, run with numpy overflow, divide and invalid errors raised. They cover logits up to about 5000 and `log_sigmoid(40)` to full precision.
+  - Finite-difference checks on the sequence log-prob, the reward-model loss and the DPO gradients, plus an end-to-end chain check from DPO through `sequence_logprob` to the logits.
+  - Behaviour checks: the loss is log 2 at the reference, and the reference shifts the margin.
+  - A reward model trained by gradient descent recovers a hidden reward direction (cosine > 0.97).
+  - A population test: DPO gradient descent over a softmax policy converges to `pi_ref exp(r / beta) / Z` (rtol 1e-4).
+- 21 documented known-wrong versions, each failing at least one hidden test, plus a 4-rung hint ladder.
+- `tests/forge-dpo.test.ts` cross-checks the reference against `lib/solvers/tuning.ts` (`softplus`, `sigma`, `rewardModelLoss`, `dpoLoss`, `dpoBatch`).
+- Verification (`PATH=/usr/bin:$PATH`):
+  - lint: 0 errors, 28 existing warnings.
+  - typecheck passed.
+  - test: 67 files, 1087 pass.
+  - content:verify: all ok, including `labs/forge-dpo`.
+  - build and build:pages passed, and `gen-labs --check` passed.
+  - `LAB=forge-dpo node scripts/smoke-labs.mjs` at desktop and iPhone 14: the reference was accepted 22/22 in Pyodide, with no overflow and no console errors.
+  - I looked at the screenshots: the lesson is readable, the hints reveal one rung at a time, and the results list is all PASS.
+- Known gaps:
+  - Responses are scored with summed log-probs only. No length-normalised variants (such as SimPO) and no IPO, KTO or GRPO.
+  - Not yet wired to Readiness or a guardian (E4d and E4f).
+- CI: GitHub Actions should run again from 2026-11-01. Checked after pushing.
+- Next: E4d (`tuning` lessons + deck, `adaptation-alignment` Readiness skill).

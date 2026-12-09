@@ -1,0 +1,42 @@
+{
+  "id": "forge-dpo",
+  "title": "Forge 21: Preference tuning, the reward-model loss and DPO (log-probs, loss, gradient, implicit rewards)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "log_sigmoid",
+    "sigmoid",
+    "sequence_logprob",
+    "reward_model_loss",
+    "dpo_loss"
+  ],
+  "wrong": {
+    "dpo_beta_outside.py": "multiplies the loss by beta instead of the log-ratio margin",
+    "dpo_grad_missing_beta.py": "leaves beta out of the gradient (the chain rule through beta (log pi - log pi_ref))",
+    "dpo_grad_sigma_margin.py": "weights the gradient by sigma(margin), pushing hardest on pairs that are already right",
+    "dpo_loss_summed.py": "returns the summed loss instead of the batch mean",
+    "dpo_no_beta_check.py": "accepts beta <= 0, which flips or removes the preference signal",
+    "dpo_no_reference.py": "drops the reference model, so the implicit reward is beta log pi alone and the KL anchor is gone",
+    "dpo_reference_added.py": "adds the reference log-probabilities instead of subtracting them",
+    "dpo_ties_count_as_correct.py": "counts margin == 0 as correct, so an untrained policy reports 100% accuracy",
+    "log_sigmoid_log1p_unsplit.py": "uses -log1p(e^-x) without the min(x, 0) split, which overflows for large negative x",
+    "log_sigmoid_naive.py": "log sigma computed as log(1 / (1 + e^-x)): it overflows for large negative x and rounds log_sigmoid(40) to 0",
+    "logprob_grad_ignores_mask.py": "masks the value but not the gradient, so prompt positions receive gradient",
+    "logprob_grad_sign.py": "returns softmax - onehot, the gradient of -log p, not of log p",
+    "logprob_includes_prompt.py": "sums the log-probabilities of the prompt tokens too, so the prompt changes the preference signal",
+    "logprob_mean_not_sum.py": "averages over response tokens instead of summing, which is not log pi(response) (some variants do this on purpose, but it is a different objective)",
+    "logprob_raw_logits.py": "sums the raw logits of the chosen tokens, forgetting the log-softmax normaliser",
+    "logprob_unshifted.py": "skips the max shift, so exp overflows for logits in the thousands",
+    "rm_grad_of_sum.py": "returns the gradient of the summed loss while reporting the mean loss",
+    "rm_grad_uses_sigma_margin.py": "uses sigma(margin) instead of sigma(-margin), so confidently right pairs get the biggest push",
+    "rm_loss_wrong_sign.py": "uses -log sigma(r_rejected - r_chosen), training the reward model to prefer the rejected answers",
+    "rm_ties_count_as_correct.py": "counts a tie as a correct ranking",
+    "sigmoid_naive.py": "computes sigma as 1 / (1 + e^-x) directly, which overflows for large negative x"
+  },
+  "hints": [
+    "log_sigmoid(x) = min(x, 0) - log1p(exp(-|x|)): the exponent is never positive, so nothing overflows, and log1p keeps tiny values like -4.25e-18 instead of rounding them to 0. For sigmoid, use e = exp(-|x|) and pick 1 / (1 + e) or e / (1 + e) by the sign of x.",
+    "sequence_logprob: subtract each row's max, then log_probs = shifted - log(sum(exp(shifted))). Pick log_probs[t, tokens[t]] with fancy indexing, multiply by the mask and sum. The gradient of one picked log-prob is onehot(token) - softmax(row); multiply each row by its mask value.",
+    "reward_model_loss: margin = r_chosen - r_rejected, loss = mean(-log_sigmoid(margin)). Since d/dm of -log sigma(m) is -sigma(-m), d_chosen = -sigmoid(-margin) / n and d_rejected is its negative. Remember the 1/n from the mean.",
+    "dpo_loss is the same loss on implicit rewards: reward = beta * (policy - ref) for each side. By the chain rule, d_chosen = -beta * sigmoid(-margin) / n and d_rejected = +beta * sigmoid(-margin) / n. Check beta > 0 first, and count only margin > 0 as correct."
+  ]
+}
