@@ -11,6 +11,7 @@ import { RECURRENT_RAPIDS_TILES } from "./tiles/recurrent-rapids-tiles";
 import { ATOLL_TILES } from "./tiles/atoll-tiles";
 import { TOKEN_TUNDRA_TILES } from "./tiles/token-tundra-tiles";
 import { PRETRAIN_PEAKS_TILES } from "./tiles/pretrain-peaks-tiles";
+import { TUNING_TERRACES_TILES } from "./tiles/tuning-terraces-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -202,3 +203,21 @@ export const PRETRAIN_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const PRETRAIN_PREVIEW = mapSprite("pretrain-peaks-preview", "PRETRAIN PEAKS (preview)", PRETRAIN_PEAKS_TILES, PRETRAIN_GRID, PRETRAIN_LEGEND);
+
+/** Tuning Terraces: an autumn hillside of flooded rice terraces. Frost-grey stone steps (the frozen base) climb through the paddies past red maples, the adapter signboard, the preference balance, the distillation tea service and the guardian's outer-product pad. Same tile names as the Vale. */
+export const TERRACES_LEGEND: TileLegend = VALE_LEGEND;
+export const TERRACES_GRID: readonly string[] = [
+  "TTgfgg<==>ggTTgfgTTg",
+  "ttggggWNDWggttgXgttG",
+  "gSgLgggpgggLggggpgfg",
+  "FFFFggpppppppppppgGg",
+  "sssssspssssssssspsss",
+  "wwwwwwpwwwwwwwwwpwww",
+  "ssssssppppppppppppss",
+  "gLgfggpggAAgggfggLgg",
+  "gggggBpggAAgggggggfg",
+  "ssssssssssssssssssss",
+  "wwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const TERRACES_PREVIEW = mapSprite("tuning-terraces-preview", "TUNING TERRACES (preview)", TUNING_TERRACES_TILES, TERRACES_GRID, TERRACES_LEGEND);
