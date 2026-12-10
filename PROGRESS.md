@@ -1248,3 +1248,13 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: Graftox is front-view only, like the other guardians. There is no playable overworld for the Terraces yet (no region has one). The backdrop's outer-product pattern is illustrative: it uses binary A/B entries from a hash and is not computed by the solver.
 - CI: Actions should run again (the quota note expired 2026-11-01). Checked after pushing.
 - Next: E4f (Graftox guardian fight `/guardian/terraces`: tuning deck + Lab `forge-lora`, badge, `adaptation-alignment` Readiness evidence).
+
+## 2026-12-10: E4f Graftox guardian fight `/guardian/terraces`
+
+- New `TERRACES_GUARDIAN` (`lib/guardian/defs.ts`): Graftox, Tuning Terraces, **Graft Badge**, `theme: "terraces"`. Trial 1 (Read) uses the `tuning` deck, trial 2 (Write) uses Lab `forge-lora`, and trial 3 (Generalise) is the saved-companion fight. The route is `app/guardian/terraces/page.tsx`, and there is a title-screen link. `components/Guardian.tsx` maps the guardian to `TUNING_DECK`.
+- Readiness: the `adaptation-alignment` skill already listed `guardian:tuning-terraces`, so clearing the fight now counts as evidence.
+- `tests/guardian.test.ts`: the Graftox sprite joins the 96x96 boss-sprite checks, and a new test plays the whole fight (every card, the Lab pass and the fight) through to the badge, with unique slug and badge.
+- `scripts/smoke-guardian-nest.mjs` gains the terraces boss and a `BOSS=<slug>` filter, so a run can smoke a single boss.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (68 files, 1129 pass), content:verify (all ok), build, build:pages. `BOSS=terraces node scripts/smoke-guardian-nest.mjs` at desktop and iPhone 14: 14/14 PASS. Checks: the page names Graftox, the first trial card shows, the `forge-lora` reference passes the Write trial in Pyodide, the badge is awarded and persists, no overflow, no console errors. I looked at the screenshots. Graftox and the frozen tablet sit clearly on the terraces backdrop, the distillation card is readable, the Lab editor fits on iPhone, and the badge panel reads "Graft Badge earned!".
+- Known gaps: the Generalise trial reuses the shared companion-vs-minion fight (as every guardian does), not a LoRA-specific scenario. The `forge-dpo` Lab is not part of the fight; it counts only as Readiness evidence.
+- Next: E5 (Inference Interchange, T5): split into run-sized sub-boxes first.

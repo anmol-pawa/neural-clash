@@ -34,10 +34,12 @@ const BOSSES = [
   { slug: "atoll", name: "Heedray", lab: "forge-attention", badge: "Softmax Badge" },
   { slug: "tundra", name: "Mergodon", lab: "forge-bpe", badge: "Merge Badge" },
   { slug: "pretrain", name: "Routhorn", lab: "forge-moe", badge: "Router Badge" },
+  { slug: "terraces", name: "Graftox", lab: "forge-lora", badge: "Graft Badge" },
 ];
 
 const browser = await chromium.launch();
-for (const B of BOSSES) for (const [name0, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["iphone", { ...devices["iPhone 14"] }]]) {
+// BOSS=<slug> limits the run to one boss.
+for (const B of BOSSES.filter((b) => !process.env.BOSS || b.slug === process.env.BOSS)) for (const [name0, opts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["iphone", { ...devices["iPhone 14"] }]]) {
   const name = `${B.slug}-${name0}`;
   const ref = readFileSync(`content/labs/${B.lab}/reference/solution.py`, "utf8");
   const KEY = `neural-clash:guardian-progress:${B.slug}`;
