@@ -211,7 +211,21 @@ export const PRETRAIN_GUARDIAN: GuardianDef = {
   lessonsHref: "/learn",
 };
 
-export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN];
+export const TERRACES_GUARDIAN: GuardianDef = {
+  id: "guardian:tuning-terraces",
+  slug: "terraces",
+  name: "Graftox",
+  badge: "Graft Badge",
+  region: "Tuning Terraces",
+  spriteId: "graftox",
+  labId: "forge-lora",
+  theme: "terraces",
+  deckLabel: "fine-tuning and alignment",
+  trials: { read: "you can size LoRA and QLoRA, read a preference loss, and choose between prompting, RAG and fine-tuning", write: "build a LoRA layer whose frozen base stays frozen and whose adapter gradients and merge pass the checks", generalise: "keep the adapter right when rank, alpha or the base shape change" },
+  lessonsHref: "/learn",
+};
+
+export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN, TERRACES_GUARDIAN];
 
 export const guardianHref = (g: GuardianDef) => (g.slug ? `/guardian/${g.slug}` : "/guardian");
 
