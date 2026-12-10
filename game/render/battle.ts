@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -836,6 +836,84 @@ function peaksPretrainBackdrop(g: CanvasRenderingContext2D, t: number) {
   g.globalAlpha = 1;
 }
 
+/** Tuning Terraces: an autumn dawn over flooded rice terraces stepping down the hillside, each paddy mirroring the sky. On the far terrace stands a frost-grey stone tablet with a 4x4 grid (the frozen W) that never changes. A jade vine column (A) on its left and a jade vine row (B) above it pulse one rank at a time; every 1.6 s the lit A and B entries light their outer product on the tablet (the low-rank update B A), which then fades. Red maples frame the arena, leaves drift down and mist hangs over the water. */
+function terracesBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const sky = g.createLinearGradient(0, 0, 0, 70);
+  sky.addColorStop(0, "#4a4a7a");
+  sky.addColorStop(0.55, "#e89a6a");
+  sky.addColorStop(1, "#f8d8a0");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, STAGE_W, STAGE_H);
+  g.fillStyle = "#fff3b4"; g.globalAlpha = 0.9; g.beginPath(); g.arc(52, 40, 10, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+  // distant blue hills
+  g.fillStyle = "#7a6a8a";
+  g.beginPath(); g.moveTo(0, 62);
+  for (let x = 0; x <= STAGE_W; x += 4) g.lineTo(x, 50 - Math.sin(x * 0.03) * 8 - Math.sin(x * 0.011 + 1) * 6);
+  g.lineTo(STAGE_W, 62); g.fill();
+  // terraces: bands of water edged by earth banks with turf lips, stepping down toward the viewer
+  const bands = [[56, 8], [64, 10], [74, 12], [86, 14], [100, 28]] as const;
+  bands.forEach(([y, h], i) => {
+    const water = g.createLinearGradient(0, y, 0, y + h);
+    water.addColorStop(0, "#d2eee6"); water.addColorStop(1, i % 2 ? "#3e8486" : "#7cbcb4");
+    g.fillStyle = water; g.fillRect(0, y + 2, STAGE_W, h - 2);
+    g.fillStyle = "#7e7a32"; g.fillRect(0, y, STAGE_W, 1);
+    g.fillStyle = "#9a6034"; g.fillRect(0, y + 1, STAGE_W, 1);
+    // rice shoots that sway
+    g.fillStyle = i < 2 ? "#6a8a2a" : "#a8c43c";
+    for (let x = (i * 7) % 9; x < STAGE_W; x += 9 - Math.min(i, 3)) {
+      const sw = Math.sin(t * 2 + x * 0.2 + i) > 0.3 ? 1 : 0;
+      g.fillRect(x + sw, y + 3 + (x % 3), 1, 2);
+    }
+  });
+  // the frozen tablet on the far terrace with adapter vines A and B
+  const X0 = 108, Y0 = 24, C = 6;
+  g.fillStyle = "#1c1620"; g.fillRect(X0 - 2, Y0 - 2, 4 * C + 4, 4 * C + 4 + 10);
+  g.fillStyle = "#6c788c"; g.fillRect(X0 - 1, Y0 - 1, 4 * C + 2, 4 * C + 2 + 10);
+  g.fillStyle = "#cad4e2"; g.fillRect(X0 - 1, Y0 - 1, 4 * C + 2, 1);
+  const period = 1.6, n = Math.floor(t / period), k = t / period - n;
+  const bit = (s: number, e: number) => { const v = Math.sin((s + 1) * 12.9898 + e * 78.233) * 43758.5453; return v - Math.floor(v) > 0.45; };
+  const A = [0, 1, 2, 3].map((e) => bit(n, e)), B = [0, 1, 2, 3].map((e) => bit(n + 97, e));
+  const glow = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const on = A[i] && B[j];
+    g.fillStyle = "#4a5466"; g.fillRect(X0 + j * C, Y0 + i * C, C - 1, C - 1);
+    g.fillStyle = "#98a4b6"; g.fillRect(X0 + j * C, Y0 + i * C, C - 1, 1);
+    if (on && k > 0.25) { g.globalAlpha = glow; g.fillStyle = "#3cc48c"; g.fillRect(X0 + j * C, Y0 + i * C, C - 1, C - 1); g.fillStyle = "#a6f4c8"; g.fillRect(X0 + j * C, Y0 + i * C, 2, 2); g.globalAlpha = 1; }
+  }
+  g.fillStyle = "#4a5466"; g.fillRect(X0 + 10, Y0 + 4 * C + 3, 4, 4); g.fillStyle = "#98a4b6"; g.fillRect(X0 + 11, Y0 + 4 * C + 4, 2, 1); // padlock: the base is frozen
+  // vine A (column, left) and vine B (row, above)
+  g.fillStyle = "#1e7a5a"; g.fillRect(X0 - 7, Y0 - 2, 3, 4 * C + 14); g.fillRect(X0 - 2, Y0 - 7, 4 * C + 4, 3);
+  for (let i = 0; i < 4; i++) {
+    g.fillStyle = A[i] ? "#a6f4c8" : "#145a40"; g.fillRect(X0 - 8, Y0 + i * C + 1, 5, 3);
+    g.fillStyle = B[i] ? "#a6f4c8" : "#145a40"; g.fillRect(X0 + i * C + 1, Y0 - 8, 3, 5);
+  }
+  if (k < 0.25) { // pulses travel from the lit vine nodes onto the tablet
+    const u = k / 0.25;
+    g.fillStyle = "#fff3b4";
+    A.forEach((on, i) => { if (on) g.fillRect(Math.round(X0 - 6 + u * 6), Y0 + i * C + 2, 2, 1); });
+    B.forEach((on, j) => { if (on) g.fillRect(X0 + j * C + 2, Math.round(Y0 - 6 + u * 6), 1, 2); });
+  }
+  // maples at both edges
+  for (const [x, y, r] of [[14, 40, 16], [36, 52, 10], [224, 44, 17], [204, 58, 9]] as const) {
+    g.fillStyle = "#4a2c1c"; g.fillRect(x - 1, y, 3, 104 - y);
+    for (const [ox, oy, rr, col] of [[0, 0, r, "#8e1e22"], [-r / 3, -r / 4, r * 0.7, "#c8382e"], [-r / 2, -r / 2, r * 0.4, "#ee6a3a"]] as const) {
+      g.fillStyle = col; g.beginPath(); g.arc(x + ox, y + oy - 4, rr, 0, Math.PI * 2); g.fill();
+    }
+  }
+  // drifting maple leaves
+  for (let i = 0; i < 9; i++) {
+    const lx = ((i * 61 + t * 10) % (STAGE_W + 20)) - 10 + Math.sin(t * 1.7 + i) * 4, ly = ((i * 29 + t * (7 + (i % 3) * 3)) % 110) + 6;
+    g.fillStyle = i % 2 ? "#ee6a3a" : "#c8382e"; g.fillRect(Math.floor(lx), Math.floor(ly), 2, 1); g.fillRect(Math.floor(lx), Math.floor(ly) + 1, 1, 1);
+  }
+  // mist over the paddies
+  for (let i = 0; i < 10; i++) {
+    const mx = ((i * 47 + t * (8 + (i % 3) * 4)) % (STAGE_W + 40)) - 20, my = 60 + ((i * 19) % 46);
+    g.fillStyle = "#ffffff"; g.globalAlpha = 0.16 + (i % 3) * 0.05;
+    g.fillRect(Math.floor(mx), my, 14 + (i % 4) * 4, 1);
+  }
+  g.globalAlpha = 1;
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -848,6 +926,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "atoll") return atollBackdrop(g, t);
   if (theme === "tundra") return tundraBackdrop(g, t);
   if (theme === "peaks-pretrain") return peaksPretrainBackdrop(g, t);
+  if (theme === "terraces") return terracesBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");
