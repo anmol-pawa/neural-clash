@@ -1,0 +1,45 @@
+{
+  "id": "forge-quant",
+  "title": "Forge 22: Weight quantisation (absmax and affine int8/int4, per-channel and group-wise, the matmul error, int4 packing)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "absmax_quantize",
+    "affine_quantize",
+    "dequantize",
+    "fake_quant",
+    "quant_linear",
+    "quant_linear_backward",
+    "relative_error",
+    "effective_bits",
+    "pack_int4",
+    "unpack_int4"
+  ],
+  "wrong": {
+    "absmax_qmax_power_of_two.py": "uses qmax = 2^(b-1), so int8 codes reach 128 and int4 codes reach 8, which do not fit the signed range",
+    "absmax_round_half_up.py": "rounds halves up (floor(v + 0.5)) instead of to even, so ties drift upward and the codes differ from numpy",
+    "absmax_truncates.py": "truncates toward zero instead of rounding, which biases every value toward 0 and doubles the worst-case error",
+    "absmax_zero_input_nan.py": "divides by a zero scale for an all-zero block (a dead channel), producing NaN",
+    "affine_float_zero_point.py": "keeps the zero point as an unrounded float, so it cannot be stored as an integer code and 0.0 is not exact",
+    "affine_no_clip.py": "does not clip the codes to [0, 2^b - 1]: it works on most inputs, but when -lo/scale lands exactly on a half the zero point and the top value both round up and the code overflows (x = [-1.5, 13.5] at int4 gives 16)",
+    "affine_range_excludes_zero.py": "uses the raw min and max without widening the range to include 0, so 0.0 is no longer exactly representable and the zero point can fall outside the code range",
+    "channel_scales_columns.py": "gives each input column (not each output row) its own scale",
+    "dequantize_adds_zero_point.py": "adds the zero point instead of subtracting it",
+    "effective_bits_ignore_metadata.py": "ignores the per-group scale and zero point, so int4 with group 32 looks like a free 4.0 bits instead of 4.5",
+    "group_down_columns.py": "forms groups down each column instead of along each row",
+    "group_no_divisibility_check.py": "accepts a group size that does not divide the columns, silently making a short last group",
+    "linear_backward_uses_W.py": "back-propagates through the full-precision W while the forward used W_hat, so dx is not the gradient of the layer that ran",
+    "linear_db_is_mean.py": "averages dy over the batch for db instead of summing it",
+    "linear_forward_full_precision.py": "runs the forward pass with the full-precision W, so the layer never feels its own quantisation error",
+    "pack_high_nibble_first.py": "puts the first value in the high nibble, the opposite of the documented layout, so another kernel would read the values swapped",
+    "pack_no_range_check.py": "accepts values outside [-8, 7] and silently wraps them (8 becomes -8)",
+    "relative_error_is_mse.py": "returns the mean squared error, which is not relative and is not comparable across layers",
+    "unpack_no_sign_extend.py": "never sign-extends, so -1 comes back as 15"
+  },
+  "hints": [
+    "absmax: qmax = 2^(bits-1) - 1 (127 for int8, 7 for int4). scale = max|x| / qmax, then q = np.clip(np.round(x / scale), -qmax, qmax).astype(np.int32). np.round already rounds halves to even. Guard the all-zero block: use scale 1.0.",
+    "affine: lo = min(0, x.min()), hi = max(0, x.max()), scale = (hi - lo) / (2^bits - 1). zero_point = int(np.clip(np.round(-lo / scale), 0, levels)). Clip the codes too: when -lo / scale sits exactly on a half, the rounding can push the top code one past the end.",
+    "fake_quant: write one helper that quantises and dequantises a 1-D block, then call it on W.ravel() (tensor), on each row (channel), or on each slice W[i, s:s+g] (group). Check that g divides the number of columns and raise ValueError otherwise.",
+    "quant_linear is an ordinary linear layer whose weight happens to be W_hat: keep W_hat in the cache. dx = dy @ W_hat (the weights that actually ran) and db = dy.sum(axis=0). Packing: (q & 0xF) gives the 4-bit two's complement; byte k = nib[2k] | (nib[2k+1] << 4). To unpack, split with & 0xF and >> 4, then subtract 16 from any nibble >= 8."
+  ]
+}
