@@ -15,3 +15,4 @@ export * as decoding from "./decoding";
 export * as kvcache from "./kvcache";
 export * as pretrain from "./pretrain";
 export * as tuning from "./tuning";
+export * as serving from "./serving";
