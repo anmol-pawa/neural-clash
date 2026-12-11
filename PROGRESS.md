@@ -1258,3 +1258,31 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (68 files, 1129 pass), content:verify (all ok), build, build:pages. `BOSS=terraces node scripts/smoke-guardian-nest.mjs` at desktop and iPhone 14: 14/14 PASS. Checks: the page names Graftox, the first trial card shows, the `forge-lora` reference passes the Write trial in Pyodide, the badge is awarded and persists, no overflow, no console errors. I looked at the screenshots. Graftox and the frozen tablet sit clearly on the terraces backdrop, the distillation card is readable, the Lab editor fits on iPhone, and the badge panel reads "Graft Badge earned!".
 - Known gaps: the Generalise trial reuses the shared companion-vs-minion fight (as every guardian does), not a LoRA-specific scenario. The `forge-dpo` Lab is not part of the fight; it counts only as Readiness evidence.
 - Next: E5 (Inference Interchange, T5): split into run-sized sub-boxes first.
+
+## 2026-12-11: E5a Inference Interchange serving solvers
+
+- Split E5 (Inference Interchange, T5) into E5a–E5f in `ROADMAP.md`. The split follows the E4 pattern: solvers, two Labs (22 `forge-quant`, 23 `forge-speculative` plus the Forge 16 speed-up panel), lessons and deck, region art, then the guardian fight.
+- New `lib/solvers/serving.ts` (exported as `solvers.serving`), built on `kvcache.ts`. It covers:
+  - KV heads for MHA, GQA and MQA; KV bytes per token; the KV token budget and max batch after weights and a reserve.
+  - The roofline model: intensity, ridge point and bound.
+  - Prefill and decode-step FLOPs and bytes, with causal attention counted exactly. Prefill attention equals the sum of the decode steps.
+  - `generationLatency` (TTFT, TPOT, end-to-end, throughput, and which bound applies) and the critical decode batch.
+  - Static and continuous batching step simulators.
+  - Absmax and affine quantisation (round-half-even like numpy) at tensor, channel and group granularity, plus effective bits.
+  - Speculative decoding: expected tokens per pass, speed-up, optimal γ, acceptance = 1 − TV, residual, the accept/resample step, and the exact output law (which equals the target).
+  - Nearest-rank percentiles and Little's law; prompt-caching cost and break-even; cascade cost and quality.
+  - Hardware figures and prices are parameters only. `docs/CURRICULUM.md` T5 now states this and says the roofline latencies are ideal lower bounds.
+- `tests/serving-solvers.test.ts` has 24 tests:
+  - Native numpy cross-checks: quantisation for all 12 scheme × granularity × bits cases, with an outlier, and percentiles against `np.percentile(method="inverted_cdf")`.
+  - Monte Carlo checks of E[tokens per pass] and of the sampled accept/residual rule reproducing the target (200k draws, |err| < 0.005).
+  - A brute-force check of optimal γ and the prompt-cache break-even crossing.
+  - Hand-checked static vs continuous batching cases and random-workload invariants.
+  - Roofline bounds at batch 1 (decode memory-bound, long prefill compute-bound).
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (69 files, 1153 tests: 1145 pass, 8 skipped), content:verify (all ok), build, build:pages (365 files precached). `tests/py.core.test.ts` needs `public/pyodide`, which the build stages, so run `npm run build` before `npm test` in a fresh clone. There were no visual changes, so no screenshots this run.
+- Known gaps:
+  - The latency model ignores kernel launch overheads, tensor parallelism and queueing.
+  - Batching counts decode steps only (no prefill cost and no chunked prefill).
+  - Prompt-cache pricing assumes the cache stays warm.
+  - Before E5d writes any real prices or GPU specs, they must be web-searched and dated.
+- Next: E5b, Lab module 22 `forge-quant`.
+
