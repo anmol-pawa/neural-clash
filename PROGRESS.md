@@ -1286,3 +1286,22 @@ Append a dated entry after every run: what changed, how it was verified (command
   - Before E5d writes any real prices or GPU specs, they must be web-searched and dated.
 - Next: E5b, Lab module 22 `forge-quant`.
 
+
+## 2026-12-11: E5b Lab module 22 `forge-quant`
+
+- New Lab `content/labs/forge-quant` (Forge 22: weight quantisation). The player writes `absmax_quantize`, `affine_quantize` (range widened to include 0, integer zero point, clipped codes), `dequantize`, `fake_quant` (scheme × tensor / channel / group granularity), `quant_linear` + `quant_linear_backward` (a linear layer that runs on W_hat), `relative_error`, `effective_bits` and `pack_int4`/`unpack_int4` (low nibble first, sign-extended). The lesson is original and covers absmax vs affine, round-half-even, granularity and its metadata cost, output-error measurement, why rounding needs a straight-through estimator for QAT (not built), and int4 packing. GPTQ/AWQ/LLM.int8()/NF4 are named as further reading, with no time-sensitive claims. There are 4 hints.
+- Tests: 5 visible and 18 hidden.
+  - Loop-based oracles for every scheme × granularity × width, plus the half-step ties.
+  - The all-zero block, symmetric int4 [-7, 7], exact 0.0 under affine, and an exact-half case where unclipped affine codes overflow (x = [-1.5, 13.5] at int4 gives 16).
+  - The ≤ half-step error bound, and an **outlier test**: one weight at 80σ. One scale per tensor gives > 0.1 relative error on the other rows; per-channel and group-32 give ≤ 1/10 of that.
+  - The measured int4/int8 error ratio (≈ 18, from 127/7), and finite-difference checks on dx and db for three configurations.
+  - Effective bits and the packing layout, round trip and range check.
+- 19 known-wrong versions, each documented in `meta.json`, and each fails at least one hidden test (checked by `content:verify`).
+- `tests/forge-quant.test.ts` cross-checks the reference against `lib/solvers/serving.ts` (`fakeQuant` for 16 cases, `quantAbsmax`/`quantAffine` codes, scales and zero points, `effectiveBits`).
+- Verification (`PATH=/usr/bin:$PATH`):
+  - lint: 0 errors, 37 warnings, none in the new files. That is up from the 28 reported earlier; all are in pre-existing art scripts and components.
+  - typecheck, test (70 files, 1156 pass), content:verify (all ok, incl. `labs/forge-quant`), build, build:pages (365 files precached).
+  - `LAB=forge-quant node scripts/smoke-labs.mjs` at desktop and iPhone 14: 16/16 PASS. The reference is accepted (23/23) with no overflow and no console errors.
+  - I looked at the screenshots. The first shot showed Markdown eating `*` ("q * scale" rendered as italics, `2**` in a hint went bold), so the notation is now × and ^. After the fix the lesson and hints read cleanly, and the iPhone layout fits.
+- Known gaps: the Lab covers round-to-nearest weight-only quantisation. There is no GPTQ/AWQ, no activation or KV-cache quantisation, and no straight-through-estimator QAT. The Lab is not yet Readiness evidence: the `inference-serving` skill arrives in E5d.
+- Next: E5c, Lab module 23 `forge-speculative` + the Forge 16 KV-cache speed-up panel.
