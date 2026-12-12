@@ -1305,3 +1305,20 @@ Append a dated entry after every run: what changed, how it was verified (command
   - I looked at the screenshots. The first shot showed Markdown eating `*` ("q * scale" rendered as italics, `2**` in a hint went bold), so the notation is now × and ^. After the fix the lesson and hints read cleanly, and the iPhone layout fits.
 - Known gaps: the Lab covers round-to-nearest weight-only quantisation. There is no GPTQ/AWQ, no activation or KV-cache quantisation, and no straight-through-estimator QAT. The Lab is not yet Readiness evidence: the `inference-serving` skill arrives in E5d.
 - Next: E5c, Lab module 23 `forge-speculative` + the Forge 16 KV-cache speed-up panel.
+
+## 2026-12-12: E5c1 Lab module 23 `forge-speculative`
+
+- Split E5c into E5c1 (this Lab) and E5c2 (the Forge 16 KV-cache speed-up panel).
+- New Lab `content/labs/forge-speculative` (Forge 23: speculative decoding). The player writes `acceptance_rate` (sum of min(p, q) = 1 − TV), `residual`, `output_law`, `verify_token` (keep if u < p/q, else resample from the residual), `speculative_round` (left-to-right verification, stop at the first rejection, bonus token from the extra target row), `speculative_decode` (a full draft/verify loop over toy models, counting target passes), `expected_tokens`, `speedup` and `optimal_gamma`. `sample_from` (inverse CDF) is given. The lesson is original and has 4 hints. It makes no time-sensitive claims: Leviathan et al., Chen et al., Medusa and EAGLE are listed as further reading only.
+- Tests: 5 visible and 16 hidden. They cover:
+  - The output law equals p on 40 random pairs, including pairs with zeros.
+  - The law is also checked by **integrating the player's own `verify_token`** over a 60×60 grid of (u, u_res).
+  - The **empirical sequence law of the full decoder matches sampling the target directly** on fixed seeds: a Markov target, 5000 runs, γ = 1 and 3, TV < 0.045 (the reference gets 0.031 and 0.023 at 3000 runs).
+  - Measured tokens per target pass agree with the closed form within 4% (3.314 against 3.362).
+  - The greedy (one-hot) special case, stopping at the first rejection, a bonus token drawn from the target, validation, and a brute-force check of `optimal_gamma`, including a case where speculation is slower than plain decoding.
+- 18 known-wrong versions, each documented in `meta.json`, and each fails at least one hidden test. Examples: an inverted ratio, resampling from p, the residual computed as q − p, no stop after a rejection, a bonus drawn from the draft, skipped verification, 1 + γα, a formula missing the +1, a speed-up that ignores draft cost, and an "optimal" γ that maximises tokens.
+- `tests/forge-speculative.test.ts` cross-checks the reference against `lib/solvers/serving.ts` (acceptance, residual, output law, `speculativeStep` tokens, expected tokens, speed-up, optimal γ).
+- No differentiable operations (sampling is discrete), so there are no finite-difference checks. The Lab is checked by distribution instead, and the lesson says so.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings, all pre-existing), typecheck, build, test (71 files, 1159 pass), content:verify (all ok incl. `labs/forge-speculative`), build:pages (365 files precached). `LAB=forge-speculative node scripts/smoke-labs.mjs`: 16/16 PASS at desktop and iPhone 14. The reference was accepted 21/21 in Pyodide (2.6 s), with no overflow and no console errors. I looked at both screenshots: the lesson notation (×, ^) renders cleanly and the hint ladder reads well on the phone.
+- Known gaps: the acceptance in the formula is i.i.d. (stated in the lesson). There are no draft trees and no KV-cache rollback. The Lab is not yet Readiness evidence (that comes in E5d).
+- Next: E5c2, the Forge 16 KV-cache speed-up measurement panel.

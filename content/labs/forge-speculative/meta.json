@@ -1,0 +1,43 @@
+{
+  "id": "forge-speculative",
+  "title": "Forge 23: Speculative decoding (the accept/residual rule, lossless output, tokens per pass and the best draft length)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "acceptance_rate",
+    "residual",
+    "output_law",
+    "verify_token",
+    "speculative_round",
+    "speculative_decode",
+    "expected_tokens",
+    "speedup",
+    "optimal_gamma"
+  ],
+  "wrong": {
+    "accept_ratio_inverted.py": "keeps the draft when u < q/p instead of p/q, so tokens the draft over-proposes are kept too often and the output is no longer the target",
+    "acceptance_is_dot_product.py": "computes sum p(x) q(x), the chance two independent samples agree, instead of sum min(p, q); identical distributions then score below 1",
+    "bonus_from_draft.py": "samples the bonus token from the draft's last distribution instead of the target's extra row, so the bonus is not a target sample",
+    "decode_one_round_per_token.py": "counts one round per emitted token, hiding the whole point: several tokens per target pass",
+    "decode_skips_verification.py": "emits the drafted tokens without verifying them: fast, but the output is the draft model's, not the target's",
+    "expected_tokens_alpha_one_nan.py": "returns NaN at alpha = 1 (0/0 in the closed form) instead of gamma + 1",
+    "expected_tokens_linear.py": "uses 1 + gamma * alpha, as if each draft were judged on its own; acceptance stops at the first rejection, so later drafts count only if all earlier ones were kept",
+    "expected_tokens_no_plus_one.py": "forgets the token the target always adds (the correction or the bonus), so alpha = 0 gives 0 tokens per pass instead of 1",
+    "no_validation.py": "never checks that the inputs sum to 1, so unnormalised scores (logits, counts) pass silently and every downstream probability is wrong",
+    "optimal_gamma_maximises_tokens.py": "picks the draft length with the most tokens per pass instead of the best speed-up, so it always picks max_gamma",
+    "reject_resamples_target.py": "resamples from the target p after a rejection instead of the residual, so tokens the draft already covered are counted twice and the output law drifts toward q",
+    "residual_equal_returns_zeros.py": "returns all zeros when p == q instead of p, which is not a distribution",
+    "residual_not_normalised.py": "forgets to renormalise max(0, p - q), so it is not a distribution and inverse-CDF sampling falls through to the last token",
+    "residual_q_minus_p.py": "takes max(0, q - p): it resamples exactly the tokens the draft over-proposed, the opposite of what is missing",
+    "round_no_bonus.py": "drops the bonus token when every draft is kept, wasting the target row it already paid for (gamma tokens per pass instead of gamma + 1)",
+    "round_no_stop_after_reject.py": "keeps verifying after a rejection, so later tokens were drafted for a prefix that no longer exists; it also always adds a bonus token",
+    "speedup_ignores_draft_cost.py": "ignores the cost of running the draft gamma times, so longer drafts always look better",
+    "verify_zero_q_divides.py": "does not reject a drafted token with zero draft probability, so p/q divides by zero instead of flagging a broken draft sampler"
+  },
+  "hints": [
+    "acceptance_rate is np.minimum(p, q).sum(). residual is np.maximum(0, p - q) divided by its sum; if that sum is (nearly) 0 the two distributions are equal, so return p. Write one _check_dist helper (1-D, finite, non-negative, sums to 1 within 1e-9) and call it from every function that takes p and q.",
+    "output_law is np.minimum(p, q) + (1 - alpha) * residual(p, q): the first term is 'drafted x and kept it', the second is 'rejected something, then resampled x'. verify_token: if u < p[x] / q[x] return (x, True), else (sample_from(residual(p, q), u_res), False). A ratio above 1 always keeps the draft.",
+    "speculative_round: loop i over the drafts, call verify_token(p_rows[i], q_rows[i], drafted[i], us[i], u_res), append the token, and return (tokens, i) at the first rejection. Only when the loop finishes do you append the bonus sample_from(p_rows[gamma], u_bonus) and return (tokens, gamma).",
+    "speculative_decode: each round set ctx = prefix + out, draft gamma tokens by calling draft(ctx + drafted) one at a time, build p_rows = [target(ctx + drafted[:i]) for i in range(gamma + 1)], then run the round. expected_tokens is the geometric sum 1 + a + ... + a^gamma, and optimal_gamma is a plain loop over 1..max_gamma that keeps the first strictly better speed-up."
+  ]
+}
