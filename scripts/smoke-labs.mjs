@@ -55,11 +55,22 @@ for (const [name, opts] of [["desktop", { viewport: { width: 1280, height: 800 }
   await page.keyboard.press("Control+A");
   await page.keyboard.press("Delete");
   await page.keyboard.insertText(ref);
+  if (LAB === "forge-kv-cache") check((await page.getByTestId("kv-bench-locked").count()) === 1, `${name}: bench locked until solved`);
   await page.getByTestId("submit").click();
   await page.getByTestId("summary").waitFor({ timeout: 90000 });
   check((await page.getByTestId("summary").innerText()).includes("accepted"), `${name}: reference accepted on Submit`);
   await page.getByTestId("lab-solved").waitFor();
   check(true, `${name}: solved banner shown`);
+  if (LAB === "forge-kv-cache") {
+    // Forge 16's speed-up bench times the player's own cache once the Lab is solved.
+    await page.waitForTimeout(800); // draft autosave
+    await page.getByTestId("kv-bench-run").click();
+    await page.getByTestId("kv-bench-result").waitFor({ timeout: 90000 });
+    check((await page.getByTestId("kv-bench-invalid").count()) === 0, `${name}: bench finds the reference cache exact`);
+    const rows = await page.locator("[data-testid=kv-bench-result] tbody tr").count();
+    check(rows === 6, `${name}: bench timed 6 generation lengths (${rows})`);
+    await page.getByTestId("kv-bench").screenshot({ path: join(shots, `labs-kvbench-${name}.png`) });
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   check(!overflow, `${name}: no horizontal overflow`);
   await page.screenshot({ path: join(shots, `labs-lab-${name}.png`), fullPage: true });
