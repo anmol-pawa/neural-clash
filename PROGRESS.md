@@ -1322,3 +1322,27 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings, all pre-existing), typecheck, build, test (71 files, 1159 pass), content:verify (all ok incl. `labs/forge-speculative`), build:pages (365 files precached). `LAB=forge-speculative node scripts/smoke-labs.mjs`: 16/16 PASS at desktop and iPhone 14. The reference was accepted 21/21 in Pyodide (2.6 s), with no overflow and no console errors. I looked at both screenshots: the lesson notation (×, ^) renders cleanly and the hint ladder reads well on the phone.
 - Known gaps: the acceptance in the formula is i.i.d. (stated in the lesson). There are no draft trees and no KV-cache rollback. The Lab is not yet Readiness evidence (that comes in E5d).
 - Next: E5c2, the Forge 16 KV-cache speed-up measurement panel.
+
+## 2026-12-12: E5c2 Forge 16 KV-cache speed-up bench
+
+- New `lib/labs/kvBench.ts` (pure). It builds the bench's Python, parses its marked stdout lines and summarises the results with the exact work ratios from `lib/solvers/kvcache.ts` (`decodeWork`).
+  - The bench is appended to the player's own code. It times generating n ∈ {4, 8, 16, 32, 64, 128} tokens after a 32-token prompt (d_model 64, 4 query heads, 2 K/V heads) two ways: `forward_full` over the growing prefix, and a prefill followed by one-row `forward_cached` steps.
+  - Both loops make the same number of calls. Each time is the best of 3.
+  - The bench also checks that the cached outputs equal the full recompute (tolerance 1e-6). If they don't, the run is flagged invalid and the panel does not present it as a speed-up.
+- New `components/KvBenchPanel.tsx`, shown under the editor on the `forge-kv-cache` Lab page and locked until the hidden checks pass.
+  - It loads the saved draft, runs the bench in the Pyodide worker with a 60 s limit, and draws a log-log pixel chart of measured speed-up against the rows and scores work ratios, with a table underneath.
+  - The copy explains why the measurement stays below the counts (fixed per-call overhead) and that GPU decode is limited by memory instead. The lesson now points at the bench.
+- Tests: `tests/kv-bench.test.ts` (4) covers the parser and summary, and checks the predicted ratios against the solver (12224/159 rows at n = 128).
+  - It runs the bench natively on the reference: the outputs are exact, the speed-up is above 2× and grows with n, and it stays below the score ratio.
+  - It runs two known-wrong caches (`mask_ignores_offset`, `rope_relative_positions`): both are flagged invalid.
+  - `scripts/smoke-labs.mjs` has a new step for `LAB=forge-kv-cache`: the bench is locked before Submit, then measures the reference with exact outputs and 6 rows.
+- Verification:
+  - lint: 0 errors. The new files have no warnings.
+  - typecheck: passes.
+  - test: 1163 pass when run alone. An earlier run alongside `next build` showed 3 timeout errors from CPU contention.
+  - content:verify: all ok.
+  - build: passes. build:pages: 365 files precached.
+  - `LAB=forge-kv-cache node scripts/smoke-labs.mjs`: 22/22 PASS at desktop and iPhone 14, with no overflow and no console errors.
+  - Screenshots, which I looked at: in Pyodide (Chromium), the measured speed-up grows from about 2× at n = 4 to about 17× at n = 128, against work ratios of 77× (rows) and 53× (scores). On the phone the ms columns first wrapped and then clipped, so the headers now carry the units and the table fits.
+- Known gaps: the bench uses a single attention layer with fixed random rows in place of embeddings (no LM head or sampling). The measurement is not saved and is not Readiness evidence yet; `inference-serving` arrives in E5d.
+- Next: E5d, `serving` lessons + deck and the `inference-serving` Readiness skill.

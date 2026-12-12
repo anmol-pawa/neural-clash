@@ -24,7 +24,7 @@ where the 2 is keys plus values. For 32 layers, 8 K/V heads of size 128, 8,192 p
 
 ## What the cache saves, counted
 
-Without a cache, the pass that sees L tokens does L rows of K/V projection and L(L+1)/2 causal scores, so producing n tokens costs work that grows with n cubed in the scores. With a cache each decode step does one row and L scores, so per-token cost grows linearly with context instead of quadratically. decode_work counts both exactly; Inference Interchange (T5) will time them on your own code.
+Without a cache, the pass that sees L tokens does L rows of K/V projection and L(L+1)/2 causal scores, so producing n tokens costs work that grows with n cubed in the scores. With a cache each decode step does one row and L scores, so per-token cost grows linearly with context instead of quadratically. decode_work counts both exactly; The speed-up bench below the editor (unlocked once the hidden checks pass) times both on your own code, beside these exact ratios.
 
 ## Honest limits
 

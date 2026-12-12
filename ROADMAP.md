@@ -201,9 +201,9 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
 - [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths (split below)
   - [x] E5a. (done 2026-12-11) Serving solvers (`lib/solvers/serving.ts`): KV cache per token for MHA/GQA/MQA and max batch/context under a GPU memory budget; roofline (arithmetic intensity, ridge point, compute- vs memory-bound); prefill vs decode time, TTFT/TPOT/end-to-end latency and throughput (illustrative hardware as parameters); static vs continuous batching step simulator; int8/int4 absmax and affine quantisation (per-tensor, per-channel, group-wise, round-half-even like numpy) with error and effective bits; speculative decoding (expected tokens per pass, speed-up, optimal draft length, acceptance = 1 - TV, the exact accept/residual rule whose output law equals the target); nearest-rank percentiles and Little's law; prompt-caching cost; cascade routing cost. Tests incl. native numpy cross-checks.
   - [x] E5b. (done 2026-12-11) Lab module 22 `forge-quant` (absmax/affine int8 and int4, per-channel and group-wise, dequantised matmul error; outlier test; known-wrong versions).
-  - [ ] E5c. Lab 23 and the Forge 16 panel, split into:
+  - [x] E5c. Lab 23 and the Forge 16 panel, split into:
     - [x] E5c1. (done 2026-12-12) Lab module 23 `forge-speculative` (the accept/residual step, whose empirical output law must match the target on fixed seeds; expected-tokens formula; known-wrong versions).
-    - [ ] E5c2. The Forge 16 KV-cache speed-up measurement panel.
+    - [x] E5c2. (done 2026-12-12) The Forge 16 KV-cache speed-up measurement panel.
   - [ ] E5d. `serving` lessons + deck (`scripts/gen-serving.mjs`, computed natively, solver-checked), `inference-serving` Readiness skill.
   - [ ] E5e. Region art: Inference Interchange tileset + preview map, guardian sprite (96x96), two trainers and the battle backdrop (split further if needed).
   - [ ] E5f. Inference Interchange guardian fight (deck + Lab, badge, Readiness evidence).

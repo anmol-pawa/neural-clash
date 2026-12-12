@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import EditorWorkbench from "@/components/EditorWorkbench";
+import KvBenchPanel from "@/components/KvBenchPanel";
 import { buyHint, hintCost, MODES, MODE_INFO, reward } from "@/lib/economy/economy";
 import { LABS, labById, labTask, labsByPhase } from "@/lib/labs/catalog";
 import { getSaveManager, useSave } from "@/lib/save/react";
@@ -118,6 +119,7 @@ export default function Labs() {
           {save.labs[lab.id]?.passed && <div className="text-emerald-300" data-testid="lab-solved">Solved: all hidden checks passed.</div>}
           <Hints key={`h:${lab.id}`} hints={lab.hints} onTake={() => hinted.current.add(lab.id)} />
           <EditorWorkbench key={lab.id} task={labTask(lab)} hideHeader onResult={(r) => onResult(lab.id, r)} />
+          {lab.id === "forge-kv-cache" && <KvBenchPanel key={`kv:${lab.id}`} task={labTask(lab)} solved={save.labs[lab.id]?.passed === true} />}
         </article>
       ) : (
         <>
