@@ -13,10 +13,11 @@ import { ATOLL_TILES } from "@/game/sprites/tiles/atoll-tiles";
 import { TOKEN_TUNDRA_TILES } from "@/game/sprites/tiles/token-tundra-tiles";
 import { PRETRAIN_PEAKS_TILES } from "@/game/sprites/tiles/pretrain-peaks-tiles";
 import { TUNING_TERRACES_TILES } from "@/game/sprites/tiles/tuning-terraces-tiles";
+import { INFERENCE_INTERCHANGE_TILES } from "@/game/sprites/tiles/inference-interchange-tiles";
 import { RECURRENT_RAPIDS_TILES } from "@/game/sprites/tiles/recurrent-rapids-tiles";
 import { PROBABILITY_PEAKS_TILES } from "@/game/sprites/tiles/probability-peaks-tiles";
 import { composeMap, TILE, validateMap } from "@/game/sprites/tilemap";
-import { LAB_GRID, LAB_LEGEND, PORT_GRID, PORT_LEGEND, VALE_GRID, VALE_LEGEND, GORGE_GRID, GORGE_LEGEND, PEAKS_GRID, PEAKS_LEGEND, GROVE_GRID, GROVE_LEGEND, MARKET_GRID, MARKET_LEGEND, NEST_GRID, NEST_LEGEND, CAVERNS_GRID, CAVERNS_LEGEND, RAPIDS_GRID, RAPIDS_LEGEND, ATOLL_GRID, ATOLL_LEGEND, TUNDRA_GRID, TUNDRA_LEGEND, PRETRAIN_GRID, PRETRAIN_LEGEND, TERRACES_GRID, TERRACES_LEGEND } from "@/game/sprites/maps";
+import { LAB_GRID, LAB_LEGEND, PORT_GRID, PORT_LEGEND, VALE_GRID, VALE_LEGEND, GORGE_GRID, GORGE_LEGEND, PEAKS_GRID, PEAKS_LEGEND, GROVE_GRID, GROVE_LEGEND, MARKET_GRID, MARKET_LEGEND, NEST_GRID, NEST_LEGEND, CAVERNS_GRID, CAVERNS_LEGEND, RAPIDS_GRID, RAPIDS_LEGEND, ATOLL_GRID, ATOLL_LEGEND, TUNDRA_GRID, TUNDRA_LEGEND, PRETRAIN_GRID, PRETRAIN_LEGEND, TERRACES_GRID, TERRACES_LEGEND, INTERCHANGE_GRID, INTERCHANGE_LEGEND } from "@/game/sprites/maps";
 
 const isCharacter = (d: { id: string }) => d.id === "player" || d.id === "okafor" || d.id === "cadet-shear" || d.id === "ranger-axis" || d.id === "climber-delta" || d.id === "surveyor-hess" || d.id === "analyst-quill" || d.id === "analyst-brun" || d.id === "botanist-fern" || d.id === "forester-birch" || d.id === "trader-mina" || d.id === "auditor-crowe" || d.id === "wirer-tansy" || d.id === "pruner-holt" || d.id === "delver-kern" || d.id === "lensmith-oriel" || d.id === "ferrier-rill" || d.id === "scribe-wend" || d.id === "diver-pell" || d.id === "tidewatcher-sable" || d.id === "sledder-merrow" || d.id === "glossarist-ilka" || d.id === "quarrier-tamsin" || d.id === "guide-corrie" || d.id === "grafter-ines" || d.id === "ranker-tobin" || d.id.endsWith("-portrait");
 const isWorld = (d: { id: string }) => d.id.endsWith("-tiles") || d.id.endsWith("-preview");
@@ -115,10 +116,11 @@ describe("tilesets", () => {
     "token-tundra-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
     "pretrain-peaks-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
     "tuning-terraces-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
+    "inference-interchange-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
     "neuron-nest-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
     "probability-peaks-tiles": ["grass", "flowers", "water", "shore", "tree-top", "sign", "lamp", "window", "door", "statue", "pad"],
   };
-  for (const def of [PYTHON_PORT_TILES, LAB_TILES, VECTOR_VALE_TILES, GRADIENT_GORGE_TILES, PROBABILITY_PEAKS_TILES, CLASSIC_GROVE_TILES, METRIC_MARKET_TILES, NEURON_NEST_TILES, CONV_CAVERNS_TILES, RECURRENT_RAPIDS_TILES, ATOLL_TILES, TOKEN_TUNDRA_TILES, PRETRAIN_PEAKS_TILES, TUNING_TERRACES_TILES]) {
+  for (const def of [PYTHON_PORT_TILES, LAB_TILES, VECTOR_VALE_TILES, GRADIENT_GORGE_TILES, PROBABILITY_PEAKS_TILES, CLASSIC_GROVE_TILES, METRIC_MARKET_TILES, NEURON_NEST_TILES, CONV_CAVERNS_TILES, RECURRENT_RAPIDS_TILES, ATOLL_TILES, TOKEN_TUNDRA_TILES, PRETRAIN_PEAKS_TILES, TUNING_TERRACES_TILES, INFERENCE_INTERCHANGE_TILES]) {
     describe(def.id, () => {
       it("is a valid sprite definition of 16×16 tiles", () => {
         expect(validateSprite(def)).toEqual([]);
@@ -167,6 +169,7 @@ describe("tile maps", () => {
     expect(validateMap(TOKEN_TUNDRA_TILES, TUNDRA_GRID, TUNDRA_LEGEND)).toEqual([]);
     expect(validateMap(PRETRAIN_PEAKS_TILES, PRETRAIN_GRID, PRETRAIN_LEGEND)).toEqual([]);
     expect(validateMap(TUNING_TERRACES_TILES, TERRACES_GRID, TERRACES_LEGEND)).toEqual([]);
+    expect(validateMap(INFERENCE_INTERCHANGE_TILES, INTERCHANGE_GRID, INTERCHANGE_LEGEND)).toEqual([]);
   });
   it("validateMap reports unknown codes, unknown tiles and ragged rows", () => {
     const errs = validateMap(LAB_TILES, ["fz", "f"], { f: "floor", z: "nope" });
