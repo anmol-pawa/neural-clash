@@ -204,7 +204,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E5c. Lab 23 and the Forge 16 panel, split into:
     - [x] E5c1. (done 2026-12-12) Lab module 23 `forge-speculative` (the accept/residual step, whose empirical output law must match the target on fixed seeds; expected-tokens formula; known-wrong versions).
     - [x] E5c2. (done 2026-12-12) The Forge 16 KV-cache speed-up measurement panel.
-  - [ ] E5d. `serving` lessons + deck (`scripts/gen-serving.mjs`, computed natively, solver-checked), `inference-serving` Readiness skill.
+  - [x] E5d. (done 2026-12-13) `serving` lessons + deck (`scripts/gen-serving.mjs`, computed natively, solver-checked), `inference-serving` Readiness skill.
   - [ ] E5e. Region art: Inference Interchange tileset + preview map, guardian sprite (96x96), two trainers and the battle backdrop (split further if needed).
   - [ ] E5f. Inference Interchange guardian fight (deck + Lab, badge, Readiness evidence).
 

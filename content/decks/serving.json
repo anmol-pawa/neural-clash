@@ -1,0 +1,830 @@
+{
+  "id": "serving",
+  "title": "Inference Interchange: KV cache, roofline latency, batching, quantisation, speculative decoding and serving cost",
+  "cards": [
+    {
+      "id": "sv-kv-variants",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "layers, head_dim, nbytes = 32, 128, 2",
+        "print([2 * layers * kv * head_dim * nbytes // 1024 for kv in (32, 8, 1)])"
+      ],
+      "topic": "sv-kv",
+      "prompt": "What does this print? (KV-cache KiB per token at fp16 for a 32-layer model with 32 query heads of size 128, under MHA (32 K/V heads), GQA with 8 groups and MQA (1 K/V head).)",
+      "choices": [
+        "[256, 64, 8]",
+        "[512, 128, 16]",
+        "[512, 512, 512]",
+        "[1024, 256, 32]"
+      ],
+      "answer": 1,
+      "explanation": "Each token stores one K and one V vector per layer and per K/V head: 2 x layers x kv_heads x head_dim x bytes. GQA shares each K/V head across a group of 4 query heads, so the cache shrinks 4x; MQA shares one across all 32. The query heads, and so the compute, are unchanged."
+    },
+    {
+      "id": "sv-kv-long",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "per_token = 2 * 32 * 8 * 128 * 2",
+        "print(round(per_token * 32768 / 1e9, 2))"
+      ],
+      "topic": "sv-kv",
+      "prompt": "What does this print? (GB of KV cache, at fp16, for one 32,768-token sequence of the GQA-8 model above: 32 layers, 8 K/V heads of 128.)",
+      "choices": [
+        "4.29",
+        "17.18",
+        "0.13",
+        "8.59"
+      ],
+      "answer": 0,
+      "explanation": "128 KiB per token x 32,768 tokens = 4.29 GB for a single long conversation. That is why long contexts, not weights, decide how many users fit on a device."
+    },
+    {
+      "id": "sv-max-batch",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "free = 80e9 * 0.9 - 8e9 * 2",
+        "per_token = 2 * 32 * 8 * 128 * 2",
+        "tokens = int(free // per_token)",
+        "print(tokens, tokens // 8192, int(free // (per_token // 2)) // 8192)"
+      ],
+      "topic": "sv-kv",
+      "prompt": "What does this print? (An 80 GB device keeps 10% in reserve and holds an 8B-parameter model at 2 bytes per weight. With 128 KiB of KV cache per token: the cached tokens that fit, then how many 8,192-token sequences fit at fp16 KV and at int8 KV.)",
+      "choices": [
+        "549316 67 134",
+        "427246 52 52",
+        "610351 74 149",
+        "427246 52 104"
+      ],
+      "answer": 3,
+      "explanation": "After 16 GB of weights and the 8 GB reserve, 56 GB is left: 427,246 tokens of 131,072 bytes, which is 52 full 8k contexts. Halving the bytes per cached element (int8 KV) doubles the token budget to 104 sequences, at some quality risk you must measure."
+    },
+    {
+      "id": "sv-ridge",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "peak, bw = 1000e12, 4e12  # illustrative FLOP/s and bytes/s",
+        "N = 8e9",
+        "print(peak / bw, (2 * N) / (2 * N))"
+      ],
+      "topic": "sv-roofline",
+      "prompt": "What does this print? (The ridge point of an illustrative accelerator with 1000 TFLOP/s and 4 TB/s, then the arithmetic intensity of a batch-1 decode step of an 8B fp16 model, counting weight traffic only.)",
+      "choices": [
+        "0.004 1.0",
+        "250.0 2.0",
+        "250.0 1.0",
+        "250.0 250.0"
+      ],
+      "answer": 2,
+      "explanation": "A kernel needs 250 FLOPs per byte moved to keep this chip's compute busy. Batch-1 decode does 2 FLOPs per weight and reads 2 bytes per weight: 1 FLOP per byte, far below the ridge, so it is memory-bound and the compute units mostly wait."
+    },
+    {
+      "id": "sv-critical-batch",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "peak, bw = 1000e12, 4e12  # illustrative FLOP/s and bytes/s",
+        "ridge = peak / bw",
+        "print([ridge * wb / 2 for wb in (2, 0.5)])"
+      ],
+      "topic": "sv-roofline",
+      "prompt": "What does this print? (The decode batch size at which weight traffic stops being the bottleneck on the same illustrative chip, for weights at 2 bytes and at 0.5 bytes (int4), ignoring KV traffic.)",
+      "choices": [
+        "[250.0, 250.0]",
+        "[250.0, 62.5]",
+        "[125.0, 500.0]",
+        "[500.0, 125.0]"
+      ],
+      "answer": 1,
+      "explanation": "Intensity is 2NB FLOPs over N x bytes-per-weight bytes = 2B / wb. Setting it equal to the ridge gives B* = ridge x wb / 2. Smaller weights mean each byte carries more work, so int4 weights reach the compute roof at a quarter of the batch."
+    },
+    {
+      "id": "sv-tpot",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "peak, bw = 1000e12, 4e12  # illustrative FLOP/s and bytes/s",
+        "N = 8e9",
+        "print(round(2 * N / bw * 1e3, 3), round(2 * N / peak * 1e3, 3))"
+      ],
+      "topic": "sv-roofline",
+      "prompt": "What does this print? (Milliseconds for one batch-1 decode step of an 8B fp16 model on the illustrative chip: the memory time for reading the weights, and the compute time, counting weights only.)",
+      "choices": [
+        "4.0 0.016",
+        "0.016 4.0",
+        "4.0 4.0",
+        "16.0 0.004"
+      ],
+      "answer": 0,
+      "explanation": "Reading 16 GB at 4 TB/s takes 4 ms, while the 16 GFLOPs take 0.016 ms. The step time is the larger of the two, so the time per output token is set by memory bandwidth, not FLOPs. That is why weight-only quantisation speeds up decoding."
+    },
+    {
+      "id": "sv-ttft",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "peak, bw = 1000e12, 4e12  # illustrative FLOP/s and bytes/s",
+        "N, L, d, P = 8e9, 32, 4096, 2000",
+        "flops = 2 * N * P + 2 * L * d * P * (P + 1)",
+        "nbytes = 2 * N + P * 2 * 32 * 8 * 128 * 2",
+        "c, m = flops / peak * 1e3, nbytes / bw * 1e3",
+        "print(round(c, 2), round(m, 2), 'compute' if c >= m else 'memory')"
+      ],
+      "topic": "sv-roofline",
+      "prompt": "What does this print? (Prefill of a 2,000-token prompt for the 8B GQA model on the illustrative chip: compute ms, memory ms (weights plus the new KV), and which one bounds it.)",
+      "choices": [
+        "32.0 4.0 compute",
+        "4.07 33.05 memory",
+        "33.05 4.07 memory",
+        "33.05 4.07 compute"
+      ],
+      "answer": 3,
+      "explanation": "Prefill pushes all 2,000 prompt tokens through every weight in one pass, so each weight byte is reused 2,000 times and the step is compute-bound: about 33 ms of FLOPs against 4 ms of traffic. The attention term (2 L d P(P+1)) adds about 1 TFLOP on top of 2NP. This prefill is the time to first token, before queueing."
+    },
+    {
+      "id": "sv-throughput",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "peak, bw = 1000e12, 4e12  # illustrative FLOP/s and bytes/s",
+        "N = 8e9",
+        "def step(B):",
+        "    return max(2 * N * B / peak, 2 * N / bw)",
+        "print([round(B / step(B)) for B in (1, 64)])"
+      ],
+      "topic": "sv-roofline",
+      "prompt": "What does this print? (Output tokens per second across the batch for an 8B fp16 model decoding at batch 1 and batch 64 on the illustrative chip, weights only.)",
+      "choices": [
+        "[250, 250]",
+        "[250, 1000]",
+        "[250, 16000]",
+        "[62500, 62500]"
+      ],
+      "answer": 2,
+      "explanation": "At batch 64 the step still reads the weights once, so it still takes 4 ms but emits 64 tokens: 64x the throughput for (in this ideal model) the same per-token latency. Below the critical batch, batching is close to free; KV traffic and attention make the real gain smaller."
+    },
+    {
+      "id": "sv-little",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "rate, latency, slots = 40, 2.5, 64",
+        "print(rate * latency, slots / latency)"
+      ],
+      "topic": "sv-batching",
+      "prompt": "What does this print? (Little's law: requests in flight for 40 requests per second with a mean of 2.5 s in the system, and the arrival rate that keeps 64 slots full at that latency.)",
+      "choices": [
+        "16.0 25.6",
+        "100.0 25.6",
+        "100.0 160.0",
+        "42.5 66.5"
+      ],
+      "answer": 1,
+      "explanation": "Mean concurrency = arrival rate x mean time in system, for any stable queue. 40/s x 2.5 s = 100 requests in flight, more than 64 slots, so requests would queue and latency would grow. 64 slots at 2.5 s sustain 25.6 requests per second."
+    },
+    {
+      "id": "sv-absmax",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "x = np.array([0.5, -1.27, 0.02, 0.9])",
+        "scale = np.abs(x).max() / 127",
+        "q = np.clip(np.round(x / scale), -127, 127).astype(int)",
+        "print(q.tolist(), round(float(scale), 4))"
+      ],
+      "topic": "sv-quant",
+      "prompt": "What does this print? (Symmetric absmax int8 quantisation of four weights: the integer codes and the scale.)",
+      "choices": [
+        "[50, -127, 2, 90] 0.01",
+        "[64, -128, 3, 115] 0.0099",
+        "[50, -127, 2, 90] 127.0",
+        "[0.5, -1.27, 0.02, 0.9] 0.01"
+      ],
+      "answer": 0,
+      "explanation": "The largest magnitude maps to 127, so the scale is 1.27 / 127 = 0.01 and each code is round(x / 0.01). Dequantising multiplies back by the scale; the error per weight is at most half a step."
+    },
+    {
+      "id": "sv-affine",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "x = np.array([-0.5, 0.0, 0.7, 2.0])",
+        "lo, hi = min(0.0, x.min()), max(0.0, x.max())",
+        "scale = (hi - lo) / 15",
+        "zp = int(np.clip(np.round(-lo / scale), 0, 15))",
+        "q = np.clip(np.round(x / scale) + zp, 0, 15).astype(int)",
+        "print(q.tolist(), zp, np.round((q - zp) * scale, 3).tolist())"
+      ],
+      "topic": "sv-quant",
+      "prompt": "What does this print? (Affine (min-max) int4 quantisation of [-0.5, 0, 0.7, 2.0]: the codes, the zero point, and the dequantised values rounded to 3 places.)",
+      "choices": [
+        "[0, 3, 7, 15] 0 [-0.5, 0.0, 0.7, 2.0]",
+        "[-3, 0, 4, 12] 3 [-0.5, 0.0, 0.667, 2.0]",
+        "[0, 4, 8, 15] 4 [-0.5, 0.0, 0.7, 2.0]",
+        "[0, 3, 7, 15] 3 [-0.5, 0.0, 0.667, 2.0]"
+      ],
+      "answer": 3,
+      "explanation": "Affine quantisation spends all 16 levels on [min, max] = [-0.5, 2.0], so the step is 2.5 / 15 = 0.167. The zero point 3 makes 0 exactly representable (padding and ReLU zeros stay exact), and 0.7 lands on 0.667: the rounding error is at most half a step."
+    },
+    {
+      "id": "sv-outlier",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "rng = np.random.default_rng(0)",
+        "W = rng.normal(0, 0.05, size=(4, 64))",
+        "W[2, 7] = 20.0",
+        "def rt(w):",
+        "    s = np.abs(w).max() / 7",
+        "    return np.clip(np.round(w / s), -7, 7) * s",
+        "per_tensor = rt(W)",
+        "per_row = np.vstack([rt(r) for r in W])",
+        "print(f'{np.mean((W - per_tensor) ** 2):.2e} {np.mean((W - per_row) ** 2):.2e}')"
+      ],
+      "topic": "sv-quant",
+      "prompt": "What does this print? (A 4 x 64 weight matrix where one row holds a single outlier of 20. Mean squared error of int4 absmax round-trips with one scale for the whole tensor and with one scale per row (output channel), in scientific notation.)",
+      "choices": [
+        "1.97e-03 1.97e-03",
+        "3.07e-04 1.97e-03",
+        "2.55e-03 6.14e-04",
+        "0.00e+00 0.00e+00"
+      ],
+      "answer": 2,
+      "explanation": "With one scale for the tensor, the outlier sets the step to 20 / 7 = 2.86, so every normal weight (about 0.05) rounds to 0 and the whole matrix is lost. A scale per row confines the damage to the outlier's row. Group-wise scales (for example one per 128 weights) shrink it further, at a small storage cost."
+    },
+    {
+      "id": "sv-eff-bits",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "bits, g = 4, 128",
+        "a, b = bits + 16 / g, bits + (16 + 16) / g",
+        "print(a, b, 8e9 * a / 8 / 1e9)"
+      ],
+      "topic": "sv-quant",
+      "prompt": "What does this print? (Storage bits per weight for int4 with one fp16 scale per group of 128 weights, the same with an fp16 zero point too, and the weight GB of an 8B model at the first figure.)",
+      "choices": [
+        "4.0 4.0 4.0",
+        "4.125 4.25 4.125",
+        "4.125 4.25 16.5",
+        "4.0156 4.0312 4.0156"
+      ],
+      "answer": 1,
+      "explanation": "Each group of 128 shares a 16-bit scale, so the overhead is 16 / 128 = 0.125 bits per weight (0.25 with a zero point). An 8B model then needs 4.125 GB instead of 16 GB at fp16: about 3.9x less to read per decode step."
+    },
+    {
+      "id": "sv-spec-accept",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "p, q = np.array([0.5, 0.3, 0.2]), np.array([0.3, 0.5, 0.2])",
+        "alpha = np.minimum(p, q).sum()",
+        "res = np.maximum(p - q, 0)",
+        "print(round(float(alpha), 3), (res / res.sum()).tolist())"
+      ],
+      "topic": "sv-spec",
+      "prompt": "What does this print? (Speculative sampling with target p = [0.5, 0.3, 0.2] and draft q = [0.3, 0.5, 0.2]: the acceptance rate, and the residual distribution used after a rejection.)",
+      "choices": [
+        "0.8 [1.0, 0.0, 0.0]",
+        "0.8 [0.5, 0.3, 0.2]",
+        "0.2 [1.0, 0.0, 0.0]",
+        "0.8 [0.0, 1.0, 0.0]"
+      ],
+      "answer": 0,
+      "explanation": "A drafted token x is kept with probability min(1, p(x)/q(x)), so the overall acceptance rate is the sum of min(p, q) = 1 - TV(p, q) = 0.8. After a rejection you sample from max(0, p - q) renormalised: here only token 0 is under-drafted, so the residual puts all its mass there. Together the two paths reproduce p exactly."
+    },
+    {
+      "id": "sv-spec-expected",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "alpha, gamma, c = 0.8, 4, 0.1",
+        "E = (1 - alpha ** (gamma + 1)) / (1 - alpha)",
+        "print(round(E, 3), round(E / (gamma * c + 1), 3))"
+      ],
+      "topic": "sv-spec",
+      "prompt": "What does this print? (Speculative decoding with per-token acceptance 0.8 and 4 drafted tokens: expected tokens per target pass, then the speed-up when one draft pass costs 0.1 of a target pass.)",
+      "choices": [
+        "4.0 2.857",
+        "3.2 2.286",
+        "3.362 3.362",
+        "3.362 2.401"
+      ],
+      "answer": 3,
+      "explanation": "Each target pass emits the accepted prefix plus one token of its own, so E = 1 + a + a^2 + ... + a^gamma = 3.362 (independent acceptances assumed). The cycle costs 4 draft passes and 1 target pass = 1.4 target passes, giving a 2.4x speed-up."
+    },
+    {
+      "id": "sv-spec-gamma",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "def speedup(a, g, c):",
+        "    return (1 - a ** (g + 1)) / (1 - a) / (g * c + 1)",
+        "def best(a, c):",
+        "    g = max(range(1, 17), key=lambda k: (round(speedup(a, k, c), 12), -k))",
+        "    return g, round(speedup(a, g, c), 2)",
+        "print([best(0.6, 0.1), best(0.9, 0.05), best(0.3, 0.5)])"
+      ],
+      "topic": "sv-spec",
+      "prompt": "What does this print? (The draft length in 1..16 with the best speed-up, for (acceptance, draft cost) = (0.6, 0.1), (0.9, 0.05) and (0.3, 0.5), with the speed-up rounded to 2 places.)",
+      "choices": [
+        "[(16, 2.5), (16, 10.0), (16, 1.43)]",
+        "[(3, 1.67), (13, 4.67), (16, 1.43)]",
+        "[(3, 1.67), (13, 4.67), (1, 0.87)]",
+        "[(1, 1.45), (1, 1.81), (1, 1.0)]"
+      ],
+      "answer": 2,
+      "explanation": "Longer drafts help only while the extra accepted tokens outweigh the extra draft passes. A well-matched draft (0.9) earns long drafts and a 4.7x speed-up; a poor, expensive one (0.3 at half the target's cost) is best at gamma = 1 and is still slower than plain decoding (0.87x), so you would switch speculation off."
+    },
+    {
+      "id": "sv-prompt-cache",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "inp, out, write, read = 3e-6, 15e-6, 1.25, 0.1",
+        "n, prefix, suffix, gen = 1000, 4000, 200, 300",
+        "rest = n * suffix * inp + n * gen * out",
+        "plain = n * prefix * inp + rest",
+        "cached = prefix * inp * (write + (n - 1) * read) + rest",
+        "print(round(plain, 2), round(cached, 2), round(1 - cached / plain, 2))"
+      ],
+      "topic": "sv-cost",
+      "prompt": "What does this print? (Illustrative prices: input 3 and output 15 per million tokens; a cache write costs 1.25x input, a cache read 0.1x. 1,000 requests share a 4,000-token prefix, each adding 200 tokens and producing 300. Cost without caching, with caching, and the fraction saved.)",
+      "choices": [
+        "17.1 1.21 0.93",
+        "17.1 6.31 0.63",
+        "12.0 6.31 0.47",
+        "17.1 17.1 0.0"
+      ],
+      "answer": 1,
+      "explanation": "The shared prefix is 70% of the uncached bill. Caching pays the write premium once and then 10% for every read, so the prefix costs 1.21 instead of 12 and the total drops by 63%. The output tokens are untouched, so the saving can never reach 100%. These prices are illustrative parameters, not any provider's list price."
+    },
+    {
+      "id": "sv-cache-break-even",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "import math",
+        "def break_even(write, read):",
+        "    return math.floor((write - read) / (1 - read)) + 1",
+        "print(break_even(1.25, 0.1), break_even(2.0, 0.5))"
+      ],
+      "topic": "sv-cost",
+      "prompt": "What does this print? (The fewest requests sharing a prefix for caching to be cheaper, first with a write premium of 1.25x and reads at 0.1x, then with a write premium of 2x and reads at 0.5x.)",
+      "choices": [
+        "2 4",
+        "1 1",
+        "2 3",
+        "13 3"
+      ],
+      "answer": 0,
+      "explanation": "Caching r requests costs write + (r - 1) read prefix-units against r uncached. With cheap reads the second request already pays the premium back; with a dearer write and half-price reads it takes four (at three the two costs tie). If requests rarely share a prefix within the cache lifetime, the write premium is pure loss."
+    },
+    {
+      "id": "sv-cascade",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "small, large, esc, q_small, q_large = 0.2, 3.0, 0.25, 0.90, 0.95",
+        "cost = small + esc * large",
+        "quality = (1 - esc) * q_small + esc * q_large",
+        "print(round(cost, 4), round(quality, 4), round(1 - cost / large, 4))"
+      ],
+      "topic": "sv-cost",
+      "prompt": "What does this print? (A cascade: a small model costs 0.2 per request and a checker escalates 25% of requests to a large model costing 3.0. Quality is 0.90 on the requests the small model keeps and 0.95 on the large model. Expected cost, quality and saving against always using the large model, rounded to 4 places.)",
+      "choices": [
+        "0.95 0.95 0.0",
+        "0.75 0.9125 0.75",
+        "0.95 0.9 0.6833",
+        "0.95 0.9125 0.6833"
+      ],
+      "answer": 3,
+      "explanation": "Every request pays for the small model, and escalated ones pay for both. The cascade keeps 91% of the large model's quality at 32% of its cost, but only if the checker is good: the 0.90 is quality on the requests it chose to keep, which is exactly what you must measure."
+    },
+    {
+      "id": "sv-static-vs-cont",
+      "kind": "mcq",
+      "topic": "sv-batching",
+      "prompt": "Four requests arrive together needing [8, 2, 2, 2] output tokens; the engine has 2 slots and emits one token per running request per step. What are the completion steps under static batching (a batch runs until its longest member ends) and under continuous batching (free slots refill every step)?",
+      "choices": [
+        "[8, 8, 10, 10] [8, 8, 10, 10]",
+        "[8, 2, 10, 10] [8, 2, 4, 6]",
+        "[8, 8, 10, 10] [8, 2, 4, 6]",
+        "[8, 8, 2, 2] [8, 2, 2, 2]"
+      ],
+      "answer": 2,
+      "explanation": "Static batching holds request 1 (2 tokens) hostage until request 0 (8 tokens) ends, and requests 2 and 3 wait for the whole batch. Continuous batching refills the freed slot at step 2 and again at step 4, so the short requests finish at 2, 4 and 6 while the long one still ends at 8."
+    },
+    {
+      "id": "sv-mean-latency",
+      "kind": "mcq",
+      "topic": "sv-batching",
+      "prompt": "Same workload ([8, 2, 2, 2] tokens, 2 slots, all arriving at step 0). What is the mean completion step under static batching and under continuous batching?",
+      "choices": [
+        "9.0 9.0",
+        "9.0 5.0",
+        "5.0 9.0",
+        "10.0 8.0"
+      ],
+      "answer": 1,
+      "explanation": "9 steps against 5: the long request costs the same either way, but continuous batching stops it from blocking the short ones. The busy steps also drop from 10 to 8, so slot utilisation rises from 0.7 to 0.875."
+    },
+    {
+      "id": "sv-shape-append",
+      "kind": "shape",
+      "topic": "sv-kv",
+      "prompt": "With `K = np.zeros((4, 8, 1024, 128))` and `k_new = np.zeros((4, 8, 1, 128))`, what is the shape of `np.concatenate([K, k_new], axis=2)`? Type \"error\" if it raises.",
+      "answer": [
+        4,
+        8,
+        1025,
+        128
+      ],
+      "explanation": "Result shape (4, 8, 1025, 128). A decode step appends one position per sequence and K/V head: (batch, kv_heads, seq, head_dim) grows along the sequence axis only. Real servers preallocate or page this buffer instead of concatenating, because copying the whole cache every step is O(n) traffic."
+    },
+    {
+      "id": "sv-shape-gqa",
+      "kind": "shape",
+      "topic": "sv-kv",
+      "prompt": "With `q = np.zeros((8, 4, 1, 128))` and `K = np.zeros((8, 1, 1024, 128))`, what is the shape of `q @ K.transpose(0, 1, 3, 2)`? Type \"error\" if it raises.",
+      "answer": [
+        8,
+        4,
+        1,
+        1024
+      ],
+      "explanation": "Result shape (8, 4, 1, 1024). Grouped-query attention: 32 query heads are viewed as 8 groups of 4, and each group's K (one head, broadcast over the 4 queries) gives scores of shape (8, 4, 1, 1024): one row of 1024 keys for every query head, from a quarter of the cache."
+    },
+    {
+      "id": "sv-shape-groups",
+      "kind": "shape",
+      "topic": "sv-quant",
+      "prompt": "With `W = np.zeros((4096, 4096))` and `g = 128`, what is the shape of `np.abs(W.reshape(4096, -1, g)).max(axis=-1)`? Type \"error\" if it raises.",
+      "answer": [
+        4096,
+        32
+      ],
+      "explanation": "Result shape (4096, 32). Group-wise quantisation keeps one absmax per run of 128 input columns in each output row: 32 scales per row, 131,072 in all, which is where the extra 16 / 128 bits per weight come from."
+    },
+    {
+      "id": "sv-derive-kv",
+      "kind": "derive",
+      "topic": "sv-kv",
+      "prompt": "A 70B-class model has 80 layers and 8 K/V heads of size 128 (GQA), with an fp16 KV cache. Enter the KiB of cache per token, and the GB needed for 16 concurrent sequences of 4,096 tokens.",
+      "fields": [
+        "KiB per token",
+        "GB for 16 x 4096"
+      ],
+      "answers": [
+        320,
+        21.474836
+      ],
+      "tol": 0.01,
+      "explanation": "2 (K and V) x 80 layers x 8 heads x 128 x 2 bytes = 320 KiB per token. 65,536 cached tokens then need 21.5 GB, on top of about 140 GB of fp16 weights, which is why such a model is sharded over several devices."
+    },
+    {
+      "id": "sv-derive-int4",
+      "kind": "derive",
+      "topic": "sv-roofline",
+      "prompt": "An 8B model is served with int4 weights (0.5 bytes per weight; ignore scales) on an illustrative chip with 4 TB/s. At batch 1, counting weight traffic only, enter the lower bound on time per output token in ms, and the tokens per second for one stream.",
+      "fields": [
+        "TPOT (ms)",
+        "tokens/s"
+      ],
+      "answers": [
+        1,
+        1000
+      ],
+      "tol": 0.01,
+      "explanation": "4 GB of weights at 4 TB/s is 1 ms per step, 4x faster than fp16's 4 ms, because batch-1 decoding is memory-bound. Real numbers are slower (KV reads, kernel launches, dequantisation), so treat this as a floor."
+    },
+    {
+      "id": "sv-derive-spec",
+      "kind": "derive",
+      "topic": "sv-spec",
+      "prompt": "Speculative decoding with acceptance 0.7, a draft length of 3 and a draft that costs 0.05 of a target pass. Enter the expected tokens per target pass and the speed-up over plain decoding.",
+      "fields": [
+        "tokens per pass",
+        "speed-up"
+      ],
+      "answers": [
+        2.533,
+        2.202609
+      ],
+      "tol": 0.001,
+      "explanation": "E = 1 + 0.7 + 0.49 + 0.343 = 2.533 tokens per target pass, and a cycle costs 1 + 3 x 0.05 = 1.15 target passes, so about 2.2x. The output distribution is exactly the target's, so the speed-up is free in quality."
+    },
+    {
+      "id": "sv-why-decode-slow",
+      "kind": "mcq",
+      "topic": "sv-roofline",
+      "prompt": "Why is generating tokens one at a time (decode) usually memory-bound, while processing the prompt (prefill) is compute-bound?",
+      "choices": [
+        "Decode uses a different, slower attention kernel than prefill",
+        "Prefill runs on the CPU and decode on the GPU",
+        "Decode reads every weight to produce one token per sequence, so it does about 1 FLOP per byte; prefill reuses each weight read across all prompt tokens",
+        "Decode recomputes the whole prompt at every step even with a KV cache"
+      ],
+      "answer": 2,
+      "explanation": "Arithmetic intensity is the key: prefill multiplies a (P, d) block by every weight, decode a single row. Batching more sequences into each decode step is the main way to raise its intensity."
+    },
+    {
+      "id": "sv-ttft-tpot",
+      "kind": "mcq",
+      "topic": "sv-roofline",
+      "prompt": "A chat product streams its answers. Which latency numbers matter most to how fast it feels, and what drives each?",
+      "choices": [
+        "Only end-to-end latency, since users read the whole answer at the end",
+        "Time to first token (queueing plus prefill, grows with prompt length) and time per output token (decode, grows with model size and batch)",
+        "Only throughput in tokens per second across all users",
+        "Only the model's FLOP count"
+      ],
+      "answer": 1,
+      "explanation": "Streaming turns one long wait into a short one (TTFT) followed by a reading pace (TPOT). Report both at p50 and p95, next to throughput, because the knobs that raise throughput usually hurt them."
+    },
+    {
+      "id": "sv-batch-tradeoff",
+      "kind": "mcq",
+      "topic": "sv-batching",
+      "prompt": "You raise the maximum decode batch from 16 to 128. What usually happens?",
+      "choices": [
+        "Throughput rises a lot; time per output token rises somewhat (more KV traffic and compute per step), and the KV memory needed grows",
+        "Throughput and latency both get strictly better",
+        "Nothing changes, because decode is memory-bound",
+        "Latency falls because the GPU is busier"
+      ],
+      "answer": 0,
+      "explanation": "Below the critical batch the weights are read once for everyone, so throughput scales almost for free; past it, or once KV reads dominate, each step slows. Set the batch cap from a latency SLO, not from peak throughput."
+    },
+    {
+      "id": "sv-continuous-why",
+      "kind": "mcq",
+      "topic": "sv-batching",
+      "prompt": "Why do modern LLM servers use continuous (iteration-level) batching instead of static batching?",
+      "choices": [
+        "It lowers the FLOPs per token",
+        "It makes the model's outputs deterministic",
+        "It removes the need for a KV cache",
+        "Requests have very different output lengths; refilling slots every step stops short requests waiting on long ones and keeps the device busy"
+      ],
+      "answer": 3,
+      "explanation": "Static batching wastes slots on finished requests until the longest one ends. Paged KV memory (allocating the cache in fixed-size blocks, as in vLLM's PagedAttention) is what makes admitting and evicting requests every step cheap."
+    },
+    {
+      "id": "sv-p95",
+      "kind": "mcq",
+      "topic": "sv-batching",
+      "prompt": "Latencies over a day have a mean of 1.1 s and a p95 of 4.8 s. What should the latency SLO and the alerting use?",
+      "choices": [
+        "The mean, because it uses every sample",
+        "The minimum, because it shows what the hardware can do",
+        "Percentiles (p95 or p99) per route, because a few slow requests (long prompts, queueing) hurt users while barely moving the mean",
+        "The p50, because the tail is noise"
+      ],
+      "answer": 2,
+      "explanation": "Tail latency is what users notice and what queueing amplifies. Keep the raw samples or a histogram so percentiles can be recomputed; you cannot average percentiles across servers."
+    },
+    {
+      "id": "sv-gqa-tradeoff",
+      "kind": "mcq",
+      "topic": "sv-kv",
+      "prompt": "What is the trade-off of grouped-query attention (GQA) against full multi-head attention?",
+      "choices": [
+        "It speeds up prefill FLOPs by the group factor at no cost",
+        "Fewer K/V heads shrink the KV cache and decode memory traffic by the group factor, with a small, measured quality cost; it is chosen at training time",
+        "It removes the need for positional encodings",
+        "It can be switched on at serving time for any trained model without changes"
+      ],
+      "answer": 1,
+      "explanation": "The saving is in memory and bandwidth, which is exactly what limits decoding. Converting an MHA model to GQA needs uptraining; it is not a serving flag."
+    },
+    {
+      "id": "sv-weight-only",
+      "kind": "mcq",
+      "topic": "sv-quant",
+      "prompt": "Why does int4 weight-only quantisation (activations stay 16-bit) speed up batch-1 decoding even though the matmul still runs in 16-bit?",
+      "choices": [
+        "Decode time is dominated by reading weights; 4-bit weights are about 4x fewer bytes, and dequantising in registers is cheap",
+        "Int4 arithmetic is 4x faster than fp16 arithmetic",
+        "It reduces the KV cache by 4x",
+        "It shortens the prompt"
+      ],
+      "answer": 0,
+      "explanation": "In the memory-bound regime bytes are time. At large batch, decode becomes compute-bound and the gain shrinks; that is when int8 or fp8 matmuls with quantised activations matter."
+    },
+    {
+      "id": "sv-quant-eval",
+      "kind": "mcq",
+      "topic": "sv-quant",
+      "prompt": "How should you decide whether a 4-bit quantised model is good enough to ship?",
+      "choices": [
+        "Check that perplexity on a generic corpus moved by less than 1%",
+        "Check that the weights' mean squared error is small",
+        "If it loads and answers a few prompts, it is fine",
+        "Run the same task evals and safety checks as the fp16 model, compare per slice, and check long-context and reasoning cases, where errors compound"
+      ],
+      "answer": 3,
+      "explanation": "Perplexity and reconstruction error are useful early signals, but quality loss is uneven: it often shows on specific tasks, languages or long outputs first. Decide on the evals that matter for your product."
+    },
+    {
+      "id": "sv-spec-lossless",
+      "kind": "mcq",
+      "topic": "sv-spec",
+      "prompt": "Why does speculative sampling not change the distribution of the generated text?",
+      "choices": [
+        "The draft model is a copy of the target model",
+        "Rejected tokens are always replaced by the target's argmax",
+        "Accepting a draft token with probability min(1, p/q) and otherwise sampling from the renormalised max(0, p - q) gives exactly the target distribution p",
+        "It only works with greedy decoding"
+      ],
+      "answer": 2,
+      "explanation": "The two paths add up to min(p, q) + (1 - alpha) residual = p for every token. Only the speed depends on how well the draft matches; the quality cannot."
+    },
+    {
+      "id": "sv-spec-when",
+      "kind": "mcq",
+      "topic": "sv-spec",
+      "prompt": "When does speculative decoding give little or no speed-up?",
+      "choices": [
+        "Whenever sampling uses a temperature above 0",
+        "When acceptance is low, when the draft is expensive relative to the target, or at large batch where decoding is already compute-bound",
+        "Whenever the prompt is long",
+        "Whenever the model uses GQA"
+      ],
+      "answer": 1,
+      "explanation": "Speculation trades spare compute for fewer sequential target passes. With no spare compute (big batches) or poor drafts it can slow things down, so servers adapt the draft length or switch it off."
+    },
+    {
+      "id": "sv-cache-layout",
+      "kind": "mcq",
+      "topic": "sv-cost",
+      "prompt": "Prompt (prefix) caching barely triggers in your app. What is the most likely fix?",
+      "choices": [
+        "Put the long static parts (instructions, tools, shared documents) first and the per-request parts last, so requests share an identical prefix",
+        "Put the user's question first so it is cached",
+        "Lower the temperature",
+        "Add a timestamp to the system prompt so each request is unique"
+      ],
+      "answer": 0,
+      "explanation": "Prefix caches match exact leading tokens. One changed token early in the prompt (a date, a user name) invalidates everything after it."
+    },
+    {
+      "id": "sv-cascade-risk",
+      "kind": "mcq",
+      "topic": "sv-cost",
+      "prompt": "What makes a small-model-first cascade safe to deploy?",
+      "choices": [
+        "A small model with the same tokenizer as the large one",
+        "Sending every request to both models and picking the shorter answer",
+        "Lowering the large model's temperature",
+        "A checker whose escalation decisions are evaluated: quality on the kept requests is measured per slice, and the escalation rate is monitored for drift"
+      ],
+      "answer": 3,
+      "explanation": "The savings come from the requests the small model keeps, so the risk is silent quality loss on those. Measure kept-request quality and watch the escalation rate as traffic changes."
+    },
+    {
+      "id": "sv-on-device",
+      "kind": "mcq",
+      "topic": "sv-cost",
+      "prompt": "When is running a small model on the user's device a better choice than a cloud model?",
+      "choices": [
+        "Always, because it is free",
+        "When the task needs the largest available model",
+        "When privacy, offline use or per-request cost dominate and a small (often quantised) model meets the quality bar on your evals",
+        "When you need to update the model several times a day"
+      ],
+      "answer": 2,
+      "explanation": "On-device trades capability and update speed for privacy, latency without a network and zero marginal serving cost. Many products route: on-device first, cloud for hard cases."
+    },
+    {
+      "id": "sv-streaming",
+      "kind": "mcq",
+      "topic": "sv-roofline",
+      "prompt": "What does streaming tokens to the client change?",
+      "choices": [
+        "It reduces the number of tokens generated",
+        "Perceived latency: the user starts reading after TTFT instead of waiting for the whole answer; total generation time and cost are unchanged",
+        "It reduces GPU memory use",
+        "It makes the model faster at decoding"
+      ],
+      "answer": 1,
+      "explanation": "Streaming is a UX win, not a compute win. It also complicates things that need the full answer first, such as output guardrails, which must run on chunks or delay the stream."
+    },
+    {
+      "id": "sv-kv-reuse",
+      "kind": "mcq",
+      "topic": "sv-kv",
+      "prompt": "Why does a KV cache make decoding a sequence of n tokens cheaper?",
+      "choices": [
+        "Each step computes K and V for the new token only and reuses the cached rows, instead of recomputing K and V for the whole prefix every step",
+        "It caches the model's final answers for repeated prompts",
+        "It stores the weights in a faster memory",
+        "It skips attention for old tokens"
+      ],
+      "answer": 0,
+      "explanation": "Without a cache, step i recomputes P + i rows; with it, one row. Attention still reads all cached keys, which is why long contexts cost memory bandwidth even with a cache."
+    },
+    {
+      "id": "sv-multi-kv",
+      "kind": "multi",
+      "topic": "sv-kv",
+      "prompt": "Which of these reduce the KV-cache memory per sequence? Pick all that apply.",
+      "choices": [
+        "Grouped-query or multi-query attention",
+        "Storing K and V in int8 instead of fp16",
+        "A shorter maximum context (or a sliding attention window)",
+        "Speculative decoding"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Per-token cache is 2 x layers x kv_heads x head_dim x bytes, and a sequence holds one entry per token. Speculative decoding changes how many target passes you need, not the size of the cache."
+    },
+    {
+      "id": "sv-multi-ttft",
+      "kind": "multi",
+      "topic": "sv-roofline",
+      "prompt": "Which of these usually lower time to first token? Pick all that apply.",
+      "choices": [
+        "Reusing a cached shared prefix instead of prefilling it again",
+        "Sending a shorter prompt",
+        "Raising the maximum number of output tokens",
+        "Speculative decoding of the response"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "TTFT is queueing plus prefill, and prefill grows with the prompt tokens you have to process. Output length and speculative decoding affect the decode phase that follows the first token."
+    },
+    {
+      "id": "sv-bug-kv-factor",
+      "kind": "bug",
+      "topic": "sv-kv",
+      "prompt": "The KV cache for this model should be 128 KiB per token (32 layers, 8 K/V heads of 128, fp16), but this returns 64. Tap the line to fix.",
+      "code": [
+        "def kv_bytes_per_token(layers, kv_heads, head_dim, nbytes=2):",
+        "    return layers * kv_heads * head_dim * nbytes"
+      ],
+      "line": 2,
+      "explanation": "Each token caches a key and a value vector, so there is a factor of 2. Forgetting it halves the memory estimate and doubles the batch you think fits, which shows up later as out-of-memory errors under load."
+    },
+    {
+      "id": "sv-bug-roofline",
+      "kind": "bug",
+      "topic": "sv-roofline",
+      "prompt": "The ideal time of a step is the slower of compute and memory. This estimates a batch-1 decode step of an 8B fp16 model at 0.016 ms instead of 4 ms. Tap the line to fix.",
+      "code": [
+        "def step_seconds(flops, nbytes, peak=1000e12, bw=4e12):",
+        "    return min(flops / peak, nbytes / bw)"
+      ],
+      "line": 2,
+      "explanation": "With perfect overlap the step takes as long as its slower resource. Using min reports the compute time of a memory-bound step and overstates decode speed by 250x."
+    },
+    {
+      "id": "sv-bug-absmax",
+      "kind": "bug",
+      "topic": "sv-quant",
+      "prompt": "Symmetric int8 codes must stay within [-127, 127], but this produces 128. Tap the line to fix.",
+      "code": [
+        "import numpy as np",
+        "def quant(x):",
+        "    scale = np.abs(x).max() / 128",
+        "    return np.round(x / scale).astype(int)"
+      ],
+      "line": 3,
+      "explanation": "The largest magnitude must map to qmax = 2^(b-1) - 1 = 127. Dividing by 128 sends it to 128, which wraps around to -128 when stored as int8, flipping the sign of the most important weight."
+    },
+    {
+      "id": "sv-bug-percentile",
+      "kind": "bug",
+      "topic": "sv-batching",
+      "prompt": "The nearest-rank p50 of the latencies 1..10 should be 5, but this returns 6. Tap the line to fix.",
+      "code": [
+        "import math",
+        "def percentile(xs, pct):",
+        "    s = sorted(xs)",
+        "    return s[int(pct / 100 * len(s))]"
+      ],
+      "line": 4,
+      "explanation": "The nearest-rank percentile is the smallest value with at least pct% of samples at or below it: rank ceil(pct/100 x n), counted from 1. The buggy index is one rank too high whenever pct/100 x n is a whole number, and it overflows at p100."
+    },
+    {
+      "id": "sv-bug-spec-ratio",
+      "kind": "bug",
+      "topic": "sv-spec",
+      "prompt": "A drafted token with target probability 0.2 and draft probability 0.5 should be accepted with probability 0.4, but this returns 1.0. Tap the line to fix.",
+      "code": [
+        "def accept_prob(p_x, q_x):",
+        "    return min(1.0, q_x / p_x)"
+      ],
+      "line": 2,
+      "explanation": "Tokens the draft over-proposes (q > p) must be thinned to p/q of the time; the inverted ratio accepts them always, so the output drifts towards the draft model's distribution and speculation is no longer lossless."
+    }
+  ]
+}

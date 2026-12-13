@@ -13,6 +13,7 @@ import deckAttention from "@/content/decks/attention.json";
 import deckTokens from "@/content/decks/tokens.json";
 import deckPretrain from "@/content/decks/pretrain.json";
 import deckTuning from "@/content/decks/tuning.json";
+import deckServing from "@/content/decks/serving.json";
 import deckStrategy from "@/content/decks/foundations-strategy.json";
 import { loadDeck } from "./loader";
 import { GENERATORS } from "./generators";
@@ -93,6 +94,8 @@ export const TOKENS_DECK = loadDeck(deckTokens);
 export const PRETRAIN_DECK = loadDeck(deckPretrain);
 /** Tuning Terraces (CUR T4): LoRA and QLoRA, fine-tuning memory, reward models, RLHF and DPO, SFT, distillation, forgetting and the decision guide. */
 export const TUNING_DECK = loadDeck(deckTuning);
+/** Inference Interchange (CUR T5): KV cache and memory budgets, roofline latency (TTFT/TPOT), batching and percentiles, quantisation, speculative decoding, prompt caching and cascades. */
+export const SERVING_DECK = loadDeck(deckServing);
 
 /** A varied deck: hand-written cards plus solver-generated ones, shuffled by a seed. */
 export function demoDeck(seed: number): Card[] {
