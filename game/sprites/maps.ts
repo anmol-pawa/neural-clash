@@ -12,6 +12,7 @@ import { ATOLL_TILES } from "./tiles/atoll-tiles";
 import { TOKEN_TUNDRA_TILES } from "./tiles/token-tundra-tiles";
 import { PRETRAIN_PEAKS_TILES } from "./tiles/pretrain-peaks-tiles";
 import { TUNING_TERRACES_TILES } from "./tiles/tuning-terraces-tiles";
+import { INFERENCE_INTERCHANGE_TILES } from "./tiles/inference-interchange-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -221,3 +222,21 @@ export const TERRACES_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const TERRACES_PREVIEW = mapSprite("tuning-terraces-preview", "TUNING TERRACES (preview)", TUNING_TERRACES_TILES, TERRACES_GRID, TERRACES_LEGEND);
+
+/** Inference Interchange: a rail interchange at dusk. Platforms with tactile edges run between ginkgo trees and a neon canal, past the station hall (ticket windows, K|V doors), the prefill/decode departure board, the speculative gate, the KV-cache lockers and the guardian's continuous-batching pad. Same tile names as the Vale. */
+export const INTERCHANGE_LEGEND: TileLegend = VALE_LEGEND;
+export const INTERCHANGE_GRID: readonly string[] = [
+  "TTgfgTT<====>gTTgfgT",
+  "ttgggttWNWDNWgttgggt",
+  "gSgLgggpppppggLggXgG",
+  "FFFFFpppppppppppFFFF",
+  "pppppppppppppppppppp",
+  "gLgfgggpgBgBgpggLgfg",
+  "gggggggpggggggpggggG",
+  "TTgGgggppppAAppggTTg",
+  "ttgggfgggggAAggfgttg",
+  "ssssssssssssssssssss",
+  "wwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const INTERCHANGE_PREVIEW = mapSprite("inference-interchange-preview", "INFERENCE INTERCHANGE (preview)", INFERENCE_INTERCHANGE_TILES, INTERCHANGE_GRID, INTERCHANGE_LEGEND);

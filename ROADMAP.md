@@ -205,7 +205,10 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E5c1. (done 2026-12-12) Lab module 23 `forge-speculative` (the accept/residual step, whose empirical output law must match the target on fixed seeds; expected-tokens formula; known-wrong versions).
     - [x] E5c2. (done 2026-12-12) The Forge 16 KV-cache speed-up measurement panel.
   - [x] E5d. (done 2026-12-13) `serving` lessons + deck (`scripts/gen-serving.mjs`, computed natively, solver-checked), `inference-serving` Readiness skill.
-  - [ ] E5e. Region art: Inference Interchange tileset + preview map, guardian sprite (96x96), two trainers and the battle backdrop (split further if needed).
+  - [ ] E5e. Region art, split into:
+    - [x] E5e1. (done 2026-12-13) Inference Interchange tileset (`scripts/art/inference-interchange.mjs`) and `INTERCHANGE_PREVIEW` map.
+    - [ ] E5e2. Guardian sprite (96x96, front view, idle/attack/hurt/faint; must read as KV cache / serving).
+    - [ ] E5e3. Two trainers (16x24 walks + 48x48 portraits) and the `theme: "interchange"` battle backdrop.
   - [ ] E5f. Inference Interchange guardian fight (deck + Lab, badge, Readiness evidence).
 
 ## Phase F: Act III regions (applied-AI core)

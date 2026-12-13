@@ -1359,3 +1359,20 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: the latency maths is an ideal roofline (lower bounds). There are no cards on paged-attention block maths, chunked prefill or disaggregated prefill/decode. The guardian evidence cannot be earned until E5f.
 - CI and deploy confirmation were skipped (the Actions-quota note still in the routine prompt).
 - Next: E5e (Inference Interchange region art; split into tileset, guardian sprite, trainers + backdrop).
+
+## 2026-12-13: E5e1 Inference Interchange tileset and preview map
+
+- Split E5e into E5e1 (tileset + map), E5e2 (guardian sprite) and E5e3 (trainers + backdrop) in `ROADMAP.md`.
+- New `scripts/art/inference-interchange.mjs` writes `game/sprites/tiles/inference-interchange-tiles.ts` (20 tile kinds, 11 animated; same tile names as the Vale so maps share a legend). It is a rail interchange at dusk where a trained model is served:
+  - platform paving, a quay with a yellow tactile edge and a bollard, a dark canal with wobbling sodium/cyan/magenta neon reflections, golden ginkgo trees in steel grates, steel railings, a corrugated canopy with a skylight, cream station tiles over a brick dado, lavender planters with blinking fairy lights;
+  - a **departure board** (6 frames): the PREFILL row lights all at once (one parallel pass over the prompt), then the DECODE row lights one cell per tick (one token per step);
+  - **left-luggage lockers = the KV cache**: cyan key doors above magenta value doors, three token slots filled and one free;
+  - sliding doors with a K|V glyph; a ticket window whose queue display ticks; a rail signal (red busy / green free);
+  - a **speculative gate** (statue): a draft cart brings three tokens to a verifier, which accepts two (cyan) and rejects one (red);
+  - a 3-frame **continuous-batching arena pad**: four lanes of different lengths, and a lane that finishes is refilled at once (amber head = just admitted).
+- `INTERCHANGE_PREVIEW` map in `game/sprites/maps.ts` (station hall, board, gate, lockers, the guardian pad, canal). Registered on `/dev/sprites`; `tests/sprites.test.ts` covers opacity, animation and the map.
+- Screenshots (`/dev/sprites`, desktop 1280x900 and iPhone 14), which I looked at: the first pass had a tactile strip on every path tile (stripy) and confetti-like canal dots, so the strip moved to the quay only and the reflections became short dashes; the ginkgo crown got a darker ramp. The final map reads as a lit station plaza by a canal, with the board, lockers and pad legible. No console errors, no horizontal overflow.
+- Known gaps: the pad's lane lengths are illustrative (hand-chosen cycle, not from `continuousBatching`). No guardian, trainers or backdrop yet.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (73 files, 1178 pass), content:verify (all ok), build, build:pages (365 files precached).
+- CI and deploy confirmation were skipped (the Actions-quota note still in the routine prompt).
+- Next: E5e2 (Inference Interchange guardian sprite, 96x96).
