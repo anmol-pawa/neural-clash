@@ -207,7 +207,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] E5d. (done 2026-12-13) `serving` lessons + deck (`scripts/gen-serving.mjs`, computed natively, solver-checked), `inference-serving` Readiness skill.
   - [ ] E5e. Region art, split into:
     - [x] E5e1. (done 2026-12-13) Inference Interchange tileset (`scripts/art/inference-interchange.mjs`) and `INTERCHANGE_PREVIEW` map.
-    - [ ] E5e2. Guardian sprite (96x96, front view, idle/attack/hurt/faint; must read as KV cache / serving).
+    - [x] E5e2. (done 2026-12-15) Guardian sprite: Cachelon (96x96, a station tortoise in a conductor's cap whose shell is a locker wall, cyan Key doors over magenta Value doors, one column per token; idle appends a column, Prefill Burst opens every door at once then fires tokens one by one).
     - [ ] E5e3. Two trainers (16x24 walks + 48x48 portraits) and the `theme: "interchange"` battle backdrop.
   - [ ] E5f. Inference Interchange guardian fight (deck + Lab, badge, Readiness evidence).
 
