@@ -1391,3 +1391,27 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (73 files, 1184 pass), content:verify (all ok), build, build:pages (365 files precached).
 - Known gaps: there is a front view only, like the other guardians. The guardian is not yet wired to a fight; that is E5f.
 - Next: E5e3 (two Interchange trainers with portraits, and the `theme: "interchange"` battle backdrop).
+
+## 2026-12-15: E5e3 Inference Interchange trainers and battle backdrop
+
+- New `scripts/art/interchange-trainers.mjs` writes `game/sprites/characters/{dispatcher-odile,drafter-juno}{,-portrait}.ts` (16×24 overworld with idle, stand and 4-frame walks in four directions; 48×48 portraits with idle/talk/smile/think). Both are registered in `game/sprites/roster.ts` and covered by `tests/sprites.test.ts`. The designs are original:
+  - **Dispatcher Odile** (continuous batching): peaked navy cap with a sodium-yellow band, navy coat under an orange hi-vis vest with a silver stripe, and a round green "slot free" signal paddle. The moment one rider alights, the next is waved into the free seat. The portrait holds up the paddle.
+  - **Drafter Juno** (speculative decoding): magenta beanie, ginger hair, a teal windbreaker with a white stripe and a satchel of ticket stubs. Juno runs ahead with guessed tickets for the verifier to stamp. The portrait shows three guessed tickets: two stamped accepted (cyan tick), one rejected (red cross).
+- New `theme: "interchange"` battle backdrop in `game/render/battle.ts`, also allowed in `components/Battle.tsx` (`?theme=interchange`) and in `GuardianDef.theme`. It is a rail interchange at dusk, under a corrugated canopy.
+  - A departure board's PREFILL row lights all at once, then its DECODE row lights one cell per tick.
+  - A bank of left-luggage lockers on the back wall is the KV cache, driven by the same clock as the board. The prompt's 4 columns fill together at prefill (with a flash), then one K door (cyan) and one V door (magenta) are filed per decoded token. The newest entries glow, and nothing already filed changes.
+  - A commuter train slides past every 9 s. The platform has paving with a yellow tactile edge and sodium lamps, and neon reflections wobble on the canal.
+- Screenshots, all of which I looked at:
+  - contact sheets from `scripts/art/preview.mjs`;
+  - `/battle/?theme=interchange` at desktop 1280×900 and iPhone 14, at two times;
+  - `/dev/sprites` at desktop and iPhone 14.
+
+  Fixes made after the first pass:
+  - Juno's beanie was a tall cone that read as a gnome hat, so it was flattened and the pom shrunk. The portrait's tickets were moved so they no longer cover the face.
+  - The board sat under the HP bars, so it was moved down and right. A lamp glowed like a halo behind the companion's head, so the lamps moved to the edges.
+
+  In the final frames, 4 prefill cells plus 4 decoded cells match 8 filled locker columns. No console errors, no horizontal overflow.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors; warnings only in untouched files), typecheck, test (73 files, 1204 pass), content:verify (all ok), build, build:pages (365 files precached).
+- Known gaps: the board and lockers run on an illustrative clock (4 prompt tokens, 6 decode steps), not one from `lib/solvers/serving.ts`. The trainers are not yet placed on an overworld map or given dialogue.
+- CI and deploy confirmation were skipped (the Actions-quota note still in the routine prompt).
+- Next: E5f (Inference Interchange guardian fight: deck + Lab, badge, Readiness evidence).
