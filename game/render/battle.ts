@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -914,6 +914,97 @@ function terracesBackdrop(g: CanvasRenderingContext2D, t: number) {
   g.globalAlpha = 1;
 }
 
+/** Inference Interchange: a rail interchange at dusk where a trained model is served. A departure board hangs from the canopy: on each cycle the PREFILL row lights all at once (one parallel pass over the prompt), then the DECODE row lights one cell per tick (one token per step). On the back wall a bank of left-luggage lockers is the KV cache: the prompt's columns fill together at prefill, then one cyan K door and one magenta V door are filed per decoded token, and nothing already filed is recomputed. A commuter train slides past now and then; neon from the board and lockers wobbles on the canal in front. */
+function interchangeBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const sky = g.createLinearGradient(0, 0, 0, 64);
+  sky.addColorStop(0, "#1a1a44");
+  sky.addColorStop(0.6, "#5a3a72");
+  sky.addColorStop(1, "#e07a5a");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, STAGE_W, STAGE_H);
+  // distant city with lit windows
+  for (let i = 0; i < 12; i++) {
+    const bx = i * 21 - 6, bh = 12 + ((i * 11) % 7) * 3;
+    g.fillStyle = "#2a2242"; g.fillRect(bx, 60 - bh, 18, bh);
+    g.fillStyle = "#ffb22e";
+    for (let r = 3; r < bh - 2; r += 5) for (let c = 3; c < 16; c += 5) if (((i * 7 + r * 3 + c) % 5) < 2) g.fillRect(bx + c, 60 - bh + r, 2, 2);
+  }
+  // rail embankment and tracks
+  g.fillStyle = "#3a3448"; g.fillRect(0, 60, STAGE_W, 12);
+  g.fillStyle = "#6e7598"; g.fillRect(0, 64, STAGE_W, 1); g.fillRect(0, 69, STAGE_W, 1);
+  g.fillStyle = "#2b2d40"; for (let x = 0; x < STAGE_W; x += 5) g.fillRect(x, 65, 2, 4);
+  // a commuter train slides past every 9 s
+  const tp = (t % 9) / 9, tx = -120 + tp * (STAGE_W + 240);
+  if (tp < 0.75) {
+    for (let car = 0; car < 3; car++) {
+      const cx = Math.floor(tx + car * 42);
+      g.fillStyle = "#a9b0cc"; g.fillRect(cx, 52, 40, 14);
+      g.fillStyle = "#34bde2"; g.fillRect(cx, 61, 40, 2);
+      g.fillStyle = "#1a2250"; for (let w = 3; w < 36; w += 7) g.fillRect(cx + w, 54, 5, 5);
+      g.fillStyle = "#fff0a6"; for (let w = 3; w < 36; w += 7) g.fillRect(cx + w, 54, 5, 1);
+    }
+  }
+  // canopy roof and pillars
+  g.fillStyle = "#14121c"; g.fillRect(0, 0, STAGE_W, 9);
+  g.fillStyle = "#45496a"; for (let x = 0; x < STAGE_W; x += 6) g.fillRect(x, 1, 5, 6);
+  g.fillStyle = "#6e7598"; g.fillRect(0, 8, STAGE_W, 2);
+  for (const px of [6, 230]) { g.fillStyle = "#2b2d40"; g.fillRect(px, 10, 4, 64); g.fillStyle = "#6e7598"; g.fillRect(px, 10, 1, 64); }
+  // the departure board: PREFILL lights at once, DECODE one cell per tick
+  const tick = 0.42, P = 4, D = 6, cycle = (D + 3) * tick;
+  const step = Math.floor((t % cycle) / tick); // 0 = prefill, 1..D = decode steps, then a hold
+  const decoded = Math.max(0, Math.min(D, step));
+  const BX = 100, BY = 21;
+  g.fillStyle = "#14121c"; g.fillRect(BX + 14, 9, 1, BY - 9); g.fillRect(BX + 50, 9, 1, BY - 9);
+  g.fillStyle = "#14121c"; g.fillRect(BX - 2, BY, 68, 24);
+  g.fillStyle = "#0a0910"; g.fillRect(BX, BY + 2, 64, 20);
+  g.fillStyle = "#ffb22e"; g.fillRect(BX + 2, BY + 4, 10, 1); g.fillRect(BX + 2, BY + 13, 10, 1); // row labels
+  for (let i = 0; i < P; i++) {
+    g.fillStyle = step >= 0 ? (step === 0 ? "#fff0a6" : "#ffb22e") : "#3a2a10";
+    g.fillRect(BX + 16 + i * 8, BY + 4, 6, 6);
+  }
+  for (let i = 0; i < D; i++) {
+    const lit = i < decoded, fresh = i === decoded - 1 && step <= D;
+    g.fillStyle = lit ? (fresh ? "#b4f2ff" : "#34bde2") : "#14304a";
+    g.fillRect(BX + 16 + i * 8, BY + 13, 6, 6);
+  }
+  // left-luggage lockers on the back wall = the KV cache
+  const LX = 16, LY = 28, CW = 6;
+  const filled = P + decoded;
+  g.fillStyle = "#14121c"; g.fillRect(LX - 2, LY - 2, (P + D) * CW + 3, 30);
+  for (let c = 0; c < P + D; c++) {
+    const on = c < filled, fresh = c === filled - 1 && step >= 1 && step <= D;
+    const x = LX + c * CW;
+    g.fillStyle = on ? (fresh ? "#b4f2ff" : "#34bde2") : "#2b2d40"; g.fillRect(x, LY, CW - 1, 12);
+    g.fillStyle = on ? (fresh ? "#ffb6e2" : "#dc48a2") : "#2b2d40"; g.fillRect(x, LY + 14, CW - 1, 12);
+    g.fillStyle = "#14121c"; g.fillRect(x + CW - 3, LY + 5, 1, 2); g.fillRect(x + CW - 3, LY + 19, 1, 2); // handles
+  }
+  if (step === 0) { g.globalAlpha = 0.35; g.fillStyle = "#fff0a6"; g.fillRect(LX - 2, LY - 2, P * CW + 1, 30); g.globalAlpha = 1; } // prefill burst
+  // platform paving with a yellow tactile edge
+  const floor = g.createLinearGradient(0, 72, 0, 110);
+  floor.addColorStop(0, "#6e6a80"); floor.addColorStop(1, "#4a4660");
+  g.fillStyle = floor; g.fillRect(0, 72, STAGE_W, 38);
+  g.fillStyle = "#5a5670"; for (let y = 78; y < 108; y += 7) g.fillRect(0, y, STAGE_W, 1);
+  for (let y = 72, r = 0; y < 108; y += 7, r++) for (let x = (r % 2) * 7; x < STAGE_W; x += 14) g.fillRect(x, y, 1, 7);
+  g.fillStyle = "#ffcc3a"; g.fillRect(0, 106, STAGE_W, 3);
+  g.fillStyle = "#c8962a"; for (let x = 1; x < STAGE_W; x += 3) g.fillRect(x, 107, 1, 1);
+  // lamp posts with sodium globes
+  for (const lx of [90, 222]) {
+    g.fillStyle = "#14121c"; g.fillRect(lx, 74, 2, 30);
+    g.fillStyle = "#ffb22e"; g.globalAlpha = 0.25 + 0.1 * Math.sin(t * 3 + lx); g.beginPath(); g.arc(lx + 1, 72, 7, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    g.fillStyle = "#fff0a6"; g.fillRect(lx - 1, 70, 4, 4);
+  }
+  // canal with wobbling neon reflections
+  g.fillStyle = "#0e1428"; g.fillRect(0, 109, STAGE_W, STAGE_H - 109);
+  const cols = ["#ffb22e", "#34bde2", "#dc48a2"];
+  for (let i = 0; i < 14; i++) {
+    const rx = (i * 37) % STAGE_W, ry = 112 + ((i * 7) % 14);
+    const wob = Math.round(Math.sin(t * 2.4 + i * 1.3) * 2);
+    g.fillStyle = cols[i % 3]; g.globalAlpha = 0.55;
+    g.fillRect(rx + wob, ry, 6 + (i % 3) * 2, 1);
+    g.globalAlpha = 1;
+  }
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -927,6 +1018,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "tundra") return tundraBackdrop(g, t);
   if (theme === "peaks-pretrain") return peaksPretrainBackdrop(g, t);
   if (theme === "terraces") return terracesBackdrop(g, t);
+  if (theme === "interchange") return interchangeBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");
