@@ -1376,3 +1376,18 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (73 files, 1178 pass), content:verify (all ok), build, build:pages (365 files precached).
 - CI and deploy confirmation were skipped (the Actions-quota note still in the routine prompt).
 - Next: E5e2 (Inference Interchange guardian sprite, 96x96).
+
+## 2026-12-15: E5e2 Inference Interchange guardian sprite (Cachelon)
+
+- New `scripts/art/interchange-guardian.mjs` writes `game/sprites/creatures/cachelon.ts` (96×96, 26 colours, idle 4 / attack 5 / hurt 3 / faint 4 frames). It is registered in `game/sprites/roster.ts`, so `/dev/sprites` and the generic sprite tests cover it.
+- Design (original): an old station tortoise in a conductor's cap. Its steel shell is a wall of left-luggage lockers with one column per token served, a cyan **K** door above a magenta **V** door, so it reads as the KV cache and matches the lockers on the Interchange tileset.
+  - **Idle:** each beat files one more column (4 → 7 filled), and the newest pair glows while it is written. Decode appends one token's K and V and recomputes nothing. A sodium lamp on the shell blinks like a decode clock.
+  - **Attack (Prefill Burst):** the head braces, then every door is thrown open at once (prefill: one parallel pass over the prompt) and a fan of six tokens leaves the beak. In the next two frames single tokens follow (decode, one per step).
+  - **Hurt:** two K doors flash red (evicted or missed entries), and the eye turns red.
+  - **Faint:** the lockers go dark column by column (the cache is freed), the head pulls into the shell, and it sinks.
+- Screenshots: a contact sheet from `scripts/art/preview.mjs`, plus `/dev/sprites` at desktop 1280×900 and on iPhone 14. I looked at all of them.
+  - The first pass stood on tall table legs, and its attack tokens spawned off-canvas. The legs became short, round tortoise feet, the body was shifted right, and the head braces back for the burst so all six tokens stay in frame.
+  - In the final version the K/V grid reads clearly at both sizes. No console errors, no horizontal overflow.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (73 files, 1184 pass), content:verify (all ok), build, build:pages (365 files precached).
+- Known gaps: there is a front view only, like the other guardians. The guardian is not yet wired to a fight; that is E5f.
+- Next: E5e3 (two Interchange trainers with portraits, and the `theme: "interchange"` battle backdrop).
