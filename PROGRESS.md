@@ -1425,3 +1425,27 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: the Generalise trial reuses the shared companion-vs-minion fight, like every guardian. Labs 22 and 23 count only as Readiness evidence. The Interchange overworld (trainers placed, dialogue) waits for the overworld engine.
 - CI and deploy confirmation were skipped (the Actions-quota note still in the routine prompt).
 - Next: F1 (Prompt Plaza, A1). Split it into run-sized sub-boxes first.
+
+## 2026-12-16: F1a Prompt Plaza solvers (`lib/solvers/prompting.ts`)
+
+- Split F1 (Prompt Plaza) into F1a solvers, F1b Lab 24 `forge-structured-output`, F1c lessons + deck + `prompt-engineering` Readiness skill, F1d region art, F1e guardian fight.
+- New `lib/solvers/prompting.ts` (exported as `prompting` from `lib/solvers/index.ts`). It is pure and deterministic, and there is no live model:
+  - Strict `{{var}}` template rendering: a missing variable throws, unused variables are reported, and values are never re-expanded. A stable FNV-1a prompt version id ignores line endings and trailing spaces.
+  - `delimitUntrusted`: escapes `& < >` so untrusted text cannot close its block. The doc comment states that this reduces prompt injection but does not prevent it.
+  - A JSON-Schema-subset validator that returns every error with its path. `validateWithRetries` runs the validate-and-retry loop over scripted (simulated) outputs, strips one code fence, and tells parse failures from schema failures. Closed-form retry maths: success 1-(1-p)^k, expected calls (1-(1-p)^k)/p, and the attempts needed to reach a target.
+  - `packContext` keeps the required parts, then optional parts by priority, under a token budget.
+  - Call cost and idealised latency (prices and throughputs are parameters). Cost per correct answer, for judging chain-of-thought. Self-consistency cost with per-sample or once-billed input.
+  - Self-consistency accuracy: an exact plurality vote with scattered never-repeating wrong answers and even tie splits, plus the binomial majority special case.
+  - Few-shot selection: term-count cosine top-k and MMR.
+  - Revision comparison: Wilson intervals, exact McNemar, and the house ship rule (more passes, p < alpha, no named-slice regression, fewer tokens break ties).
+- `docs/CURRICULUM.md` A1 now names the solver and states the ship rule as a house heuristic.
+- Tests: new `tests/prompting-solvers.test.ts` (15 tests).
+  - An independent python `itertools` enumeration checks the plurality vote, including scattered answers and three-way ties.
+  - numpy checks the cosines. Python `math.comb` checks McNemar.
+  - A seeded simulation checks the retry formulas.
+  - Wilson intervals are checked against known values. The FNV-1a values are checked against the reference hashes.
+  - One test pins the case where a raw term-count cosine prefers a short off-topic example that only shares the stopword "I". It was caught while writing the test, and the lesson in F1c should teach it.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 existing warnings), typecheck, test (74 files, 1213 pass; `py.core` passes after `build` copies the Pyodide assets, as before), content:verify (all ok), build, build:pages (371 files precached). There are no visual changes, so no screenshots were taken.
+- Known gaps: the solvers are not yet used by any lesson, deck or Lab (that is F1b/F1c). The validator covers a documented subset of JSON Schema only: no `$ref`, `oneOf` or `pattern`.
+- CI: the routine prompt's Actions-quota note expired on 2026-11-01. The last completed CI run on main (00f4297) succeeded, and the Pages deploy before that succeeded.
+- Next: F1b (Lab module 24 `forge-structured-output`).
