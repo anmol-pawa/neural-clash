@@ -225,7 +225,21 @@ export const TERRACES_GUARDIAN: GuardianDef = {
   lessonsHref: "/learn",
 };
 
-export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN, TERRACES_GUARDIAN];
+export const INTERCHANGE_GUARDIAN: GuardianDef = {
+  id: "guardian:inference-interchange",
+  slug: "interchange",
+  name: "Cachelon",
+  badge: "Locker Badge",
+  region: "Inference Interchange",
+  spriteId: "cachelon",
+  labId: "forge-kv-cache",
+  theme: "interchange",
+  deckLabel: "inference and serving",
+  trials: { read: "you can size a KV cache, tell a compute-bound prefill from a memory-bound decode, and weigh batching, quantisation and speculative decoding", write: "build a KV cache whose incremental decode matches full recompute, token for token", generalise: "keep the cache right when the prompt length, head count or decode steps change" },
+  lessonsHref: "/learn",
+};
+
+export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN, TERRACES_GUARDIAN, INTERCHANGE_GUARDIAN];
 
 export const guardianHref = (g: GuardianDef) => (g.slug ? `/guardian/${g.slug}` : "/guardian");
 
