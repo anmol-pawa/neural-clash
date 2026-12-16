@@ -198,7 +198,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E4e2. (done 2026-12-10) Guardian sprite: Graftox (96x96, a frost-stone ox, the frozen base, with two grafted jade vines A and B whose blossom is the low-rank update; its attack merges them).
     - [x] E4e3. (done 2026-12-10) Two trainers (Grafter Ines, Ranker Tobin; 16x24 walks + 48x48 portraits) and the `theme: "terraces"` battle backdrop.
   - [x] E4f. (done 2026-12-10) Tuning Terraces guardian fight (`/guardian/terraces`, deck + Lab `forge-lora`, badge, Readiness evidence).
-- [ ] E5. Inference Interchange (T5), with the KV-cache lab and serving maths (split below)
+- [x] E5. Inference Interchange (T5), with the KV-cache lab and serving maths (split below)
   - [x] E5a. (done 2026-12-11) Serving solvers (`lib/solvers/serving.ts`): KV cache per token for MHA/GQA/MQA and max batch/context under a GPU memory budget; roofline (arithmetic intensity, ridge point, compute- vs memory-bound); prefill vs decode time, TTFT/TPOT/end-to-end latency and throughput (illustrative hardware as parameters); static vs continuous batching step simulator; int8/int4 absmax and affine quantisation (per-tensor, per-channel, group-wise, round-half-even like numpy) with error and effective bits; speculative decoding (expected tokens per pass, speed-up, optimal draft length, acceptance = 1 - TV, the exact accept/residual rule whose output law equals the target); nearest-rank percentiles and Little's law; prompt-caching cost; cascade routing cost. Tests incl. native numpy cross-checks.
   - [x] E5b. (done 2026-12-11) Lab module 22 `forge-quant` (absmax/affine int8 and int4, per-channel and group-wise, dequantised matmul error; outlier test; known-wrong versions).
   - [x] E5c. Lab 23 and the Forge 16 panel, split into:
@@ -209,7 +209,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] E5e1. (done 2026-12-13) Inference Interchange tileset (`scripts/art/inference-interchange.mjs`) and `INTERCHANGE_PREVIEW` map.
     - [x] E5e2. (done 2026-12-15) Guardian sprite: Cachelon (96x96, a station tortoise in a conductor's cap whose shell is a locker wall, cyan Key doors over magenta Value doors, one column per token; idle appends a column, Prefill Burst opens every door at once then fires tokens one by one).
     - [x] E5e3. (done 2026-12-15) Two trainers (Dispatcher Odile, Drafter Juno; 16x24 walks + 48x48 portraits) and the `theme: "interchange"` battle backdrop.
-  - [ ] E5f. Inference Interchange guardian fight (deck + Lab, badge, Readiness evidence).
+  - [x] E5f. (done 2026-12-16) Cachelon guardian fight `/guardian/interchange` (serving deck + Lab 16 `forge-kv-cache`, interchange backdrop, Locker Badge) and `inference-serving` Readiness evidence.
 
 ## Phase F: Act III regions (applied-AI core)
 
