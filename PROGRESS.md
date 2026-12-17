@@ -1449,3 +1449,30 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Known gaps: the solvers are not yet used by any lesson, deck or Lab (that is F1b/F1c). The validator covers a documented subset of JSON Schema only: no `$ref`, `oneOf` or `pattern`.
 - CI: the routine prompt's Actions-quota note expired on 2026-11-01. The last completed CI run on main (00f4297) succeeded, and the Pages deploy before that succeeded.
 - Next: F1b (Lab module 24 `forge-structured-output`).
+
+## 2026-12-17: F1b Lab module 24 `forge-structured-output`
+
+- New `content/labs/forge-structured-output/` (Python, no numpy needed). The player writes:
+  - `type_of`: bool is checked before int; a finite float with no fraction is an "integer", as in JSON Schema and JavaScript.
+  - `validate`: the same JSON-Schema subset as `lib/solvers/prompting.ts`, returning every error with its path in document order.
+  - `strip_fence` (only a fence that wraps the whole reply) and `parse_reply`, which separates parse failures from schema failures and rejects `NaN`/`Infinity`. Python's `json.loads` accepts those by default.
+  - `repair_prompt`: the failed reply is escaped inside `<previous>` tags and every error gets its own line.
+  - `generate_structured`: the capped validate-repair-retry loop over the given `ScriptedModel`, labelled simulated. Each repair prompt is built from the original prompt, so prompts don't snowball.
+  - `retry_stats` and `attempts_for_target`, using the closed form so tiny p stays fast.
+- 5 visible tests and 20 hidden tests. These include a simulated "fixer" model that only succeeds once the errors are fed back, a check that a reply cannot close the `<previous>` block, and a seeded simulation of the retry formulas. There are 19 documented known-wrong versions, and each one fails at least one hidden test. No gradient checks, because nothing here is differentiable.
+- New `tests/forge-structured-output.test.ts` cross-checks the reference against the A1 solver:
+  - `validateSchema` on 307 values, over 200 of them invalid, with identical error lists;
+  - `stripFence`;
+  - `validateWithRetries` outcomes, failure kinds and errors on scripted runs;
+  - `retryStats` and `attemptsForTarget`.
+- The lesson is original. Its "where this sits in real systems" section is stamped as of December 2026 (hosted APIs offer schema-constrained modes that support different subsets; they guarantee shape, not content). `docs/CURRICULUM.md` A1 names the Lab.
+- Verification (`PATH=/usr/bin:$PATH`):
+  - lint: 0 errors, 28 existing warnings.
+  - typecheck passes.
+  - test: 75 files, 1217 pass. `py.core` passes after `build`, as before.
+  - content:verify: all ok, including `labs/forge-structured-output`.
+  - build passes; build:pages passes (371 files precached).
+  - `LAB=forge-structured-output node scripts/smoke-labs.mjs` at desktop and iPhone 14: 16/16 PASS (reference accepted in Pyodide, 25/25 checks, no overflow, no console errors).
+- Screenshots: the first desktop shot showed that an inline four-backtick fence in Step 3 turned the rest of the paragraph into code, and that a numbered list rendered as one paragraph. Both were rewritten, and the re-shot desktop and iPhone pages read cleanly.
+- Known gaps: the Lab is not yet tied to a `prompt-engineering` Readiness skill or a deck (F1c), or to a guardian (F1e). The validator covers the documented subset only (no `$ref`, `oneOf` or `pattern`). String lengths count code points in Python and UTF-16 units in the TS solver; the cross-check uses ASCII.
+- Next: F1c (`prompting` lessons + deck, `prompt-engineering` Readiness skill).

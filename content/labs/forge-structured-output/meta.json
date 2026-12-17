@@ -1,0 +1,43 @@
+{
+  "id": "forge-structured-output",
+  "title": "Forge 24: Structured output (a JSON-Schema validator and the validate-repair-retry loop)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "type_of",
+    "validate",
+    "strip_fence",
+    "parse_reply",
+    "repair_prompt",
+    "generate_structured",
+    "retry_stats",
+    "attempts_for_target"
+  ],
+  "wrong": {
+    "accepts_nan.py": "uses json.loads with its defaults, which accept NaN and Infinity: not JSON, and a parser in another language will reject them",
+    "additional_properties_ignored.py": "never reports extra keys, so a misspelt or invented field (Priority next to priority) slips through",
+    "attempts_off_by_one.py": "rounds down instead of up, so the returned k usually falls just short of the target",
+    "bool_is_integer.py": "checks int before bool; in Python True is an int, so true passes as an integer (and as a number) and a boolean field accepts 1",
+    "expected_calls_uncapped.py": "uses 1/p, the mean of an uncapped geometric, ignoring that the loop gives up after k calls",
+    "first_error_only.py": "returns only the first error, so a retry fixes one problem per round trip instead of all of them at once",
+    "no_fence_strip.py": "parses the raw reply, so a harmless ```json fence counts as a parse failure and burns a retry",
+    "no_recursion.py": "checks the array's length but never validates its items, so a list of broken objects passes",
+    "number_rejects_integers.py": "requires the exact type name, so 3 fails a number field: every integer is also a number",
+    "one_extra_attempt.py": "makes max_attempts + 1 calls, overspending the retry budget",
+    "repair_snowballs.py": "builds each repair prompt on the previous one, so the prompt (and its cost) grows with every retry and stacks stale errors",
+    "required_checks_truthiness.py": "treats 0, False and the empty string as missing, so a present but falsy required field is reported as absent",
+    "retry_without_feedback.py": "retries with the same prompt, so a model that needs to see its errors repeats the same mistake every time",
+    "returns_raw_text.py": "returns the raw reply text instead of the parsed value, so callers must parse again (and a fenced reply is not even JSON)",
+    "strip_fence_anywhere.py": "pulls a fenced block out of anywhere in the reply, silently accepting chatty replies the prompt said not to send",
+    "success_linear.py": "adds probabilities, k * p capped at 1: wrong because attempts can both succeed (the events overlap)",
+    "unescaped_previous.py": "pastes the failed reply in raw, so a reply containing </previous> closes the block and its text reads as instructions",
+    "whole_float_not_integer.py": "calls every float a number, so 4.0 fails an integer field; JSON Schema (and JavaScript) treat a value with no fraction as an integer",
+    "wrong_paths.py": "loses the key when it recurses, so nested errors all say '$' and the model cannot tell which field to fix"
+  },
+  "hints": [
+    "type_of: test None, then bool BEFORE int (True is an int in Python), then int, then float (a finite float with value.is_integer() is \"integer\"), str, list, dict. validate starts with t = type_of(value); if the type is wrong (remember a number field accepts an integer) return the one type error immediately.",
+    "validate: build an errors list and follow the docstring's order exactly. For arrays recurse with path f\"{path}[{i}]\"; for objects first loop over schema.get(\"required\", []) with `key not in value` (presence, not truthiness), then over value.items(), recursing with f\"{path}.{key}\" or reporting \"not allowed\" when additionalProperties is False.",
+    "strip_fence: re.fullmatch(r\"```[a-zA-Z]*\\n([\\s\\S]*?)\\n?```\", raw.strip()) and return group 1, else raw.strip(). parse_reply: json.loads(strip_fence(raw), parse_constant=f) where f raises ValueError; json.JSONDecodeError is a ValueError, so one except catches both.",
+    "repair_prompt is \"\\n\".join of: prompt, \"\", the rejected line, \"<previous>\", escape_untrusted(raw), \"</previous>\", \"Errors:\", one \"- \" line per error, the closing instruction. generate_structured keeps `current = prompt`, and after each failure sets current = repair_prompt(prompt, raw, errors) from the ORIGINAL prompt. retry_stats: fail = (1-p)**k, return (1 - fail, (1 - fail) / p), or k when p == 0. attempts_for_target: start from ceil(log(1-target)/log(1-p)) and nudge up or down until it is the smallest k that reaches the target."
+  ]
+}
