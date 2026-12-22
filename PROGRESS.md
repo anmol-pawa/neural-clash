@@ -1495,3 +1495,20 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots: questions, feedback and lessons read clearly at both sizes. Long code lines scroll inside their box, as in earlier decks.
 - Known gaps: on iPhone, checkboxes in multi-answer cards shrink when the choice wraps to two lines (not new). The guardian evidence for the skill comes with F1e.
 - Next: F1d (Prompt Plaza region art; first sub-box: tileset + preview map).
+
+## 2026-12-22: F1d1 Prompt Plaza tileset and preview map
+
+- Split F1d into F1d1 (tileset + map), F1d2 (guardian sprite) and F1d3 (trainers + backdrop).
+- New `scripts/art/prompt-plaza.mjs` writes `game/sprites/tiles/prompt-plaza-tiles.ts` (20 tile kinds, 11 animated plus the second lawn; same tile names as the Vale). It is a sunlit printers' square: limestone paving, terracotta roofs, jacaranda trees, an ink-teal canal. The props teach the region's ideas:
+  - **template board** (4 frames): empty slot, value arriving, slot filled, line ready;
+  - **validator press** (4 frames): a reply is rejected, repaired in one field, then accepted;
+  - **type case**: the context budget, with required blocks packed first and a headroom gauge;
+  - **few-shot flower bed**: three examples, then a bud that opens to match;
+  - **voting pad** (4 frames): five sampled answers, and the centre takes the majority colour, counted by the script. The votes themselves are illustrative;
+  - curly braces on the railing and door handles.
+- `PLAZA_PREVIEW` in `game/sprites/maps.ts`, both registered on `/dev/sprites`. `tests/sprites.test.ts` covers opacity, animation and the map.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. They are the next regions (F2-F5), so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (76 files, 1240 pass), content:verify (all ok), build, build:pages (371 files precached).
+- Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: the square, shops and props are legible, all four map frames play, no overflow, no console errors.
+- Known gaps: the canal ripple repeats visibly over large areas. No guardian, trainers or backdrop yet. `content:verify` took 7 minutes when run beside the other checks, because it runs packages one at a time; it should verify them in parallel.
+- Next: F1d2 (Prompt Plaza guardian sprite, 96x96).
