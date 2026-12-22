@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CardForm, primary } from "@/components/Battle";
+import { Rich } from "@/components/Rich";
 import { frameAt, frameCanvas } from "@/game/render/atlas";
 import { spriteById } from "@/game/sprites/roster";
 import { audio } from "@/lib/audio/player";
 import { useAudioSettings } from "@/lib/audio/useAudio";
 import { check } from "@/lib/cards/check";
-import { CALCULUS_DECK, CLASSIC_DECK, CNN_DECK, LINALG_DECK, METRICS_DECK, NN_DECK, NUMPY_DECK, PROBABILITY_DECK, PYTHON_DECK, SEQ_DECK, STRATEGY_DECK, DRIFT_DECK, ATTENTION_DECK, TOKENS_DECK, PRETRAIN_DECK, TUNING_DECK, SERVING_DECK } from "@/lib/cards/samples";
+import { CALCULUS_DECK, CLASSIC_DECK, CNN_DECK, LINALG_DECK, METRICS_DECK, NN_DECK, NUMPY_DECK, PROBABILITY_DECK, PYTHON_DECK, SEQ_DECK, STRATEGY_DECK, DRIFT_DECK, ATTENTION_DECK, TOKENS_DECK, PRETRAIN_DECK, TUNING_DECK, SERVING_DECK, PROMPTING_DECK } from "@/lib/cards/samples";
 import type { Card, Response } from "@/lib/cards/types";
 import { LABS } from "@/lib/labs/catalog";
 import { dojoProblems } from "@/lib/dojo/catalog";
@@ -18,7 +19,7 @@ import { review } from "@/lib/srs/srs";
 import { useNow } from "@/lib/sync/useNow";
 import { buildSync, syncCards, type SyncDeck } from "@/lib/sync/sync";
 
-const DECKS: SyncDeck[] = [PYTHON_DECK, NUMPY_DECK, LINALG_DECK, CALCULUS_DECK, PROBABILITY_DECK, CLASSIC_DECK, METRICS_DECK, NN_DECK, CNN_DECK, SEQ_DECK, DRIFT_DECK, ATTENTION_DECK, TOKENS_DECK, PRETRAIN_DECK, TUNING_DECK, SERVING_DECK, STRATEGY_DECK].map((d) => ({ id: d.id, title: d.title, cards: d.cards }));
+const DECKS: SyncDeck[] = [PYTHON_DECK, NUMPY_DECK, LINALG_DECK, CALCULUS_DECK, PROBABILITY_DECK, CLASSIC_DECK, METRICS_DECK, NN_DECK, CNN_DECK, SEQ_DECK, DRIFT_DECK, ATTENTION_DECK, TOKENS_DECK, PRETRAIN_DECK, TUNING_DECK, SERVING_DECK, PROMPTING_DECK, STRATEGY_DECK].map((d) => ({ id: d.id, title: d.title, cards: d.cards }));
 const PROBLEM_LIST = dojoProblems().map((p) => ({ id: p.id, title: p.title }));
 const LAB_LIST = LABS.map((l) => ({ id: l.id, title: l.title }));
 
@@ -186,14 +187,14 @@ export default function Sync() {
       {sess && card && (
         <section className="panel grid gap-3 p-3" aria-label="Card">
           <p className="text-xs uppercase tracking-wide text-white/50" data-testid="sync-progress">Card {sess.i + 1} of {sess.cards.length} · {card.topic}</p>
-          <p className="text-base leading-snug">{card.prompt}</p>
+          <p className="text-base leading-snug"><Rich text={card.prompt} /></p>
           <CardForm key={card.id} card={card} onSubmit={submit} />
         </section>
       )}
       {sess?.last && (
         <section className="panel grid gap-2 border-2 p-3" style={{ borderColor: sess.last.correct ? "#4ade80" : "#f87171" }} aria-label="Feedback">
           <h2 className="font-display">{sess.last.correct ? "Polished" : "Rusty. Look at why"}</h2>
-          <p className="text-sm text-slate-200">{sess.last.card.explanation}</p>
+          <p className="text-sm text-slate-200"><Rich text={sess.last.card.explanation} /></p>
           <button className={primary} onClick={advance} autoFocus data-testid="sync-next">{sess.i + 1 < sess.cards.length ? "Next card" : "Finish"}</button>
         </section>
       )}

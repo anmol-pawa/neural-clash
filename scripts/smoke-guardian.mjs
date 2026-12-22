@@ -28,13 +28,15 @@ const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"} ${msg}`); if (
 
 const deck = JSON.parse(readFileSync("content/decks/python-port.json", "utf8")).cards;
 const norm = (s) => s.replace(/\s+/g, "");
-const byKey = new Map(deck.map((c) => [`${c.prompt}|${norm((c.code ?? []).join(""))}`, c]));
+// Inline code is rendered as <code>, so the page text has no backticks.
+const shown = (s) => s.replaceAll("`", "");
+const byKey = new Map(deck.map((c) => [`${shown(c.prompt)}|${norm((c.code ?? []).join(""))}`, c]));
 const ref = readFileSync("content/labs/py-moving-average/reference/solution.py", "utf8");
 
 async function answerCard(page) {
   const prompt = (await page.locator("[aria-label=Card] p").nth(1).innerText()).trim();
   const code = (await page.locator("[aria-label=Card] pre[aria-label=Code]").count()) ? await page.locator("[aria-label=Card] pre[aria-label=Code]").innerText() : "";
-  const c = byKey.get(`${prompt}|${norm(code)}`) ?? deck.find((d) => d.kind === "bug" && d.prompt === prompt);
+  const c = byKey.get(`${prompt}|${norm(code)}`) ?? deck.find((d) => d.kind === "bug" && shown(d.prompt) === prompt);
   if (!c) throw new Error(`unknown card: ${prompt}`);
   if (c.kind === "mcq") await page.locator("[aria-label=Choices] button").nth(c.answer).click();
   else if (c.kind === "multi") { for (const i of c.answers) await page.locator("[aria-label=Card] input[type=checkbox]").nth(i).check(); await page.getByRole("button", { name: "Attack" }).click(); }

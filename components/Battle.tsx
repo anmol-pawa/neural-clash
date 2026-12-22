@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Rich } from "@/components/Rich";
 import { lessonForTopic } from "@/lib/lessons/lessons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { drawBattle, STAGE_H, STAGE_W, type StageFx } from "@/game/render/battle";
@@ -232,14 +233,14 @@ export default function Battle() {
       ) : state.phase === "feedback" && state.last ? (
         <section className="grid gap-2 rounded border-2 p-3" style={{ borderColor: state.last.correct ? "#4ade80" : "#f87171" }} aria-label="Feedback">
           <h2 className="font-display">{state.last.correct ? `Hit! ${state.last.damage} damage` : "Counter-hit"}</h2>
-          <p className="text-sm text-slate-200">{state.last.card.explanation}</p>
+          <p className="text-sm text-slate-200"><Rich text={state.last.card.explanation} /></p>
           {(() => { const l = lessonForTopic(state.last.card.topic); return l ? <Link href={`/learn#${l.id}`} className="text-sm underline" target="_blank" rel="noreferrer">Lesson: {l.title}</Link> : null; })()}
           <button className={primary} onClick={() => setState(next)} autoFocus>Next card</button>
         </section>
       ) : card ? (
         <section className="grid gap-3 rounded border-2 border-indigo-300/40 bg-slate-900/60 p-3" aria-label="Card">
           <p className="text-xs uppercase tracking-wide text-slate-400">{card.kind === "mcq" && card.variant ? (card.variant === "tradeoff" ? "trade-off duel" : card.variant === "predict" ? "predict the output" : "which technique?") : card.kind.replace("mcq", "multiple choice").replace("multi", "pick all").replace("curve", "diagnose the curve")} · {card.topic}</p>
-          <p className="text-base leading-snug">{card.prompt}</p>
+          <p className="text-base leading-snug"><Rich text={card.prompt} /></p>
           <CardForm key={card.id} card={card} onSubmit={submit} />
         </section>
       ) : null}

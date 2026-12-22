@@ -1476,3 +1476,22 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots: the first desktop shot showed that an inline four-backtick fence in Step 3 turned the rest of the paragraph into code, and that a numbered list rendered as one paragraph. Both were rewritten, and the re-shot desktop and iPhone pages read cleanly.
 - Known gaps: the Lab is not yet tied to a `prompt-engineering` Readiness skill or a deck (F1c), or to a guardian (F1e). The validator covers the documented subset only (no `$ref`, `oneOf` or `pattern`). String lengths count code points in Python and UTF-16 units in the TS solver; the cross-check uses ASCII.
 - Next: F1c (`prompting` lessons + deck, `prompt-engineering` Readiness skill).
+
+## 2026-12-22: F1c Prompt Plaza lessons and deck
+
+- New `scripts/gen-prompting.mjs` writes `content/decks/prompting.json` (55 cards) and `content/lessons/prompting.json` (3 lessons, 15 sections). Answers and lesson outputs are printed by native Python, not typed.
+  - Six topics: templates and untrusted text, structured outputs and retries, token budgets, reasoning and voting, few-shot selection, and prompt releases.
+  - The stopword problem that F1a's tests found is now taught: an example sharing only "I" scores 0.35, against 0.41 for one on the right subject.
+  - Prices and speeds are labelled illustrative. Two claims are stamped as of December 2026 after a web search: average gains from asking reasoning models to think step by step are small or negligible, and structured-output modes support different subsets of JSON Schema. The search did not reach the vendors' own documentation.
+- New `prompt-engineering` Readiness skill (this deck and Lab 24), weighed in the applied-AI screen and take-home. The deck also feeds Daily Sync.
+- Card prompts and explanations in every deck now render inline code instead of printing backticks (`components/Rich.tsx`, shared with the lessons). The battle and guardian smoke scripts looked cards up by raw prompt text, so they were updated to match. The `/learn` intro no longer names only the first three decks.
+- Tests: `tests/prompting-deck.test.ts` (11 tests) checks computed answers against `lib/solvers/prompting.ts`, including a rebuilt eval set for the ship-rule card.
+- Verification (`PATH=/usr/bin:$PATH`):
+  - lint: 0 errors, 28 existing warnings. typecheck passes.
+  - test: 76 files, 1236 pass. content:verify: all ok.
+  - build and build:pages pass (371 files precached).
+  - New `npm run smoke:prompting` passes at desktop and iPhone 14: lessons, 10 cards covering every kind, and Readiness. No overflow or console errors.
+  - The battle, learn, sync, readiness and seven guardian smokes pass too.
+- Screenshots: questions, feedback and lessons read clearly at both sizes. Long code lines scroll inside their box, as in earlier decks.
+- Known gaps: on iPhone, checkboxes in multi-answer cards shrink when the choice wraps to two lines (not new). The guardian evidence for the skill comes with F1e.
+- Next: F1d (Prompt Plaza region art; first sub-box: tileset + preview map).

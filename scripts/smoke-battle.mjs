@@ -42,7 +42,7 @@ const tap = async (page, key, n = 1) => {
 const KNOWN = new Map();
 for (const f of ["python-port", "foundations-strategy"])
   for (const c of JSON.parse(readFileSync(join(process.cwd(), "content", "decks", `${f}.json`), "utf8")).cards)
-    if (c.kind === "mcq") KNOWN.set(`${c.prompt}|${(c.code ?? []).join("\n")}`, c.choices[c.answer]);
+    if (c.kind === "mcq") KNOWN.set(`${c.prompt.replaceAll("`", "")}|${(c.code ?? []).join("\n")}`, c.choices[c.answer]);
 const browser = await chromium.launch();
 for (const [name, ctxOpts] of [["desktop", { viewport: { width: 1280, height: 900 } }], ["iphone14", { ...devices["iPhone 14"] }]]) {
   const ctx = await browser.newContext(ctxOpts);

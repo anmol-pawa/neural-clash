@@ -4,11 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LESSONS, lessonById } from "@/lib/lessons/lessons";
 import AttentionMap from "@/components/AttentionMap";
-
-/** Renders `inline code` spans. */
-function Rich({ text }: { text: string }) {
-  return <>{text.split("`").map((part, i) => (i % 2 ? <code key={i} className="rounded bg-black/50 px-1 text-indigo-200">{part}</code> : part))}</>;
-}
+import { Rich } from "@/components/Rich";
 
 /** Lesson reader: the list at /learn, one lesson at /learn#<id> (static export friendly). */
 export default function Learn() {
@@ -57,7 +53,7 @@ export default function Learn() {
       ) : (
         <>
           <h1 className="font-display text-2xl text-[var(--accent)]">Lessons</h1>
-          <p className="text-sm text-slate-300">Short lessons for every topic in the Python, numpy and linear-algebra decks. Every example output was produced by running the code.</p>
+          <p className="text-sm text-slate-300">Short lessons for the topics in the card decks. Every example output was produced by running the code.</p>
           <ul className="grid gap-2">
             {LESSONS.map((l) => (
               <li key={l.id}>
