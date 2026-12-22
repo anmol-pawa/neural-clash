@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CardForm, primary } from "@/components/Battle";
+import { Rich } from "@/components/Rich";
 import { audio } from "@/lib/audio/player";
 import { useAudioSettings } from "@/lib/audio/useAudio";
 import EditorWorkbench from "@/components/EditorWorkbench";
@@ -181,14 +182,14 @@ export default function Guardian({ def = PYTHON_GUARDIAN }: { def?: GuardianDef 
       {state.phase === "cards" && c.phase === "won" && c.last && (
         <section className="mx-auto w-full max-w-2xl grid gap-2 rounded border-2 border-emerald-400/70 p-3" aria-label="Trial one cleared" data-testid="cards-cleared">
           <h2 className="font-display">Trial 1 cleared: {def.trials.read}.</h2>
-          <p className="text-sm text-slate-200">{c.last.card.explanation}</p>
+          <p className="text-sm text-slate-200"><Rich text={c.last.card.explanation} /></p>
           <button className={primary} onClick={() => setState(guardianAdvanceFromCards)} autoFocus data-testid="to-lab">On to the Write trial</button>
         </section>
       )}
       {state.phase === "cards" && c.phase === "feedback" && c.last && (
         <section className="mx-auto w-full max-w-2xl grid gap-2 rounded border-2 p-3" style={{ borderColor: c.last.correct ? "#4ade80" : "#f87171" }} aria-label="Feedback">
           <h2 className="font-display">{c.last.correct ? `Hit! ${c.last.damage} damage` : "Counter-hit"}</h2>
-          <p className="text-sm text-slate-200">{c.last.card.explanation}</p>
+          <p className="text-sm text-slate-200"><Rich text={c.last.card.explanation} /></p>
           {(() => { const l = lessonForTopic(c.last.card.topic); return l ? <Link href={`/learn#${l.id}`} className="text-sm underline" target="_blank" rel="noreferrer">Lesson: {l.title}</Link> : null; })()}
           <button className={primary} onClick={() => setState(guardianNext)} autoFocus data-testid="next-card">Next card</button>
         </section>
@@ -196,7 +197,7 @@ export default function Guardian({ def = PYTHON_GUARDIAN }: { def?: GuardianDef 
       {state.phase === "cards" && c.phase === "asking" && c.current && (
         <section className="mx-auto w-full max-w-2xl grid gap-3 rounded border-2 border-indigo-300/40 bg-slate-900/60 p-3" aria-label="Card" data-testid="card">
           <p className="text-xs uppercase tracking-wide text-slate-400">Trial 1 · Read · {c.current.topic}</p>
-          <p className="text-base leading-snug">{c.current.prompt}</p>
+          <p className="text-base leading-snug"><Rich text={c.current.prompt} /></p>
           <CardForm key={c.current.id} card={c.current} onSubmit={submit} />
         </section>
       )}
