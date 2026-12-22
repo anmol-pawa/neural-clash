@@ -13,6 +13,7 @@ import { TOKEN_TUNDRA_TILES } from "./tiles/token-tundra-tiles";
 import { PRETRAIN_PEAKS_TILES } from "./tiles/pretrain-peaks-tiles";
 import { TUNING_TERRACES_TILES } from "./tiles/tuning-terraces-tiles";
 import { INFERENCE_INTERCHANGE_TILES } from "./tiles/inference-interchange-tiles";
+import { PROMPT_PLAZA_TILES } from "./tiles/prompt-plaza-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -240,3 +241,21 @@ export const INTERCHANGE_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const INTERCHANGE_PREVIEW = mapSprite("inference-interchange-preview", "INFERENCE INTERCHANGE (preview)", INFERENCE_INTERCHANGE_TILES, INTERCHANGE_GRID, INTERCHANGE_LEGEND);
+
+/** Prompt Plaza: a printers' square in full sun. Two print shops face a limestone square with the template board, the validator press, the context-budget type case and the guardian's voting pad, between jacaranda trees and an ink-teal canal. Same tile names as the Vale. */
+export const PLAZA_LEGEND: TileLegend = VALE_LEGEND;
+export const PLAZA_GRID: readonly string[] = [
+  "TTg<==>gTTg<====>gTT",
+  "ttgWNDWgttgWNWDNWgtt",
+  "gSgfgpgfggfgggpgfgSg",
+  "FFFggpppppppppppgFFF",
+  "gGgLppppppppppppLgGg",
+  "TTggppXppAAppBppggTT",
+  "ttggpppppAApppppggtt",
+  "ggfLppppppppppppLfgg",
+  "gGggggfgppppgfggggGg",
+  "ssssssssssssssssssss",
+  "wwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const PLAZA_PREVIEW = mapSprite("prompt-plaza-preview", "PROMPT PLAZA (preview)", PROMPT_PLAZA_TILES, PLAZA_GRID, PLAZA_LEGEND);
