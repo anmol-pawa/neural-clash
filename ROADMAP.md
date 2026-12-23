@@ -219,7 +219,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] F1c. (done 2026-12-22) `prompting` lessons + deck (`scripts/gen-prompting.mjs`, computed natively, solver-checked), `prompt-engineering` Readiness skill.
   - [ ] F1d. Region art, split into:
     - [x] F1d1. (done 2026-12-22) Prompt Plaza tileset (`scripts/art/prompt-plaza.mjs`) and `PLAZA_PREVIEW` map.
-    - [ ] F1d2. Guardian sprite (96x96, front view, idle/attack/hurt/faint; must read as prompting: templates, validation).
+    - [x] F1d2. (done 2026-12-23) Guardian sprite: Mandibrace (96x96, a stag beetle in a printer's apron whose brass mandibles are curly braces around a template slot; idle fills the slot and ticks the schema form on its belly, Strict Parse finds one invalid field, repairs it and stamps the reply valid).
     - [ ] F1d3. Two trainers (16x24 walks + 48x48 portraits) and the `theme: "plaza"` battle backdrop.
   - [ ] F1e. Prompt Plaza guardian fight (deck + Lab 24, badge, Readiness evidence).
 - [ ] F2. Lumen Labs Handbook corpus + golden set (about 150 docs, about 200 labelled questions; generated in-repo, original)

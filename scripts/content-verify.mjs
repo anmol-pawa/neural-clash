@@ -2,9 +2,10 @@
 // Usage: node scripts/content-verify.mjs [contentDir]   (exit code 1 on any failure)
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const NC_TEST_DIR = join(ROOT, "lib", "py");
@@ -181,29 +182,70 @@ export function verifyProblem(python, dir) {
   return errors;
 }
 
-/** Verifies everything under `contentDir`; returns { checked: string[], errors: string[] }. */
-export function verifyAll(contentDir = join(ROOT, "content"), log = () => {}) {
-  const python = findPython();
-  const checked = [];
-  const errors = [];
-  for (const [kind, fn] of [["labs", verifyLab], ["problems", verifyProblem]]) {
+const VERIFIERS = { labs: verifyLab, problems: verifyProblem };
+
+/** Every package under `contentDir`, as { kind, name, dir }, in a stable order. */
+function listPackages(contentDir) {
+  return Object.keys(VERIFIERS).flatMap((kind) => {
     const base = join(contentDir, kind);
-    if (!existsSync(base)) continue;
-    for (const name of readdirSync(base).sort()) {
-      const dir = join(base, name);
-      if (!existsSync(join(dir, "meta.json"))) continue;
-      const errs = fn(python, dir);
-      checked.push(`${kind}/${name}`);
-      log(`${errs.length ? "FAIL" : "ok  "} ${kind}/${name}`);
-      errors.push(...errs);
-    }
-  }
-  if (checked.length === 0) errors.push(`no content packages found under ${contentDir}`);
-  return { checked, errors };
+    if (!existsSync(base)) return [];
+    return readdirSync(base).sort().map((name) => ({ kind, name, dir: join(base, name) })).filter((p) => existsSync(join(p.dir, "meta.json")));
+  });
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { errors } = verifyAll(process.argv[2] ? resolve(process.argv[2]) : undefined, console.log);
+/** Verifies everything under `contentDir` one package at a time; returns { checked: string[], errors: string[] }. */
+export function verifyAll(contentDir = join(ROOT, "content"), log = () => {}) {
+  const python = findPython();
+  const packages = listPackages(contentDir);
+  const errors = [];
+  for (const { kind, name, dir } of packages) {
+    const errs = VERIFIERS[kind](python, dir);
+    log(`${errs.length ? "FAIL" : "ok  "} ${kind}/${name}`);
+    errors.push(...errs);
+  }
+  if (packages.length === 0) errors.push(`no content packages found under ${contentDir}`);
+  return { checked: packages.map((p) => `${p.kind}/${p.name}`), errors };
+}
+
+/**
+ * The same checks with packages spread over worker threads. One core is left free by default so that
+ * time-limit verdicts are not skewed by an overloaded machine. A worker that dies counts as an error.
+ */
+export async function verifyAllParallel(contentDir = join(ROOT, "content"), log = () => {}, jobs = Math.max(1, availableParallelism() - 1)) {
+  const python = findPython();
+  const packages = listPackages(contentDir);
+  const results = packages.map(() => null);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(jobs, packages.length) }, () => new Promise((done) => {
+    let current = -1;
+    const worker = new Worker(fileURLToPath(import.meta.url), { workerData: { ncVerify: python } });
+    const feed = () => {
+      current = next++;
+      if (current < packages.length) worker.postMessage(packages[current]);
+      else { current = -1; worker.terminate(); }
+    };
+    const record = (errs) => {
+      results[current] = errs;
+      log(`${errs.length ? "FAIL" : "ok  "} ${packages[current].kind}/${packages[current].name}`);
+    };
+    worker.on("message", (errs) => { record(errs); feed(); });
+    worker.on("error", (e) => { if (current >= 0) record([`${packages[current].name}: verifier crashed: ${e.message}`]); });
+    worker.on("exit", done);
+    feed();
+  })));
+  const errors = results.flatMap((errs, i) => errs ?? [`${packages[i].kind}/${packages[i].name}: was not verified`]);
+  if (packages.length === 0) errors.push(`no content packages found under ${contentDir}`);
+  return { checked: packages.map((p) => `${p.kind}/${p.name}`), errors };
+}
+
+if (!isMainThread && workerData?.ncVerify) {
+  parentPort.on("message", ({ kind, name, dir }) => {
+    let errs;
+    try { errs = VERIFIERS[kind](workerData.ncVerify, dir); } catch (e) { errs = [`${kind}/${name}: verifier crashed: ${e.message}`]; }
+    parentPort.postMessage(errs);
+  });
+} else if (isMainThread && process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const { errors } = await verifyAllParallel(process.argv[2] ? resolve(process.argv[2]) : undefined, console.log);
   for (const e of errors) console.error(`  ${e}`);
   process.exit(errors.length ? 1 : 0);
 }

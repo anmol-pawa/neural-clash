@@ -1512,3 +1512,19 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: the square, shops and props are legible, all four map frames play, no overflow, no console errors.
 - Known gaps: the canal ripple repeats visibly over large areas. No guardian, trainers or backdrop yet. `content:verify` took 7 minutes when run beside the other checks, because it runs packages one at a time; it should verify them in parallel.
 - Next: F1d2 (Prompt Plaza guardian sprite, 96x96).
+
+## 2026-12-23: F1d2 Mandibrace, the Prompt Plaza guardian sprite
+
+- New `scripts/art/plaza-guardian.mjs` writes `game/sprites/creatures/mandibrace.ts` (96x96, 16 frames), registered in the roster. Mandibrace is a stag beetle in a printer's apron:
+  - its brass mandibles are a pair of curly braces, and the gap between them is a template slot;
+  - **idle** (4 frames): the slot is empty, a value drops in, and the three fields of the schema form on its belly are ticked one by one;
+  - **attack, Strict Parse** (5): the braces snap on a reply, one field is invalid, only that field is repaired, and the reply is stamped valid;
+  - **hurt** (3): fields fail in red and the braces are knocked askew;
+  - **faint** (4): the value drops out, the form goes blank and the braces sag apart.
+- `npm run content:verify` now checks packages in parallel worker threads, leaving one core free so time-limit verdicts stay fair. It took 133 s here on 4 cores; the last run recorded 7 minutes, with other checks running beside it. A new test proves that a weak or unreadable package is still reported and none is skipped.
+- `tests/kv-bench.test.ts` failed CI on the lock commit `50af6fd`: with the best of 2 timings, noise on the runner inflated the n = 4 speed-up. It now takes the best of 8. The assertions are unchanged.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. They follow Prompt Plaza (F2-F5), so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH` for the tests and content:verify): lint (0 errors, 37 warnings), typecheck, test (76 files, 1247 pass), content:verify (60 packages ok), build, build:pages (371 files precached).
+- Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: braces, slot, form and ticks are legible, no overflow, no console errors.
+- Known gaps: the sprite is not in a battle yet (F1e). CI still does not run `content:verify`; it is now short enough to add as its own job. The full test run takes about 3 minutes with 2 workers.
+- Next: F1d3 (two Prompt Plaza trainers and the `theme: "plaza"` battle backdrop).

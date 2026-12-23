@@ -8,7 +8,7 @@ import { decodeWork } from "../lib/solvers/kvcache";
 
 const python = findPython() as string;
 const LAB = join(process.cwd(), "content/labs/forge-kv-cache");
-const SMALL: KvBenchConfig = { ...KV_BENCH_CONFIG, newTokens: [4, 16, 64], repeats: 2 };
+const SMALL: KvBenchConfig = { ...KV_BENCH_CONFIG, newTokens: [4, 16, 64], repeats: 8 }; // best of 8: with 2, one scheduler hiccup on a busy CI runner skewed the n = 4 ratio
 
 /** Runs the bench exactly as the panel does: the player's file, then the bench source, in one namespace. */
 function bench(file: string, cfg: KvBenchConfig) {

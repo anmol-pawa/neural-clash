@@ -1,8 +1,8 @@
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { findPython, verifyLab, verifyProblem } from "../scripts/content-verify.mjs";
+import { findPython, verifyAllParallel, verifyLab, verifyProblem } from "../scripts/content-verify.mjs";
 
 const python = findPython() as string;
 const tmp = mkdtempSync(join(tmpdir(), "nc-content-test-"));
@@ -42,6 +42,21 @@ describe("content:verify", () => {
     writeFileSync(join(dir, "meta.json"), JSON.stringify(meta));
     expect(verifyLab(python, dir).some((e: string) => e.includes("step_adds.py is not documented"))).toBe(true);
   });
+
+  it("verifies packages in parallel workers: order is kept, a broken or unreadable package is reported, none is skipped", async () => {
+    const root = mkdtempSync(join(tmp, "tree-"));
+    mkdirSync(join(root, "labs"));
+    const lab = join(process.cwd(), "content/labs/linear-gd");
+    for (const name of ["a-good", "b-weak", "c-broken-json", "d-good"]) cpSync(lab, join(root, "labs", name), { recursive: true });
+    writeFileSync(join(root, "labs/b-weak/wrong/step_adds.py"), readFileSync(join(lab, "reference/solution.py"), "utf8"));
+    writeFileSync(join(root, "labs/c-broken-json/meta.json"), "{");
+    const { checked, errors } = await verifyAllParallel(root, () => {}, 2);
+    expect(checked).toEqual(["labs/a-good", "labs/b-weak", "labs/c-broken-json", "labs/d-good"]);
+    expect(errors).toHaveLength(2);
+    expect(errors[0]).toContain("wrong/step_adds.py passes every hidden test");
+    expect(errors[1]).toContain("labs/c-broken-json: verifier crashed");
+    expect((await verifyAllParallel(join(root, "none"))).errors[0]).toContain("no content packages found");
+  }, 60_000);
 
   it("accepts the sample problem (reference = brute, wrongs get their documented verdicts)", () => {
     expect(verifyProblem(python, join(process.cwd(), "content/problems/top-k-tokens"))).toEqual([]);
