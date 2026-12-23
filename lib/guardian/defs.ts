@@ -9,7 +9,7 @@ export interface GuardianDef {
   spriteId: string;
   labId: string;
   /** Battle backdrop theme. */
-  theme: "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange";
+  theme: "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza";
   deckLabel: string;
   trials: { read: string; write: string; generalise: string };
   lessonsHref: string;

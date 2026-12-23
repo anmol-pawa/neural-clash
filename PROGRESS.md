@@ -1528,3 +1528,19 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: braces, slot, form and ticks are legible, no overflow, no console errors.
 - Known gaps: the sprite is not in a battle yet (F1e). CI still does not run `content:verify`; it is now short enough to add as its own job. The full test run takes about 3 minutes with 2 workers.
 - Next: F1d3 (two Prompt Plaza trainers and the `theme: "plaza"` battle backdrop).
+
+## 2026-12-23: F1d3 Prompt Plaza trainers and battle backdrop
+
+- New `scripts/art/plaza-trainers.mjs` writes two original trainers (16x24 overworld walks, 48x48 portraits), registered in the roster:
+  - **Compositor Vesna** (strict templates): high bun with a brass pin, round spectacles, plum printer's apron, brass composing stick. In the portrait the slot between the stick's two curly braces is empty until she talks or smiles.
+  - **Proofer Anselm** (prompt regression tests): green eyeshade, white beard, rust waistcoat, a rolled proof on the back. The portrait shows two proofs of the same five items: two misses on the old revision, none on the new one.
+- New `theme: "plaza"` backdrop (`game/render/battle.ts`, `?theme=plaza`, `GuardianDef.theme`): a printers' square with a clock tower, jacarandas and a canal behind a railing of curly braces.
+  - On the template board, a value drops into the empty slot and only then does the lamp turn green.
+  - Seven proofs on a drying line run validate, repair, retry: one field is invalid (red), only that field is reset (yellow), then the reply is ticked valid. The timing is illustrative, not solver output.
+- Fixed after the first look: Anselm's white hair read as a cap, so he now has a bald crown above the eyeshade.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. They are the next regions (F2-F5), so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (76 files, 1267 pass), content:verify (all ok), build, build:pages (324 files precached). `smoke:battle` and the interchange guardian smoke pass.
+- The precache count fell from 371 to 324 with today's Next 16.5 upgrade, which emits fewer files. A check of `out/` found every app file still in the precache list (Pyodide and clang are cached on first use, as before).
+- Screenshots of `/battle/?theme=plaza` and `/dev/sprites` at desktop 1280x900 and iPhone 14: board, proofs and both trainers are legible, no overflow, no console errors. Mandibrace was also drawn on the backdrop in a scratch page and stands out clearly.
+- Known gaps: the trainers have no overworld placement or dialogue yet. The backdrop, like the others, has no reduced-motion variant.
+- Next: F1e (Prompt Plaza guardian fight: deck + Lab 24, badge, Readiness evidence).

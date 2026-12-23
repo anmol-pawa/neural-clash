@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -1005,6 +1005,97 @@ function interchangeBackdrop(g: CanvasRenderingContext2D, t: number) {
   }
 }
 
+/** Pixel rows of a left curly brace; the right one is its mirror image. */
+const BRACE = ["..##", ".##.", ".#..", ".#..", "##..", ".#..", ".#..", ".##.", "..##"];
+
+/** Prompt Plaza: a printers' square at mid-morning. The board over the print shop is a strict template: a value slides into the empty slot between two curly braces, and only then does the line lamp turn green. Below the eaves, proofs hang on a drying line and show the validate-repair-retry loop: a fresh reply has one invalid field (red), only that field is reset, and the reply is stamped valid (green). Jacarandas shed petals over limestone paving, the clock tower ticks, and an ink-teal canal runs behind a railing of curly braces. */
+function plazaBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const px = (x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const brace = (x: number, y: number, c: string, flip = false) => BRACE.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "#") px(x + (flip ? 3 - i : i), y + j, 1, 1, c); }));
+  const sky = g.createLinearGradient(0, 0, 0, 66);
+  sky.addColorStop(0, "#5aa8d8");
+  sky.addColorStop(1, "#f6ead0");
+  g.fillStyle = sky;
+  g.fillRect(0, 0, STAGE_W, STAGE_H);
+  for (let i = 0; i < 4; i++) { // slow clouds
+    const x = ((i * 71 + t * 2.5) % (STAGE_W + 50)) - 40, y = 20 + ((i * 13) % 20);
+    px(x, y + 3, 32, 4, "#ffffff"); px(x + 6, y, 16, 4, "#ffffff"); px(x + 2, y + 7, 28, 1, "#cfe0ea");
+  }
+  // far rooftops
+  for (let i = 0; i < 13; i++) {
+    const x = i * 20 - 8, h = 10 + ((i * 7) % 5) * 3;
+    px(x, 68 - h, 19, h, "#d8c4b0"); px(x + 16, 68 - h, 3, h, "#b8a08e");
+    for (let r = 0; r < 4; r++) px(x + 4 - r * 2, 64 - h + r, 11 + r * 4, 1, r === 0 ? "#dc7448" : "#b84e32");
+    px(x + 5, 73 - h, 2, 3, "#56566e"); px(x + 11, 73 - h, 2, 3, "#56566e");
+  }
+  // clock tower
+  px(207, 26, 18, 48, "#e2d0b2"); px(221, 26, 4, 48, "#cdb698"); px(207, 45, 18, 1, "#a08a74");
+  for (let r = 0; r < 8; r++) px(215.5 - r * 1.4, 18 + r, 2 + Math.round(r * 2.8), 1, r % 3 ? "#b84e32" : "#dc7448");
+  g.fillStyle = "#56566e"; g.beginPath(); g.arc(216, 35, 6.5, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#fff6e4"; g.beginPath(); g.arc(216, 35, 5, 0, Math.PI * 2); g.fill();
+  const tick = (Math.floor(t) * Math.PI) / 30;
+  for (let r = 0; r < 5; r++) px(216 + Math.sin(tick) * r, 35 - Math.cos(tick) * r, 1, 1, "#241a2e");
+  for (let r = 0; r < 3; r++) px(216 + r, 35, 1, 1, "#241a2e");
+
+  // the print shop: stucco front, terracotta roof, door and lit window
+  px(14, 36, 128, 40, "#f2e6d2"); px(136, 36, 6, 40, "#d8c4b0"); px(14, 72, 128, 4, "#c0aa92");
+  for (let r = 0; r < 11; r++) px(18 - r, 25 + r, 120 + r * 2, 1, r === 0 ? "#f4a070" : r % 3 === 0 ? "#8c3526" : r % 3 === 1 ? "#dc7448" : "#b84e32");
+  for (let x = 12; x < 144; x += 6) for (let r = 2; r < 11; r += 3) px(x + (r % 2) * 3, 25 + r, 1, 2, "#8c3526");
+  px(8, 36, 140, 2, "#74443a");
+
+  // the strict template board over the eaves: { slot }
+  const period = 5, k = (t % period) / period, set = k > 0.4 && k < 0.9;
+  const BX = 101, BY = 22;
+  px(BX - 1, BY - 1, 44, 17, "#241a2e"); px(BX, BY, 42, 15, "#34324a"); px(BX, BY, 42, 1, "#c88a1c"); px(BX, BY + 14, 42, 1, "#c88a1c");
+  brace(BX + 3, BY + 3, "#ffd050"); brace(BX + 29, BY + 3, "#ffd050", true);
+  for (let x = 0; x < 18; x += 3) px(BX + 9 + x, BY + 11, 2, 1, "#8e90a6");
+  if (k > 0.2 && k < 0.9) { // the value drops into the slot
+    const y = k < 0.4 ? BY + 4 - Math.round((1 - (k - 0.2) / 0.2) * 12) : BY + 4;
+    px(BX + 9, y, 18, 7, "#17707e"); px(BX + 9, y, 18, 1, "#9ae4d4"); px(BX + 11, y + 3, 14, 1, "#ffffff");
+  }
+  px(BX + 36, BY + 6, 4, 4, set ? "#7ae08c" : "#d8344a"); px(BX + 36, BY + 6, 2, 1, "#ffffff");
+
+  // proofs drying on a line: each reply has three fields, and at most one is invalid until it is repaired
+  px(18, 42, 118, 1, "#56566e");
+  for (let i = 0; i < 7; i++) {
+    const p = ((t * 0.16 + i * 0.37) % 1 + 1) % 1, bad = p < 0.45 ? i % 3 : -1, fixing = p >= 0.45 && p < 0.6 ? i % 3 : -1, ok = p >= 0.6;
+    const x = 20 + i * 17, y = 43 + (Math.sin(t * 1.6 + i) > 0.4 ? 1 : 0);
+    px(x + 1, y + 1, 13, 18, "#c0aa92"); px(x, y, 13, 18, "#ffffff"); px(x + 6, y - 2, 1, 3, "#c88a1c");
+    for (let f = 0; f < 3; f++) {
+      const col = f === bad ? "#d8344a" : f === fixing ? "#ffd050" : "#2a9a58";
+      px(x + 2, y + 3 + f * 4, 2, 2, col); px(x + 5, y + 3 + f * 4, 6, 1, f === bad ? "#d8344a" : "#8e90a6");
+    }
+    if (ok) { px(x + 7, y + 14, 1, 1, "#2a9a58"); px(x + 8, y + 15, 1, 1, "#2a9a58"); px(x + 9, y + 14, 1, 1, "#2a9a58"); px(x + 10, y + 13, 1, 1, "#2a9a58"); }
+  }
+
+  // limestone paving
+  const floor = g.createLinearGradient(0, 76, 0, 112);
+  floor.addColorStop(0, "#cdb698"); floor.addColorStop(1, "#ead8b8");
+  g.fillStyle = floor; g.fillRect(0, 76, STAGE_W, 40);
+  for (let y = 76, r = 0, h = 4; y < 112; y += h, h += 1.5, r++) {
+    px(0, y, STAGE_W, 1, "#b49c80");
+    for (let x = (r % 2) * 11; x < STAGE_W; x += 22) px(x, y, 1, Math.ceil(h), "#b49c80");
+  }
+  // jacarandas at both edges, crowns swaying a pixel
+  for (const [x, y, r] of [[4, 50, 15], [236, 52, 17], [190, 62, 9]] as const) {
+    const sw = Math.round(Math.sin(t * 1.1 + x) * 0.8);
+    px(x - 1, y, 3, 84 - y, "#4a2c2a"); px(x - 1, y, 1, 84 - y, "#9c6248");
+    for (const [ox, oy, rr, c] of [[0, 0, r, "#4c3478"], [-2, -2, r - 2, "#7450a8"], [-r / 3, -r / 3, r * 0.55, "#9c78d0"]] as const) { g.fillStyle = c; g.beginPath(); g.arc(x + ox + sw, y + oy, rr, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < r; i++) px(x + sw + Math.cos(i * 2.4) * r * 0.75, y + Math.sin(i * 2.4) * r * 0.75, 2, 1, i % 3 ? "#cdb0f0" : "#4c3478");
+  }
+  // canal in front, with a brace railing
+  px(0, 114, STAGE_W, STAGE_H - 114, "#17707e"); px(0, 120, STAGE_W, STAGE_H - 120, "#0e4a5c");
+  for (let i = 0; i < 16; i++) px(((i * 37 + t * 5) % (STAGE_W + 12)) - 12, 117 + ((i * 5) % 11), 5 + (i % 3) * 3, 1, i % 3 ? "#2f9c9e" : "#9ae4d4");
+  px(0, 112, STAGE_W, 2, "#a08a74");
+  px(0, 103, STAGE_W, 1, "#34324a"); px(0, 111, STAGE_W, 1, "#34324a");
+  for (let x = 4; x < STAGE_W; x += 20) { brace(x, 103, "#34324a"); brace(x + 7, 103, "#34324a", true); px(x + 14, 101, 2, 11, "#34324a"); px(x + 14, 100, 2, 1, "#ffd050"); }
+  // falling petals
+  for (let i = 0; i < 14; i++) {
+    const x = ((i * 59 + t * (6 + (i % 3) * 3)) % (STAGE_W + 10)) - 5 + Math.sin(t * 1.5 + i) * 3, y = (i * 31 + t * (8 + (i % 4) * 2)) % 112;
+    px(x, y, 2, 1, i % 2 ? "#cdb0f0" : "#9c78d0");
+  }
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -1019,6 +1110,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "peaks-pretrain") return peaksPretrainBackdrop(g, t);
   if (theme === "terraces") return terracesBackdrop(g, t);
   if (theme === "interchange") return interchangeBackdrop(g, t);
+  if (theme === "plaza") return plazaBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");
