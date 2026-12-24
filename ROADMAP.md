@@ -213,7 +213,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
 
 ## Phase F: Act III regions (applied-AI core)
 
-- [ ] F1. Prompt Plaza (A1), split into:
+- [x] F1. Prompt Plaza (A1), split into:
   - [x] F1a. (done 2026-12-16) Prompting solvers (`lib/solvers/prompting.ts`): strict template rendering and delimiting of untrusted text, a JSON-Schema-subset validator with the validate-and-retry loop over scripted (simulated) model outputs and its success/expected-attempt maths, context packing by priority under a token budget, cost and latency of prompt length, chain-of-thought cost per correct answer, self-consistency (exact majority/plurality vote accuracy and its cost), few-shot selection (cosine top-k and MMR), revision comparison on a shared eval set (Wilson interval, exact McNemar, a house ship rule with slice-regression guard), a stable prompt version id. Tests incl. native numpy/python cross-checks.
   - [x] F1b. (done 2026-12-17) Lab module 24 `forge-structured-output` (Python: a schema validator and the validate-repair-retry loop against a scripted fake model; hidden tests and known-wrong versions; no gradients, so no finite-difference checks).
   - [x] F1c. (done 2026-12-22) `prompting` lessons + deck (`scripts/gen-prompting.mjs`, computed natively, solver-checked), `prompt-engineering` Readiness skill.
@@ -221,7 +221,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F1d1. (done 2026-12-22) Prompt Plaza tileset (`scripts/art/prompt-plaza.mjs`) and `PLAZA_PREVIEW` map.
     - [x] F1d2. (done 2026-12-23) Guardian sprite: Mandibrace (96x96, a stag beetle in a printer's apron whose brass mandibles are curly braces around a template slot; idle fills the slot and ticks the schema form on its belly, Strict Parse finds one invalid field, repairs it and stamps the reply valid).
     - [x] F1d3. (done 2026-12-23) Two trainers (Compositor Vesna, Proofer Anselm; 16x24 walks + 48x48 portraits) and the `theme: "plaza"` battle backdrop.
-  - [ ] F1e. Prompt Plaza guardian fight (deck + Lab 24, badge, Readiness evidence).
+  - [x] F1e. (done 2026-12-24) Mandibrace guardian fight `/guardian/plaza` (prompting deck + Lab 24 `forge-structured-output`, plaza backdrop, Strict Parse Badge) and `prompt-engineering` Readiness evidence.
 - [ ] F2. Lumen Labs Handbook corpus + golden set (about 150 docs, about 200 labelled questions; generated in-repo, original)
 - [ ] F3. Retrieval Reef (A2): chunkers, BM25, LSA embeddings, hybrid + RRF, reranker, metrics, scenarios (split across runs)
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals

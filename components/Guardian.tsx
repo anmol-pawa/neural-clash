@@ -10,7 +10,7 @@ import EditorWorkbench from "@/components/EditorWorkbench";
 import { RevealFight } from "@/components/Train";
 import { drawBattle, STAGE_H, STAGE_W, type StageFx, type StageOpts } from "@/game/render/battle";
 import { spriteById } from "@/game/sprites/roster";
-import { CALCULUS_DECK, CLASSIC_DECK, CNN_DECK, LINALG_DECK, METRICS_DECK, NN_DECK, PROBABILITY_DECK, DRIFT_DECK, ATTENTION_DECK, PYTHON_DECK, SEQ_DECK, TOKENS_DECK, PRETRAIN_DECK, TUNING_DECK, SERVING_DECK } from "@/lib/cards/samples";
+import { deckFor } from "@/lib/guardian/decks";
 import { PYTHON_GUARDIAN, type GuardianDef } from "@/lib/guardian/defs";
 import { shuffle, rng } from "@/lib/cards/rng";
 import type { Response } from "@/lib/cards/types";
@@ -24,7 +24,6 @@ import { getSaveManager, useSave } from "@/lib/save/react";
 
 /** Large (96px) foe: sits higher on its platform and moves its bar to the foot of the stage. */
 const stageOpts = (def: GuardianDef): StageOpts => ({ theme: def.theme, foeLabel: def.name.toUpperCase(), foeAt: { x: 128, y: 8 }, foePlatform: { cx: 176, cy: 100 }, foeBarAt: { x: 148, y: 108 } });
-const deckFor = (def: GuardianDef) => (def.id === "guardian:inference-interchange" ? SERVING_DECK : def.id === "guardian:tuning-terraces" ? TUNING_DECK : def.id === "guardian:pretrain-peaks" ? PRETRAIN_DECK : def.id === "guardian:token-tundra" ? TOKENS_DECK : def.id === "guardian:attention-atoll" ? ATTENTION_DECK : def.id === "guardian:drift" ? DRIFT_DECK : def.id === "guardian:vector-vale" ? LINALG_DECK : def.id === "guardian:gradient-gorge" ? CALCULUS_DECK : def.id === "guardian:probability-peaks" ? PROBABILITY_DECK : def.id === "guardian:classic-grove" ? CLASSIC_DECK : def.theme === "market" ? METRICS_DECK : def.theme === "nest" ? NN_DECK : def.theme === "caverns" ? CNN_DECK : def.theme === "rapids" ? SEQ_DECK : PYTHON_DECK);
 const freshFx = (): StageFx => ({ t: 0, attackAt: -1, hurtAt: -1, foeHitAt: -1, foeHp: 1, playerHp: 1, foeDown: false, playerDown: false, shake: 0, floaters: [] });
 
 /** The Warden's remaining resolve: each of the three trials removes a third of its bar. */
@@ -205,7 +204,7 @@ export default function Guardian({ def = PYTHON_GUARDIAN }: { def?: GuardianDef 
       {state.phase === "lab" && lab && (
         <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3" aria-label="Write trial" data-testid="lab-phase">
           <h2 className="font-display text-lg text-cyan-200">Trial 2 · Write: {lab.title}</h2>
-          <p className="text-sm text-slate-300">Implement the function, Run for the visible checks, then Submit. All hidden checks must pass to move on.{state.labAttempts > 0 && <> Attempts so far: {state.labAttempts}. <Link href={`/labs#${lab.id}`} className="underline" target="_blank" rel="noreferrer">Open the lesson and hints</Link>.</>}</p>
+          <p className="text-sm text-slate-300">Implement {lab.functions.length === 1 ? "the function" : `all ${lab.functions.length} functions`}, Run for the visible checks, then Submit. All hidden checks must pass to move on.{state.labAttempts > 0 && <> Attempts so far: {state.labAttempts}. <Link href={`/labs#${lab.id}`} className="underline" target="_blank" rel="noreferrer">Open the lesson and hints</Link>.</>}</p>
           <EditorWorkbench key={lab.id} task={labTask(lab)} hideHeader onResult={onLab} />
         </section>
       )}
