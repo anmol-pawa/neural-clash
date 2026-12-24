@@ -222,7 +222,9 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F1d2. (done 2026-12-23) Guardian sprite: Mandibrace (96x96, a stag beetle in a printer's apron whose brass mandibles are curly braces around a template slot; idle fills the slot and ticks the schema form on its belly, Strict Parse finds one invalid field, repairs it and stamps the reply valid).
     - [x] F1d3. (done 2026-12-23) Two trainers (Compositor Vesna, Proofer Anselm; 16x24 walks + 48x48 portraits) and the `theme: "plaza"` battle backdrop.
   - [x] F1e. (done 2026-12-24) Mandibrace guardian fight `/guardian/plaza` (prompting deck + Lab 24 `forge-structured-output`, plaza backdrop, Strict Parse Badge) and `prompt-engineering` Readiness evidence.
-- [ ] F2. Lumen Labs Handbook corpus + golden set (about 150 docs, about 200 labelled questions; generated in-repo, original)
+- [ ] F2. Lumen Labs Handbook corpus + golden set, split into:
+  - [x] F2a. (done 2026-12-24) The corpus: 142 original documents (18 superseded versions, 7 planted conflicts, 3 near-duplicate families) from marked-up sources (`scripts/data/gen-handbook.mjs`), with a separate, computed answer key of 343 facts and their exact character ranges (`lib/datasets/handbook.ts`, `handbookLabels.ts`).
+  - [ ] F2b. The golden set: about 200 original questions labelled by fact id, so relevant sections come from the answer key. Types: direct, paraphrased (little word overlap), exact code or name, near-duplicate family, outdated version, conflict, multi-hop, unanswerable, and "retrieval is the wrong tool". Tests check every label, the mix of types, and a dev/test split with no fact shared across it; a word-overlap baseline is measured per type to prove that the hard types are harder.
 - [ ] F3. Retrieval Reef (A2): chunkers, BM25, LSA embeddings, hybrid + RRF, reranker, metrics, scenarios (split across runs)
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
 - [ ] F5. Agent Arcology (A3): the scripted fake LLM, the agent-loop lab, trace-debugging puzzles, guardrails, MCP lessons (web-checked)

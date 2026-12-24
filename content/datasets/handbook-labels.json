@@ -1,0 +1,5272 @@
+{
+ "version": 1,
+ "facts": {
+  "leave.days": {
+   "value": "28 days",
+   "stated": [
+    {
+     "doc": "pol-leave",
+     "section": "Allowance",
+     "start": 235,
+     "end": 242
+    },
+    {
+     "doc": "faq-holiday",
+     "section": "How much holiday do I get?",
+     "start": 125,
+     "end": 132
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-leave-v2",
+     "section": "Allowance",
+     "start": 235,
+     "end": 242,
+     "value": "25 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "leave.notice": {
+   "value": "two weeks",
+   "stated": [
+    {
+     "doc": "pol-leave",
+     "section": "Booking",
+     "start": 438,
+     "end": 447
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-leave-v2",
+     "section": "Booking",
+     "start": 438,
+     "end": 447,
+     "value": "two weeks"
+    }
+   ],
+   "conflicting": []
+  },
+  "leave.carryover": {
+   "value": "8 days",
+   "stated": [
+    {
+     "doc": "pol-leave",
+     "section": "Carry-over",
+     "start": 611,
+     "end": 617
+    },
+    {
+     "doc": "faq-holiday",
+     "section": "I did not use all my days. Do I lose them?",
+     "start": 283,
+     "end": 289
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-leave-v2",
+     "section": "Carry-over",
+     "start": 611,
+     "end": 617,
+     "value": "5 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "leave.carryover.deadline": {
+   "value": "June",
+   "stated": [
+    {
+     "doc": "pol-leave",
+     "section": "Carry-over",
+     "start": 690,
+     "end": 694
+    },
+    {
+     "doc": "faq-holiday",
+     "section": "I did not use all my days. Do I lose them?",
+     "start": 349,
+     "end": 353
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-leave-v2",
+     "section": "Carry-over",
+     "start": 690,
+     "end": 695,
+     "value": "March"
+    }
+   ],
+   "conflicting": []
+  },
+  "sick.report": {
+   "value": "10:00",
+   "stated": [
+    {
+     "doc": "pol-sick",
+     "section": "Reporting",
+     "start": 155,
+     "end": 160
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "sick.note": {
+   "value": "five working days",
+   "stated": [
+    {
+     "doc": "pol-sick",
+     "section": "Evidence",
+     "start": 309,
+     "end": 326
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "sick.paid": {
+   "value": "twelve weeks",
+   "stated": [
+    {
+     "doc": "pol-sick",
+     "section": "Pay",
+     "start": 420,
+     "end": 432
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "parental.weeks": {
+   "value": "20 weeks",
+   "stated": [
+    {
+     "doc": "pol-parental",
+     "section": "Length",
+     "start": 195,
+     "end": 203
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-parental-v1",
+     "section": "Length",
+     "start": 195,
+     "end": 203,
+     "value": "14 weeks"
+    }
+   ],
+   "conflicting": []
+  },
+  "parental.window": {
+   "value": "18 months",
+   "stated": [
+    {
+     "doc": "pol-parental",
+     "section": "Length",
+     "start": 272,
+     "end": 281
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-parental-v1",
+     "section": "Length",
+     "start": 272,
+     "end": 281,
+     "value": "12 months"
+    }
+   ],
+   "conflicting": []
+  },
+  "parental.notice": {
+   "value": "ten weeks",
+   "stated": [
+    {
+     "doc": "pol-parental",
+     "section": "Telling us",
+     "start": 342,
+     "end": 351
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-parental-v1",
+     "section": "Telling us",
+     "start": 342,
+     "end": 351,
+     "value": "ten weeks"
+    }
+   ],
+   "conflicting": []
+  },
+  "parental.return": {
+   "value": "four weeks",
+   "stated": [
+    {
+     "doc": "pol-parental",
+     "section": "Coming back",
+     "start": 444,
+     "end": 454
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-parental-v1",
+     "section": "Coming back",
+     "start": 444,
+     "end": 454,
+     "value": "four weeks"
+    }
+   ],
+   "conflicting": []
+  },
+  "remote.abroad": {
+   "value": "30 days",
+   "stated": [
+    {
+     "doc": "pol-remote",
+     "section": "Where you may work",
+     "start": 283,
+     "end": 290
+    },
+    {
+     "doc": "note-allhands-mar",
+     "section": "Decisions",
+     "start": 175,
+     "end": 182
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-remote-v3",
+     "section": "Where you may work",
+     "start": 283,
+     "end": 290,
+     "value": "20 days"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "faq-newjoiner",
+     "section": "Can I work from the beach?",
+     "start": 482,
+     "end": 489,
+     "value": "20 days"
+    }
+   ]
+  },
+  "remote.core": {
+   "value": "13:00 and 16:00 UTC",
+   "stated": [
+    {
+     "doc": "pol-remote",
+     "section": "Core hours",
+     "start": 395,
+     "end": 414
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-remote-v3",
+     "section": "Core hours",
+     "start": 395,
+     "end": 414,
+     "value": "13:00 and 16:00 UTC"
+    }
+   ],
+   "conflicting": []
+  },
+  "remote.stipend": {
+   "value": "900 credits",
+   "stated": [
+    {
+     "doc": "pol-remote",
+     "section": "Home office money",
+     "start": 525,
+     "end": 536
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-remote-v3",
+     "section": "Home office money",
+     "start": 525,
+     "end": 536,
+     "value": "600 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "remote.refresh": {
+   "value": "three years",
+   "stated": [
+    {
+     "doc": "pol-remote",
+     "section": "Home office money",
+     "start": 597,
+     "end": 608
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-remote-v3",
+     "section": "Home office money",
+     "start": 597,
+     "end": 608,
+     "value": "three years"
+    }
+   ],
+   "conflicting": []
+  },
+  "expense.meal": {
+   "value": "55 credits a day",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Limits without prior approval",
+     "start": 240,
+     "end": 256
+    },
+    {
+     "doc": "note-finance-mar",
+     "section": "What changed",
+     "start": 132,
+     "end": 148
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Limits without prior approval",
+     "start": 240,
+     "end": 256,
+     "value": "40 credits a day"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "faq-expenses",
+     "section": "What can I spend on food when I travel?",
+     "start": 132,
+     "end": 148,
+     "value": "40 credits a day"
+    }
+   ]
+  },
+  "expense.event": {
+   "value": "35 credits",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Limits without prior approval",
+     "start": 286,
+     "end": 296
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Limits without prior approval",
+     "start": 286,
+     "end": 296,
+     "value": "35 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "expense.books": {
+   "value": "400 credits a year",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Limits without prior approval",
+     "start": 321,
+     "end": 339
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Limits without prior approval",
+     "start": 321,
+     "end": 339,
+     "value": "400 credits a year"
+    }
+   ],
+   "conflicting": []
+  },
+  "expense.deadline": {
+   "value": "45 days",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Claiming",
+     "start": 379,
+     "end": 386
+    },
+    {
+     "doc": "note-finance-mar",
+     "section": "What changed",
+     "start": 176,
+     "end": 183
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Claiming",
+     "start": 379,
+     "end": 386,
+     "value": "60 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "expense.noreceipt": {
+   "value": "15 credits",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Claiming",
+     "start": 489,
+     "end": 499
+    },
+    {
+     "doc": "faq-expenses",
+     "section": "I lost the receipt. Can I still claim?",
+     "start": 244,
+     "end": 254
+    },
+    {
+     "doc": "note-finance-mar",
+     "section": "What stayed the same",
+     "start": 332,
+     "end": 342
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Claiming",
+     "start": 489,
+     "end": 499,
+     "value": "15 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "expense.payday": {
+   "value": "10th and 25th",
+   "stated": [
+    {
+     "doc": "pol-expenses",
+     "section": "Payment",
+     "start": 546,
+     "end": 559
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-expenses-v4",
+     "section": "Payment",
+     "start": 546,
+     "end": 562,
+     "value": "last working day"
+    }
+   ],
+   "conflicting": []
+  },
+  "travel.advance": {
+   "value": "21 days",
+   "stated": [
+    {
+     "doc": "pol-travel",
+     "section": "Booking",
+     "start": 200,
+     "end": 207
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-travel-v2",
+     "section": "Booking",
+     "start": 200,
+     "end": 207,
+     "value": "14 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "travel.train": {
+   "value": "five hours",
+   "stated": [
+    {
+     "doc": "pol-travel",
+     "section": "Booking",
+     "start": 268,
+     "end": 278
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-travel-v2",
+     "section": "Booking",
+     "start": 268,
+     "end": 278,
+     "value": "five hours"
+    }
+   ],
+   "conflicting": []
+  },
+  "travel.premium": {
+   "value": "eight hours",
+   "stated": [
+    {
+     "doc": "pol-travel",
+     "section": "Flights and rooms",
+     "start": 374,
+     "end": 385
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-travel-v2",
+     "section": "Flights and rooms",
+     "start": 374,
+     "end": 383,
+     "value": "ten hours"
+    }
+   ],
+   "conflicting": []
+  },
+  "travel.hotel": {
+   "value": "180 credits a night",
+   "stated": [
+    {
+     "doc": "pol-travel",
+     "section": "Flights and rooms",
+     "start": 413,
+     "end": 432
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-travel-v2",
+     "section": "Flights and rooms",
+     "start": 411,
+     "end": 430,
+     "value": "150 credits a night"
+    }
+   ],
+   "conflicting": []
+  },
+  "purchase.director": {
+   "value": "25,000 credits",
+   "stated": [
+    {
+     "doc": "pol-purchasing",
+     "section": "Who can approve",
+     "start": 277,
+     "end": 291
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-purchasing-v2",
+     "section": "Who can approve",
+     "start": 277,
+     "end": 291,
+     "value": "15,000 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "purchase.review": {
+   "value": "ten working days",
+   "stated": [
+    {
+     "doc": "pol-purchasing",
+     "section": "New suppliers",
+     "start": 503,
+     "end": 519
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-purchasing-v2",
+     "section": "New suppliers",
+     "start": 503,
+     "end": 519,
+     "value": "ten working days"
+    }
+   ],
+   "conflicting": []
+  },
+  "purchase.renewal": {
+   "value": "60 days",
+   "stated": [
+    {
+     "doc": "pol-purchasing",
+     "section": "Renewals",
+     "start": 581,
+     "end": 588
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-purchasing-v2",
+     "section": "Renewals",
+     "start": 581,
+     "end": 588,
+     "value": "30 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "access.mfa": {
+   "value": "hardware security key",
+   "stated": [
+    {
+     "doc": "pol-access",
+     "section": "Sign-in",
+     "start": 225,
+     "end": 246
+    },
+    {
+     "doc": "faq-securitykey",
+     "section": "Why do we use a key and not codes on a phone?",
+     "start": 188,
+     "end": 209
+    },
+    {
+     "doc": "note-security-may",
+     "section": "What changed",
+     "start": 119,
+     "end": 140
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-access-v3",
+     "section": "Sign-in",
+     "start": 225,
+     "end": 255,
+     "value": "code from an authenticator app"
+    }
+   ],
+   "conflicting": []
+  },
+  "access.prod": {
+   "value": "8 hours",
+   "stated": [
+    {
+     "doc": "pol-access",
+     "section": "Production access",
+     "start": 367,
+     "end": 374
+    },
+    {
+     "doc": "note-security-may",
+     "section": "What changed",
+     "start": 211,
+     "end": 218
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-access-v3",
+     "section": "Production access",
+     "start": 376,
+     "end": 384,
+     "value": "24 hours"
+    }
+   ],
+   "conflicting": []
+  },
+  "access.review": {
+   "value": "90 days",
+   "stated": [
+    {
+     "doc": "pol-access",
+     "section": "Reviews",
+     "start": 548,
+     "end": 555
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-access-v3",
+     "section": "Reviews",
+     "start": 558,
+     "end": 566,
+     "value": "180 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "access.leaver": {
+   "value": "one hour",
+   "stated": [
+    {
+     "doc": "pol-access",
+     "section": "Leavers",
+     "start": 639,
+     "end": 647
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-access-v3",
+     "section": "Leavers",
+     "start": 650,
+     "end": 658,
+     "value": "one hour"
+    }
+   ],
+   "conflicting": []
+  },
+  "secrets.rotate": {
+   "value": "60 days",
+   "stated": [
+    {
+     "doc": "pol-secrets",
+     "section": "Rotation",
+     "start": 316,
+     "end": 323
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-secrets-v1",
+     "section": "Rotation",
+     "start": 316,
+     "end": 324,
+     "value": "180 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "secrets.signing": {
+   "value": "12 months",
+   "stated": [
+    {
+     "doc": "pol-secrets",
+     "section": "Rotation",
+     "start": 367,
+     "end": 376
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-secrets-v1",
+     "section": "Rotation",
+     "start": 368,
+     "end": 377,
+     "value": "12 months"
+    }
+   ],
+   "conflicting": []
+  },
+  "secrets.revoke": {
+   "value": "30 minutes",
+   "stated": [
+    {
+     "doc": "pol-secrets",
+     "section": "Leaks",
+     "start": 487,
+     "end": 497
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-secrets-v1",
+     "section": "Leaks",
+     "start": 488,
+     "end": 495,
+     "value": "4 hours"
+    }
+   ],
+   "conflicting": []
+  },
+  "data.restricted": {
+   "value": "Health and payment records",
+   "stated": [
+    {
+     "doc": "pol-dataclass",
+     "section": "Labels",
+     "start": 389,
+     "end": 415
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "data.default": {
+   "value": "Confidential",
+   "stated": [
+    {
+     "doc": "pol-dataclass",
+     "section": "Unlabelled data",
+     "start": 635,
+     "end": 647
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "retention.logs": {
+   "value": "30 days",
+   "stated": [
+    {
+     "doc": "pol-retention",
+     "section": "Schedule",
+     "start": 223,
+     "end": 230
+    },
+    {
+     "doc": "eng-logging",
+     "section": "How long logs live",
+     "start": 369,
+     "end": 376
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-retention-v2",
+     "section": "Schedule",
+     "start": 223,
+     "end": 230,
+     "value": "90 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "retention.audit": {
+   "value": "7 years",
+   "stated": [
+    {
+     "doc": "pol-retention",
+     "section": "Schedule",
+     "start": 250,
+     "end": 257
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-retention-v2",
+     "section": "Schedule",
+     "start": 250,
+     "end": 257,
+     "value": "7 years"
+    }
+   ],
+   "conflicting": []
+  },
+  "retention.tickets": {
+   "value": "24 months",
+   "stated": [
+    {
+     "doc": "pol-retention",
+     "section": "Schedule",
+     "start": 280,
+     "end": 289
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-retention-v2",
+     "section": "Schedule",
+     "start": 280,
+     "end": 289,
+     "value": "36 months"
+    }
+   ],
+   "conflicting": []
+  },
+  "retention.deleted": {
+   "value": "14 days",
+   "stated": [
+    {
+     "doc": "pol-retention",
+     "section": "Schedule",
+     "start": 322,
+     "end": 329
+    },
+    {
+     "doc": "faq-datasets",
+     "section": "A customer deleted a dataset by mistake. Can we bring it back?",
+     "start": 149,
+     "end": 156
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-retention-v2",
+     "section": "Schedule",
+     "start": 322,
+     "end": 329,
+     "value": "30 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "retention.backup": {
+   "value": "35 days",
+   "stated": [
+    {
+     "doc": "pol-retention",
+     "section": "Backups",
+     "start": 493,
+     "end": 500
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-retention-v2",
+     "section": "Backups",
+     "start": 493,
+     "end": 500,
+     "value": "35 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "ai.input": {
+   "value": "Internal data is allowed; Confidential data needs a signed zero-retention agreement",
+   "stated": [
+    {
+     "doc": "pol-aiuse",
+     "section": "Staff use",
+     "start": 235,
+     "end": 318
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-aiuse-v2",
+     "section": "Staff use",
+     "start": 235,
+     "end": 262,
+     "value": "Only Public data is allowed"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "faq-models",
+     "section": "What may I paste into an assistant?",
+     "start": 143,
+     "end": 170,
+     "value": "Only Public data is allowed"
+    }
+   ]
+  },
+  "ai.evalset": {
+   "value": "200 labelled cases",
+   "stated": [
+    {
+     "doc": "pol-aiuse",
+     "section": "Shipping a model feature",
+     "start": 435,
+     "end": 453
+    },
+    {
+     "doc": "eng-prompts",
+     "section": "Test it",
+     "start": 278,
+     "end": 296
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-aiuse-v2",
+     "section": "Shipping a model feature",
+     "start": 379,
+     "end": 396,
+     "value": "50 labelled cases"
+    }
+   ],
+   "conflicting": []
+  },
+  "ai.human": {
+   "value": "moves money, deletes data or contacts a customer",
+   "stated": [
+    {
+     "doc": "pol-aiuse",
+     "section": "Human review",
+     "start": 569,
+     "end": 617
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-aiuse-v2",
+     "section": "Human review",
+     "start": 512,
+     "end": 560,
+     "value": "moves money, deletes data or contacts a customer"
+    }
+   ],
+   "conflicting": []
+  },
+  "incident.sev1.update": {
+   "value": "20 minutes",
+   "stated": [
+    {
+     "doc": "pol-incident",
+     "section": "Severity",
+     "start": 284,
+     "end": 294
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-incident-v3",
+     "section": "Severity",
+     "start": 284,
+     "end": 294,
+     "value": "45 minutes"
+    }
+   ],
+   "conflicting": []
+  },
+  "incident.sev2.update": {
+   "value": "60 minutes",
+   "stated": [
+    {
+     "doc": "pol-incident",
+     "section": "Severity",
+     "start": 334,
+     "end": 344
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-incident-v3",
+     "section": "Severity",
+     "start": 334,
+     "end": 341,
+     "value": "2 hours"
+    }
+   ],
+   "conflicting": []
+  },
+  "incident.review": {
+   "value": "five working days",
+   "stated": [
+    {
+     "doc": "pol-incident",
+     "section": "Afterwards",
+     "start": 587,
+     "end": 604
+    },
+    {
+     "doc": "eng-postmortem",
+     "section": "Contents",
+     "start": 328,
+     "end": 345
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-incident-v3",
+     "section": "Afterwards",
+     "start": 584,
+     "end": 600,
+     "value": "ten working days"
+    }
+   ],
+   "conflicting": []
+  },
+  "oncall.tier1": {
+   "value": "5 minutes",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Response times",
+     "start": 248,
+     "end": 257
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Response times",
+     "start": 248,
+     "end": 258,
+     "value": "10 minutes"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "faq-oncall",
+     "section": "How quickly must I respond?",
+     "start": 143,
+     "end": 153,
+     "value": "10 minutes"
+    }
+   ]
+  },
+  "oncall.tier2": {
+   "value": "15 minutes",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Response times",
+     "start": 292,
+     "end": 302
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Response times",
+     "start": 293,
+     "end": 303,
+     "value": "30 minutes"
+    }
+   ],
+   "conflicting": []
+  },
+  "oncall.tier3": {
+   "value": "Next working day",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Response times",
+     "start": 337,
+     "end": 353
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Response times",
+     "start": 338,
+     "end": 354,
+     "value": "Next working day"
+    }
+   ],
+   "conflicting": []
+  },
+  "oncall.pay": {
+   "value": "350 credits",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Pay and rest",
+     "start": 501,
+     "end": 512
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Pay and rest",
+     "start": 502,
+     "end": 513,
+     "value": "250 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "oncall.frequency": {
+   "value": "five",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Rota rules",
+     "start": 642,
+     "end": 646
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Rota rules",
+     "start": 643,
+     "end": 647,
+     "value": "four"
+    }
+   ],
+   "conflicting": []
+  },
+  "oncall.shadow": {
+   "value": "two weeks",
+   "stated": [
+    {
+     "doc": "pol-oncall",
+     "section": "Rota rules",
+     "start": 673,
+     "end": 682
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-oncall-v2",
+     "section": "Rota rules",
+     "start": 674,
+     "end": 683,
+     "value": "two weeks"
+    }
+   ],
+   "conflicting": []
+  },
+  "change.migration": {
+   "value": "two reviewers",
+   "stated": [
+    {
+     "doc": "pol-change",
+     "section": "Before release",
+     "start": 274,
+     "end": 287
+    },
+    {
+     "doc": "eng-migration",
+     "section": "Approval",
+     "start": 361,
+     "end": 374
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "change.canary": {
+   "value": "5% of traffic",
+   "stated": [
+    {
+     "doc": "pol-change",
+     "section": "Rolling out",
+     "start": 377,
+     "end": 390
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "change.soak": {
+   "value": "30 minutes",
+   "stated": [
+    {
+     "doc": "pol-change",
+     "section": "Rolling out",
+     "start": 395,
+     "end": 405
+    }
+   ],
+   "outdated": [],
+   "conflicting": [
+    {
+     "doc": "note-platform-apr",
+     "section": "Discussed, not decided",
+     "start": 163,
+     "end": 173,
+     "value": "15 minutes"
+    }
+   ]
+  },
+  "change.freeze": {
+   "value": "20 December to 3 January",
+   "stated": [
+    {
+     "doc": "pol-change",
+     "section": "Freeze",
+     "start": 517,
+     "end": 541
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "vuln.critical": {
+   "value": "48 hours",
+   "stated": [
+    {
+     "doc": "pol-vuln",
+     "section": "Deadlines",
+     "start": 236,
+     "end": 244
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-vuln-v1",
+     "section": "Deadlines",
+     "start": 236,
+     "end": 242,
+     "value": "7 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "vuln.high": {
+   "value": "14 days",
+   "stated": [
+    {
+     "doc": "pol-vuln",
+     "section": "Deadlines",
+     "start": 256,
+     "end": 263
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-vuln-v1",
+     "section": "Deadlines",
+     "start": 254,
+     "end": 261,
+     "value": "30 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "vuln.medium": {
+   "value": "60 days",
+   "stated": [
+    {
+     "doc": "pol-vuln",
+     "section": "Deadlines",
+     "start": 277,
+     "end": 284
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-vuln-v1",
+     "section": "Deadlines",
+     "start": 275,
+     "end": 282,
+     "value": "90 days"
+    }
+   ],
+   "conflicting": []
+  },
+  "vuln.reply": {
+   "value": "two working days",
+   "stated": [
+    {
+     "doc": "pol-vuln",
+     "section": "Outside reports",
+     "start": 369,
+     "end": 385
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-vuln-v1",
+     "section": "Outside reports",
+     "start": 367,
+     "end": 383,
+     "value": "two working days"
+    }
+   ],
+   "conflicting": []
+  },
+  "hiring.stages": {
+   "value": "four stages",
+   "stated": [
+    {
+     "doc": "pol-hiring",
+     "section": "Panels",
+     "start": 152,
+     "end": 163
+    },
+    {
+     "doc": "faq-interviews",
+     "section": "How many stages does a loop have?",
+     "start": 124,
+     "end": 135
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "hiring.decision": {
+   "value": "three working days",
+   "stated": [
+    {
+     "doc": "pol-hiring",
+     "section": "Decisions",
+     "start": 331,
+     "end": 349
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "hiring.referral": {
+   "value": "1,200 credits",
+   "stated": [
+    {
+     "doc": "pol-hiring",
+     "section": "Referrals",
+     "start": 467,
+     "end": 480
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "hiring.referral.wait": {
+   "value": "90 days",
+   "stated": [
+    {
+     "doc": "pol-hiring",
+     "section": "Referrals",
+     "start": 524,
+     "end": 531
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "probation.length": {
+   "value": "four months",
+   "stated": [
+    {
+     "doc": "pol-probation",
+     "section": "Length",
+     "start": 161,
+     "end": 172
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "probation.notice": {
+   "value": "one week",
+   "stated": [
+    {
+     "doc": "pol-probation",
+     "section": "Notice",
+     "start": 433,
+     "end": 441
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "leaving.notice": {
+   "value": "six weeks",
+   "stated": [
+    {
+     "doc": "pol-notice",
+     "section": "Notice periods",
+     "start": 176,
+     "end": 185
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "leaving.equipment": {
+   "value": "ten days",
+   "stated": [
+    {
+     "doc": "pol-notice",
+     "section": "Equipment",
+     "start": 408,
+     "end": 416
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "learning.time": {
+   "value": "two days a month",
+   "stated": [
+    {
+     "doc": "pol-learning",
+     "section": "Time",
+     "start": 164,
+     "end": 180
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "learning.conference": {
+   "value": "1,800 credits",
+   "stated": [
+    {
+     "doc": "pol-learning",
+     "section": "Conferences",
+     "start": 337,
+     "end": 350
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "oss.legal": {
+   "value": "five working days",
+   "stated": [
+    {
+     "doc": "pol-opensource",
+     "section": "Using a library",
+     "start": 271,
+     "end": 288
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "oss.release": {
+   "value": "a sign-off from Legal and Security",
+   "stated": [
+    {
+     "doc": "pol-opensource",
+     "section": "Contributing",
+     "start": 386,
+     "end": 420
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "support.starter.urgent": {
+   "value": "8 working hours",
+   "stated": [
+    {
+     "doc": "pol-support",
+     "section": "First reply targets",
+     "start": 239,
+     "end": 254
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-support-v2",
+     "section": "First reply targets",
+     "start": 239,
+     "end": 252,
+     "value": "1 working day"
+    }
+   ],
+   "conflicting": []
+  },
+  "support.team.urgent": {
+   "value": "2 hours",
+   "stated": [
+    {
+     "doc": "pol-support",
+     "section": "First reply targets",
+     "start": 283,
+     "end": 290
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-support-v2",
+     "section": "First reply targets",
+     "start": 281,
+     "end": 288,
+     "value": "4 hours"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "note-support-draft",
+     "section": "Proposal",
+     "start": 199,
+     "end": 205,
+     "value": "1 hour"
+    }
+   ]
+  },
+  "support.ent.urgent": {
+   "value": "30 minutes",
+   "stated": [
+    {
+     "doc": "pol-support",
+     "section": "First reply targets",
+     "start": 324,
+     "end": 334
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-support-v2",
+     "section": "First reply targets",
+     "start": 322,
+     "end": 328,
+     "value": "1 hour"
+    }
+   ],
+   "conflicting": []
+  },
+  "support.refund": {
+   "value": "500 credits",
+   "stated": [
+    {
+     "doc": "pol-support",
+     "section": "Refunds",
+     "start": 391,
+     "end": 402
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "pol-support-v2",
+     "section": "Refunds",
+     "start": 385,
+     "end": 396,
+     "value": "200 credits"
+    }
+   ],
+   "conflicting": [
+    {
+     "doc": "faq-refunds",
+     "section": "How much may I refund by myself?",
+     "start": 137,
+     "end": 148,
+     "value": "200 credits"
+    }
+   ]
+  },
+  "sla.team": {
+   "value": "99.5% uptime",
+   "stated": [
+    {
+     "doc": "pol-sla",
+     "section": "Promise",
+     "start": 203,
+     "end": 215
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "sla.ent": {
+   "value": "99.9% uptime",
+   "stated": [
+    {
+     "doc": "pol-sla",
+     "section": "Promise",
+     "start": 248,
+     "end": 260
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "sla.credit": {
+   "value": "10% of the monthly fee",
+   "stated": [
+    {
+     "doc": "pol-sla",
+     "section": "Credits",
+     "start": 345,
+     "end": 367
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "sla.claim": {
+   "value": "30 days",
+   "stated": [
+    {
+     "doc": "pol-sla",
+     "section": "Claiming",
+     "start": 441,
+     "end": 448
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "conduct.reply": {
+   "value": "two working days",
+   "stated": [
+    {
+     "doc": "pol-conduct",
+     "section": "Reporting a concern",
+     "start": 355,
+     "end": 371
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "conduct.gift": {
+   "value": "50 credits",
+   "stated": [
+    {
+     "doc": "pol-conduct",
+     "section": "Gifts",
+     "start": 498,
+     "end": 508
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "privacy.request": {
+   "value": "30 days",
+   "stated": [
+    {
+     "doc": "pol-privacy",
+     "section": "Requests to see or delete data",
+     "start": 252,
+     "end": 259
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "privacy.breach": {
+   "value": "72 hours",
+   "stated": [
+    {
+     "doc": "pol-privacy",
+     "section": "Breach",
+     "start": 422,
+     "end": 430
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "privacy.training": {
+   "value": "opted in in writing",
+   "stated": [
+    {
+     "doc": "pol-privacy",
+     "section": "Training data",
+     "start": 554,
+     "end": 573
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "meeting.agenda": {
+   "value": "one day ahead",
+   "stated": [
+    {
+     "doc": "pol-meetings",
+     "section": "Before",
+     "start": 186,
+     "end": 199
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "meeting.quiet": {
+   "value": "Wednesday",
+   "stated": [
+    {
+     "doc": "pol-meetings",
+     "section": "Quiet time",
+     "start": 260,
+     "end": 269
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "join.buddy": {
+   "value": "09:30",
+   "stated": [
+    {
+     "doc": "faq-newjoiner",
+     "section": "What happens on day one?",
+     "start": 195,
+     "end": 200
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "join.course": {
+   "value": "two hours",
+   "stated": [
+    {
+     "doc": "faq-newjoiner",
+     "section": "When do I get access to production?",
+     "start": 336,
+     "end": 345
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "laptop.cycle": {
+   "value": "four years",
+   "stated": [
+    {
+     "doc": "faq-laptop",
+     "section": "When can I get a new laptop?",
+     "start": 151,
+     "end": 161
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "laptop.buyout": {
+   "value": "90 credits",
+   "stated": [
+    {
+     "doc": "faq-laptop",
+     "section": "Can I keep my old laptop?",
+     "start": 508,
+     "end": 518
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "vpn.session": {
+   "value": "12 hours",
+   "stated": [
+    {
+     "doc": "faq-vpn",
+     "section": "It says my session has expired",
+     "start": 271,
+     "end": 279
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "vpn.fallback": {
+   "value": "port 443 mode",
+   "stated": [
+    {
+     "doc": "faq-vpn",
+     "section": "It connects and then drops every few minutes",
+     "start": 437,
+     "end": 450
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "key.temp": {
+   "value": "one day",
+   "stated": [
+    {
+     "doc": "faq-securitykey",
+     "section": "I left my key at home",
+     "start": 363,
+     "end": 370
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "key.count": {
+   "value": "Two",
+   "stated": [
+    {
+     "doc": "faq-securitykey",
+     "section": "How many keys should I have?",
+     "start": 406,
+     "end": 409
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "billing.day": {
+   "value": "first day of the month",
+   "stated": [
+    {
+     "doc": "faq-billing",
+     "section": "When are customers charged?",
+     "start": 124,
+     "end": 146
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "billing.grace": {
+   "value": "ten days",
+   "stated": [
+    {
+     "doc": "faq-billing",
+     "section": "A payment failed. Does the customer lose access?",
+     "start": 304,
+     "end": 312
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "refund.card": {
+   "value": "five to seven working days",
+   "stated": [
+    {
+     "doc": "faq-refunds",
+     "section": "How long does the money take to arrive?",
+     "start": 247,
+     "end": 273
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "interview.notes": {
+   "value": "24 hours",
+   "stated": [
+    {
+     "doc": "faq-interviews",
+     "section": "When are my notes due?",
+     "start": 442,
+     "end": 450
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "oncall.swap": {
+   "value": "a day ahead",
+   "stated": [
+    {
+     "doc": "faq-oncall",
+     "section": "Can I swap a shift?",
+     "start": 486,
+     "end": 497
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "dataset.orphan": {
+   "value": "Data team",
+   "stated": [
+    {
+     "doc": "faq-datasets",
+     "section": "How do I find out who owns a dataset?",
+     "start": 348,
+     "end": 357
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "dataset.synthetic": {
+   "value": "Monday",
+   "stated": [
+    {
+     "doc": "faq-datasets",
+     "section": "Can I copy production data into a test system?",
+     "start": 499,
+     "end": 505
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "parking.towels": {
+   "value": "twice a week",
+   "stated": [
+    {
+     "doc": "faq-parking",
+     "section": "Where are the showers?",
+     "start": 310,
+     "end": 322
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "parking.bike": {
+   "value": "1,000 credits",
+   "stated": [
+    {
+     "doc": "faq-parking",
+     "section": "Does Lumen Labs help with a bicycle?",
+     "start": 399,
+     "end": 412
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "payroll.day": {
+   "value": "27th",
+   "stated": [
+    {
+     "doc": "faq-payroll",
+     "section": "When is salary paid?",
+     "start": 108,
+     "end": 112
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "payroll.cutoff": {
+   "value": "15th",
+   "stated": [
+    {
+     "doc": "faq-payroll",
+     "section": "My payslip looks wrong",
+     "start": 406,
+     "end": 410
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "research.hours": {
+   "value": "Thursday at 14:00 UTC",
+   "stated": [
+    {
+     "doc": "faq-research",
+     "section": "How do I ask Research for help?",
+     "start": 205,
+     "end": 226
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "press.reply": {
+   "value": "one working day",
+   "stated": [
+    {
+     "doc": "faq-press",
+     "section": "A journalist wrote to me",
+     "start": 209,
+     "end": 224
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "press.slides": {
+   "value": "one week",
+   "stated": [
+    {
+     "doc": "faq-press",
+     "section": "Can I give a talk?",
+     "start": 423,
+     "end": 431
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "review.size": {
+   "value": "400 lines",
+   "stated": [
+    {
+     "doc": "eng-review",
+     "section": "Size",
+     "start": 209,
+     "end": 218
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "review.speed": {
+   "value": "four working hours",
+   "stated": [
+    {
+     "doc": "eng-review",
+     "section": "Speed",
+     "start": 352,
+     "end": 370
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "test.flaky": {
+   "value": "three working days",
+   "stated": [
+    {
+     "doc": "eng-testing",
+     "section": "Flaky tests",
+     "start": 343,
+     "end": 361
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "test.budget": {
+   "value": "six minutes",
+   "stated": [
+    {
+     "doc": "eng-testing",
+     "section": "Speed budget",
+     "start": 461,
+     "end": 472
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "api.page": {
+   "value": "100 items",
+   "stated": [
+    {
+     "doc": "eng-api",
+     "section": "Paging",
+     "start": 301,
+     "end": 310
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "api.idempotency": {
+   "value": "24 hours",
+   "stated": [
+    {
+     "doc": "eng-api",
+     "section": "Safe retries",
+     "start": 447,
+     "end": 455
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "api.deprecate": {
+   "value": "six months",
+   "stated": [
+    {
+     "doc": "eng-api",
+     "section": "Retiring an endpoint",
+     "start": 495,
+     "end": 505
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "trace.sample": {
+   "value": "10% of requests",
+   "stated": [
+    {
+     "doc": "eng-logging",
+     "section": "Sampling",
+     "start": 272,
+     "end": 287
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "postmortem.actions": {
+   "value": "five actions",
+   "stated": [
+    {
+     "doc": "eng-postmortem",
+     "section": "Good actions",
+     "start": 475,
+     "end": 487
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "migration.batch": {
+   "value": "5,000 rows",
+   "stated": [
+    {
+     "doc": "eng-migration",
+     "section": "Backfills",
+     "start": 281,
+     "end": 291
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "migration.lag": {
+   "value": "10 seconds",
+   "stated": [
+    {
+     "doc": "eng-migration",
+     "section": "Backfills",
+     "start": 326,
+     "end": 336
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rag.stale": {
+   "value": "one hour",
+   "stated": [
+    {
+     "doc": "eng-rag",
+     "section": "Index",
+     "start": 370,
+     "end": 378
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rag.recall": {
+   "value": "0.85",
+   "stated": [
+    {
+     "doc": "eng-rag",
+     "section": "Measure",
+     "start": 505,
+     "end": 509
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "prompt.canary": {
+   "value": "10% of users",
+   "stated": [
+    {
+     "doc": "eng-prompts",
+     "section": "Watch it",
+     "start": 323,
+     "end": 335
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "prompt.watch": {
+   "value": "three days",
+   "stated": [
+    {
+     "doc": "eng-prompts",
+     "section": "Watch it",
+     "start": 377,
+     "end": 387
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "cost.untagged": {
+   "value": "seven days",
+   "stated": [
+    {
+     "doc": "eng-cost",
+     "section": "Tags",
+     "start": 179,
+     "end": 189
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "cost.warn": {
+   "value": "80% of budget",
+   "stated": [
+    {
+     "doc": "eng-cost",
+     "section": "Budgets",
+     "start": 227,
+     "end": 240
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "device.report": {
+   "value": "one hour",
+   "stated": [
+    {
+     "doc": "eng-device",
+     "section": "Straight away",
+     "start": 135,
+     "end": 143
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "device.replace": {
+   "value": "two working days",
+   "stated": [
+    {
+     "doc": "eng-device",
+     "section": "Replacement",
+     "start": 425,
+     "end": 441
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "shutdown.dates": {
+   "value": "24 December to 1 January",
+   "stated": [
+    {
+     "doc": "note-allhands-sep",
+     "section": "Decisions",
+     "start": 128,
+     "end": 152
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "glowpad.models": {
+   "value": "six models",
+   "stated": [
+    {
+     "doc": "prod-glowpad",
+     "section": "How it works",
+     "start": 385,
+     "end": 395
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "glowpad.battery": {
+   "value": "11 hours",
+   "stated": [
+    {
+     "doc": "prod-glowpad",
+     "section": "Hardware",
+     "start": 550,
+     "end": 558
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "glowpad.drop": {
+   "value": "1.5 metres",
+   "stated": [
+    {
+     "doc": "prod-glowpad",
+     "section": "Hardware",
+     "start": 613,
+     "end": 623
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "glowpad.reset": {
+   "value": "12 seconds",
+   "stated": [
+    {
+     "doc": "help-glowpad",
+     "section": "The screen stays dark",
+     "start": 123,
+     "end": 133
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "glowpad.queue": {
+   "value": "21 days",
+   "stated": [
+    {
+     "doc": "help-glowpad",
+     "section": "Results are not arriving in the workspace",
+     "start": 339,
+     "end": 346
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "tidepool.file": {
+   "value": "50 GB",
+   "stated": [
+    {
+     "doc": "prod-tidepool",
+     "section": "How it works",
+     "start": 477,
+     "end": 482
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "tidepool.link": {
+   "value": "seven days",
+   "stated": [
+    {
+     "doc": "prod-tidepool",
+     "section": "Sharing",
+     "start": 573,
+     "end": 583
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "tidepool.resume": {
+   "value": "48 hours",
+   "stated": [
+    {
+     "doc": "help-tidepool",
+     "section": "My upload stops halfway",
+     "start": 180,
+     "end": 188
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "tidepool.cleanup": {
+   "value": "Sunday",
+   "stated": [
+    {
+     "doc": "help-tidepool",
+     "section": "Storage use did not fall after I deleted a version",
+     "start": 510,
+     "end": 516
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "emberline.cache": {
+   "value": "10 minutes",
+   "stated": [
+    {
+     "doc": "prod-emberline",
+     "section": "How it works",
+     "start": 505,
+     "end": 515
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "emberline.context": {
+   "value": "64,000 tokens",
+   "stated": [
+    {
+     "doc": "prod-emberline",
+     "section": "Limits",
+     "start": 570,
+     "end": 583
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "emberline.timeout": {
+   "value": "120 seconds",
+   "stated": [
+    {
+     "doc": "prod-emberline",
+     "section": "Limits",
+     "start": 614,
+     "end": 625
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "emberline.window": {
+   "value": "minute",
+   "stated": [
+    {
+     "doc": "help-emberline",
+     "section": "I get error 429",
+     "start": 244,
+     "end": 250
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "emberline.maxout": {
+   "value": "1,024 tokens",
+   "stated": [
+    {
+     "doc": "help-emberline",
+     "section": "The answer stops in the middle of a sentence",
+     "start": 401,
+     "end": 413
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "quillcast.versions": {
+   "value": "50 versions",
+   "stated": [
+    {
+     "doc": "prod-quillcast",
+     "section": "How it works",
+     "start": 399,
+     "end": 410
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "quillcast.cases": {
+   "value": "2,000 cases",
+   "stated": [
+    {
+     "doc": "prod-quillcast",
+     "section": "Checks",
+     "start": 458,
+     "end": 469
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "quillcast.gate": {
+   "value": "two points",
+   "stated": [
+    {
+     "doc": "help-quillcast",
+     "section": "My new version will not go live",
+     "start": 197,
+     "end": 207
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "quillcast.lock": {
+   "value": "owner approval",
+   "stated": [
+    {
+     "doc": "help-quillcast",
+     "section": "Someone changed my prompt",
+     "start": 436,
+     "end": 450
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "lanternwatch.window": {
+   "value": "28 days",
+   "stated": [
+    {
+     "doc": "prod-lanternwatch",
+     "section": "How it works",
+     "start": 326,
+     "end": 333
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "lanternwatch.interval": {
+   "value": "15 minutes",
+   "stated": [
+    {
+     "doc": "prod-lanternwatch",
+     "section": "What it cannot do",
+     "start": 569,
+     "end": 579
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "lanternwatch.absorb": {
+   "value": "three days",
+   "stated": [
+    {
+     "doc": "help-lanternwatch",
+     "section": "An alert fired but the model is fine",
+     "start": 391,
+     "end": 401
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "lanternwatch.min": {
+   "value": "1,000 predictions",
+   "stated": [
+    {
+     "doc": "help-lanternwatch",
+     "section": "The dashboard is empty",
+     "start": 467,
+     "end": 484
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "mossgraph.fresh": {
+   "value": "five minutes",
+   "stated": [
+    {
+     "doc": "prod-mossgraph",
+     "section": "How it works",
+     "start": 502,
+     "end": 514
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "mossgraph.filters": {
+   "value": "ten filters",
+   "stated": [
+    {
+     "doc": "prod-mossgraph",
+     "section": "Filters",
+     "start": 603,
+     "end": 614
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "mossgraph.weight": {
+   "value": "0.5",
+   "stated": [
+    {
+     "doc": "help-mossgraph",
+     "section": "A product code is never found",
+     "start": 302,
+     "end": 305
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "mossgraph.ocr": {
+   "value": "two seconds a page",
+   "stated": [
+    {
+     "doc": "help-mossgraph",
+     "section": "Some passages are missing",
+     "start": 501,
+     "end": 519
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "fernloom.raters": {
+   "value": "three raters",
+   "stated": [
+    {
+     "doc": "prod-fernloom",
+     "section": "How it works",
+     "start": 260,
+     "end": 272
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "fernloom.gold": {
+   "value": "one in twenty",
+   "stated": [
+    {
+     "doc": "prod-fernloom",
+     "section": "Quality checks",
+     "start": 488,
+     "end": 501
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "fernloom.import": {
+   "value": "100,000 rows",
+   "stated": [
+    {
+     "doc": "help-fernloom",
+     "section": "How do I bring in labels from a spreadsheet?",
+     "start": 331,
+     "end": 343
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "fernloom.stale": {
+   "value": "four days",
+   "stated": [
+    {
+     "doc": "help-fernloom",
+     "section": "A project is stuck at 99%",
+     "start": 448,
+     "end": 457
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "copperkite.run": {
+   "value": "40 minutes",
+   "stated": [
+    {
+     "doc": "prod-copperkite",
+     "section": "How it works",
+     "start": 449,
+     "end": 459
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "copperkite.signature": {
+   "value": "180 days",
+   "stated": [
+    {
+     "doc": "prod-copperkite",
+     "section": "Output",
+     "start": 554,
+     "end": 562
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "copperkite.lastlayer": {
+   "value": "16-bit",
+   "stated": [
+    {
+     "doc": "help-copperkite",
+     "section": "The packed model scores much lower",
+     "start": 229,
+     "end": 235
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "copperkite.loss": {
+   "value": "one point",
+   "stated": [
+    {
+     "doc": "help-copperkite",
+     "section": "The run ends with \"no candidate passed\"",
+     "start": 492,
+     "end": 501
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.auth.refresh": {
+   "value": "90 seconds",
+   "stated": [
+    {
+     "doc": "rb-auth-lockout",
+     "section": "Fix",
+     "start": 413,
+     "end": 423
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.auth.cleanup": {
+   "value": "five minutes",
+   "stated": [
+    {
+     "doc": "rb-auth-slow",
+     "section": "Fix",
+     "start": 321,
+     "end": 333
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.ledger.contact": {
+   "value": "one working day",
+   "stated": [
+    {
+     "doc": "rb-ledger-double",
+     "section": "Fix",
+     "start": 458,
+     "end": 473
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.ledger.run": {
+   "value": "three hours",
+   "stated": [
+    {
+     "doc": "rb-ledger-late",
+     "section": "Fix",
+     "start": 425,
+     "end": 436
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.embed.queue": {
+   "value": "20,000 passages",
+   "stated": [
+    {
+     "doc": "rb-embed-backlog",
+     "section": "Symptoms",
+     "start": 178,
+     "end": 193
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.embed.keep": {
+   "value": "seven days",
+   "stated": [
+    {
+     "doc": "rb-embed-mismatch",
+     "section": "Fix",
+     "start": 473,
+     "end": 483
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.router.memory": {
+   "value": "92%",
+   "stated": [
+    {
+     "doc": "rb-router-timeouts",
+     "section": "Fix",
+     "start": 324,
+     "end": 327
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.router.copies": {
+   "value": "three",
+   "stated": [
+    {
+     "doc": "rb-router-hot",
+     "section": "Fix",
+     "start": 415,
+     "end": 420
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.ingest.disk": {
+   "value": "90%",
+   "stated": [
+    {
+     "doc": "rb-ingest-stuck",
+     "section": "Fix",
+     "start": 283,
+     "end": 286
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.ingest.fail": {
+   "value": "three failures",
+   "stated": [
+    {
+     "doc": "rb-ingest-corrupt",
+     "section": "Fix",
+     "start": 447,
+     "end": 461
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.search.replay": {
+   "value": "six hours",
+   "stated": [
+    {
+     "doc": "rb-search-stale",
+     "section": "Fix",
+     "start": 341,
+     "end": 350
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.search.sample": {
+   "value": "500 queries",
+   "stated": [
+    {
+     "doc": "rb-search-recall",
+     "section": "Fix",
+     "start": 378,
+     "end": 389
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.notify.dedupe": {
+   "value": "36 hours",
+   "stated": [
+    {
+     "doc": "rb-notify-dup",
+     "section": "Fix",
+     "start": 398,
+     "end": 406
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.notify.complaints": {
+   "value": "0.1%",
+   "stated": [
+    {
+     "doc": "rb-notify-blocked",
+     "section": "Fix",
+     "start": 313,
+     "end": 317
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.config.look": {
+   "value": "15 minutes",
+   "stated": [
+    {
+     "doc": "rb-config-bad",
+     "section": "Fix",
+     "start": 336,
+     "end": 346
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.config.quorum": {
+   "value": "three of five",
+   "stated": [
+    {
+     "doc": "rb-config-split",
+     "section": "Fix",
+     "start": 317,
+     "end": 330
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.media.job": {
+   "value": "45 seconds",
+   "stated": [
+    {
+     "doc": "rb-media-queue",
+     "section": "Fix",
+     "start": 292,
+     "end": 302
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.media.pixels": {
+   "value": "80 megapixels",
+   "stated": [
+    {
+     "doc": "rb-media-memory",
+     "section": "Fix",
+     "start": 362,
+     "end": 375
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.sched.leader": {
+   "value": "25 seconds",
+   "stated": [
+    {
+     "doc": "rb-sched-missed",
+     "section": "Fix",
+     "start": 302,
+     "end": 312
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.sched.lease": {
+   "value": "ten minutes",
+   "stated": [
+    {
+     "doc": "rb-sched-overlap",
+     "section": "Fix",
+     "start": 366,
+     "end": 377
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.audit.buffer": {
+   "value": "four days",
+   "stated": [
+    {
+     "doc": "rb-audit-gap",
+     "section": "Fix",
+     "start": 374,
+     "end": 383
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.audit.hot": {
+   "value": "60 days",
+   "stated": [
+    {
+     "doc": "rb-audit-slow",
+     "section": "Fix",
+     "start": 282,
+     "end": 289
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.edge.clock": {
+   "value": "two minutes",
+   "stated": [
+    {
+     "doc": "rb-edge-conflict",
+     "section": "Fix",
+     "start": 355,
+     "end": 366
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "rb.edge.admit": {
+   "value": "400 devices a second",
+   "stated": [
+    {
+     "doc": "rb-edge-storm",
+     "section": "Fix",
+     "start": 328,
+     "end": 348
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.owner": {
+   "value": "Security team",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Ownership",
+     "start": 200,
+     "end": 213
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.tier": {
+   "value": "Tier 1",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Ownership",
+     "start": 238,
+     "end": 244
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Where it runs",
+     "start": 331,
+     "end": 335
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.standby": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Where it runs",
+     "start": 353,
+     "end": 358
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.latency": {
+   "value": "80 ms",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Targets",
+     "start": 447,
+     "end": 452
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.auth-gate.dep": {
+   "value": "config-store",
+   "stated": [
+    {
+     "doc": "svc-auth-gate",
+     "section": "Depends on",
+     "start": 473,
+     "end": 485
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.owner": {
+   "value": "Finance team",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Ownership",
+     "start": 167,
+     "end": 179
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.tier": {
+   "value": "Tier 1",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Ownership",
+     "start": 201,
+     "end": 207
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.region": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Where it runs",
+     "start": 294,
+     "end": 299
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.standby": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Where it runs",
+     "start": 317,
+     "end": 321
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.latency": {
+   "value": "200 ms",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Targets",
+     "start": 406,
+     "end": 412
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.ledger.dep": {
+   "value": "audit-log",
+   "stated": [
+    {
+     "doc": "svc-ledger",
+     "section": "Depends on",
+     "start": 433,
+     "end": 442
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.owner": {
+   "value": "Research team",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Ownership",
+     "start": 167,
+     "end": 180
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.tier": {
+   "value": "Tier 2",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Ownership",
+     "start": 208,
+     "end": 214
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Where it runs",
+     "start": 301,
+     "end": 305
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.standby": {
+   "value": "none",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Where it runs",
+     "start": 323,
+     "end": 327
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.latency": {
+   "value": "900 ms",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Targets",
+     "start": 414,
+     "end": 420
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.embed-worker.dep": {
+   "value": "tide-ingest",
+   "stated": [
+    {
+     "doc": "svc-embed-worker",
+     "section": "Depends on",
+     "start": 441,
+     "end": 452
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.owner": {
+   "value": "Research team",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Ownership",
+     "start": 204,
+     "end": 217
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.tier": {
+   "value": "Tier 1",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Ownership",
+     "start": 249,
+     "end": 255
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Where it runs",
+     "start": 342,
+     "end": 346
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.standby": {
+   "value": "Nagoya",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Where it runs",
+     "start": 364,
+     "end": 370
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.latency": {
+   "value": "50 ms",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Targets",
+     "start": 451,
+     "end": 456
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.inference-router.dep": {
+   "value": "auth-gate",
+   "stated": [
+    {
+     "doc": "svc-inference-router",
+     "section": "Depends on",
+     "start": 477,
+     "end": 486
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.owner": {
+   "value": "Data team",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Ownership",
+     "start": 181,
+     "end": 190
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.tier": {
+   "value": "Tier 2",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Ownership",
+     "start": 217,
+     "end": 223
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.region": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Where it runs",
+     "start": 310,
+     "end": 315
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.standby": {
+   "value": "none",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Where it runs",
+     "start": 333,
+     "end": 337
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.latency": {
+   "value": "500 ms",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Targets",
+     "start": 415,
+     "end": 421
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.tide-ingest.dep": {
+   "value": "auth-gate",
+   "stated": [
+    {
+     "doc": "svc-tide-ingest",
+     "section": "Depends on",
+     "start": 442,
+     "end": 451
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.owner": {
+   "value": "Data team",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Ownership",
+     "start": 166,
+     "end": 175
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.tier": {
+   "value": "Tier 2",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Ownership",
+     "start": 203,
+     "end": 209
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Where it runs",
+     "start": 296,
+     "end": 300
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.standby": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Where it runs",
+     "start": 318,
+     "end": 323
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.latency": {
+   "value": "120 ms",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Targets",
+     "start": 412,
+     "end": 418
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.search-index.dep": {
+   "value": "embed-worker",
+   "stated": [
+    {
+     "doc": "svc-search-index",
+     "section": "Depends on",
+     "start": 439,
+     "end": 451
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.owner": {
+   "value": "Platform team",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Ownership",
+     "start": 186,
+     "end": 199
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.tier": {
+   "value": "Tier 3",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Ownership",
+     "start": 227,
+     "end": 233
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.region": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Where it runs",
+     "start": 320,
+     "end": 325
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.standby": {
+   "value": "none",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Where it runs",
+     "start": 343,
+     "end": 347
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.latency": {
+   "value": "2 seconds",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Targets",
+     "start": 426,
+     "end": 435
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.notify-relay.dep": {
+   "value": "config-store",
+   "stated": [
+    {
+     "doc": "svc-notify-relay",
+     "section": "Depends on",
+     "start": 456,
+     "end": 468
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.owner": {
+   "value": "Platform team",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Ownership",
+     "start": 181,
+     "end": 194
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.tier": {
+   "value": "Tier 1",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Ownership",
+     "start": 222,
+     "end": 228
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Where it runs",
+     "start": 315,
+     "end": 319
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.standby": {
+   "value": "Porto and Nagoya",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Where it runs",
+     "start": 337,
+     "end": 353
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.latency": {
+   "value": "20 ms",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Targets",
+     "start": 441,
+     "end": 446
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.config-store.dep": {
+   "value": "nothing",
+   "stated": [
+    {
+     "doc": "svc-config-store",
+     "section": "Depends on",
+     "start": 500,
+     "end": 507
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.owner": {
+   "value": "Product team",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Ownership",
+     "start": 174,
+     "end": 186
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.tier": {
+   "value": "Tier 3",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Ownership",
+     "start": 215,
+     "end": 221
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.region": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Where it runs",
+     "start": 308,
+     "end": 313
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.standby": {
+   "value": "none",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Where it runs",
+     "start": 331,
+     "end": 335
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.latency": {
+   "value": "3 seconds",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Targets",
+     "start": 413,
+     "end": 422
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.media-resizer.dep": {
+   "value": "tide-ingest",
+   "stated": [
+    {
+     "doc": "svc-media-resizer",
+     "section": "Depends on",
+     "start": 443,
+     "end": 454
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.owner": {
+   "value": "Platform team",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Ownership",
+     "start": 189,
+     "end": 202
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.tier": {
+   "value": "Tier 2",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Ownership",
+     "start": 231,
+     "end": 237
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.region": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Where it runs",
+     "start": 324,
+     "end": 328
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.standby": {
+   "value": "Nagoya",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Where it runs",
+     "start": 346,
+     "end": 352
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.latency": {
+   "value": "1 second",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Targets",
+     "start": 437,
+     "end": 445
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.job-scheduler.dep": {
+   "value": "config-store",
+   "stated": [
+    {
+     "doc": "svc-job-scheduler",
+     "section": "Depends on",
+     "start": 466,
+     "end": 478
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.owner": {
+   "value": "Security team",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Ownership",
+     "start": 189,
+     "end": 202
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.tier": {
+   "value": "Tier 1",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Ownership",
+     "start": 227,
+     "end": 233
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.region": {
+   "value": "Porto",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Where it runs",
+     "start": 320,
+     "end": 325
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.standby": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Where it runs",
+     "start": 343,
+     "end": 347
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.latency": {
+   "value": "300 ms",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Targets",
+     "start": 430,
+     "end": 436
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.audit-log.dep": {
+   "value": "auth-gate",
+   "stated": [
+    {
+     "doc": "svc-audit-log",
+     "section": "Depends on",
+     "start": 457,
+     "end": 466
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.owner": {
+   "value": "Product team",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Ownership",
+     "start": 190,
+     "end": 202
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.tier": {
+   "value": "Tier 2",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Ownership",
+     "start": 227,
+     "end": 233
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.region": {
+   "value": "Nagoya",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Where it runs",
+     "start": 320,
+     "end": 326
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.standby": {
+   "value": "Oslo",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Where it runs",
+     "start": 344,
+     "end": 348
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.latency": {
+   "value": "700 ms",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Targets",
+     "start": 430,
+     "end": 436
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "svc.edge-sync.dep": {
+   "value": "auth-gate",
+   "stated": [
+    {
+     "doc": "svc-edge-sync",
+     "section": "Depends on",
+     "start": 457,
+     "end": 466
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.glowpad.starter.price": {
+   "value": "20 credits",
+   "stated": [
+    {
+     "doc": "plan-glowpad",
+     "section": "Plans",
+     "start": 217,
+     "end": 227
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.glowpad.starter.limit": {
+   "value": "3 devices",
+   "stated": [
+    {
+     "doc": "plan-glowpad",
+     "section": "Plans",
+     "start": 230,
+     "end": 239
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.glowpad.team.price": {
+   "value": "95 credits",
+   "stated": [
+    {
+     "doc": "plan-glowpad",
+     "section": "Plans",
+     "start": 251,
+     "end": 261
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.glowpad.team.limit": {
+   "value": "25 devices",
+   "stated": [
+    {
+     "doc": "plan-glowpad",
+     "section": "Plans",
+     "start": 264,
+     "end": 274
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.glowpad.ent.price": {
+   "value": "480 credits",
+   "stated": [
+    {
+     "doc": "plan-glowpad",
+     "section": "Plans",
+     "start": 292,
+     "end": 303
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.tidepool.starter.price": {
+   "value": "15 credits",
+   "stated": [
+    {
+     "doc": "plan-tidepool",
+     "section": "Plans",
+     "start": 218,
+     "end": 228
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-tidepool-v1",
+     "section": "Plans",
+     "start": 218,
+     "end": 228,
+     "value": "15 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.tidepool.starter.limit": {
+   "value": "200 GB stored",
+   "stated": [
+    {
+     "doc": "plan-tidepool",
+     "section": "Plans",
+     "start": 231,
+     "end": 244
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-tidepool-v1",
+     "section": "Plans",
+     "start": 231,
+     "end": 244,
+     "value": "100 GB stored"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.tidepool.team.price": {
+   "value": "120 credits",
+   "stated": [
+    {
+     "doc": "plan-tidepool",
+     "section": "Plans",
+     "start": 256,
+     "end": 267
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-tidepool-v1",
+     "section": "Plans",
+     "start": 256,
+     "end": 267,
+     "value": "120 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.tidepool.team.limit": {
+   "value": "5,000 GB stored",
+   "stated": [
+    {
+     "doc": "plan-tidepool",
+     "section": "Plans",
+     "start": 270,
+     "end": 285
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-tidepool-v1",
+     "section": "Plans",
+     "start": 270,
+     "end": 285,
+     "value": "2,000 GB stored"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.tidepool.ent.price": {
+   "value": "700 credits",
+   "stated": [
+    {
+     "doc": "plan-tidepool",
+     "section": "Plans",
+     "start": 303,
+     "end": 314
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-tidepool-v1",
+     "section": "Plans",
+     "start": 303,
+     "end": 314,
+     "value": "700 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.emberline.starter.price": {
+   "value": "30 credits",
+   "stated": [
+    {
+     "doc": "plan-emberline",
+     "section": "Plans",
+     "start": 219,
+     "end": 229
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-emberline-v1",
+     "section": "Plans",
+     "start": 219,
+     "end": 229,
+     "value": "30 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.emberline.starter.limit": {
+   "value": "60 requests a minute",
+   "stated": [
+    {
+     "doc": "plan-emberline",
+     "section": "Plans",
+     "start": 232,
+     "end": 252
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-emberline-v1",
+     "section": "Plans",
+     "start": 232,
+     "end": 252,
+     "value": "40 requests a minute"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.emberline.team.price": {
+   "value": "240 credits",
+   "stated": [
+    {
+     "doc": "plan-emberline",
+     "section": "Plans",
+     "start": 264,
+     "end": 275
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-emberline-v1",
+     "section": "Plans",
+     "start": 264,
+     "end": 275,
+     "value": "240 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.emberline.team.limit": {
+   "value": "900 requests a minute",
+   "stated": [
+    {
+     "doc": "plan-emberline",
+     "section": "Plans",
+     "start": 278,
+     "end": 299
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-emberline-v1",
+     "section": "Plans",
+     "start": 278,
+     "end": 299,
+     "value": "600 requests a minute"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.emberline.ent.price": {
+   "value": "1500 credits",
+   "stated": [
+    {
+     "doc": "plan-emberline",
+     "section": "Plans",
+     "start": 317,
+     "end": 329
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-emberline-v1",
+     "section": "Plans",
+     "start": 317,
+     "end": 329,
+     "value": "1500 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.quillcast.starter.price": {
+   "value": "12 credits",
+   "stated": [
+    {
+     "doc": "plan-quillcast",
+     "section": "Plans",
+     "start": 219,
+     "end": 229
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.quillcast.starter.limit": {
+   "value": "10 live prompts",
+   "stated": [
+    {
+     "doc": "plan-quillcast",
+     "section": "Plans",
+     "start": 232,
+     "end": 247
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.quillcast.team.price": {
+   "value": "80 credits",
+   "stated": [
+    {
+     "doc": "plan-quillcast",
+     "section": "Plans",
+     "start": 259,
+     "end": 269
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.quillcast.team.limit": {
+   "value": "150 live prompts",
+   "stated": [
+    {
+     "doc": "plan-quillcast",
+     "section": "Plans",
+     "start": 272,
+     "end": 288
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.quillcast.ent.price": {
+   "value": "390 credits",
+   "stated": [
+    {
+     "doc": "plan-quillcast",
+     "section": "Plans",
+     "start": 306,
+     "end": 317
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.lanternwatch.starter.price": {
+   "value": "18 credits",
+   "stated": [
+    {
+     "doc": "plan-lanternwatch",
+     "section": "Plans",
+     "start": 222,
+     "end": 232
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-lanternwatch-v1",
+     "section": "Plans",
+     "start": 222,
+     "end": 232,
+     "value": "18 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.lanternwatch.starter.limit": {
+   "value": "2 watched models",
+   "stated": [
+    {
+     "doc": "plan-lanternwatch",
+     "section": "Plans",
+     "start": 235,
+     "end": 251
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-lanternwatch-v1",
+     "section": "Plans",
+     "start": 235,
+     "end": 251,
+     "value": "1 watched models"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.lanternwatch.team.price": {
+   "value": "110 credits",
+   "stated": [
+    {
+     "doc": "plan-lanternwatch",
+     "section": "Plans",
+     "start": 263,
+     "end": 274
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-lanternwatch-v1",
+     "section": "Plans",
+     "start": 263,
+     "end": 274,
+     "value": "110 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.lanternwatch.team.limit": {
+   "value": "30 watched models",
+   "stated": [
+    {
+     "doc": "plan-lanternwatch",
+     "section": "Plans",
+     "start": 277,
+     "end": 294
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-lanternwatch-v1",
+     "section": "Plans",
+     "start": 277,
+     "end": 294,
+     "value": "20 watched models"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.lanternwatch.ent.price": {
+   "value": "620 credits",
+   "stated": [
+    {
+     "doc": "plan-lanternwatch",
+     "section": "Plans",
+     "start": 312,
+     "end": 323
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-lanternwatch-v1",
+     "section": "Plans",
+     "start": 312,
+     "end": 323,
+     "value": "620 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.mossgraph.starter.price": {
+   "value": "25 credits",
+   "stated": [
+    {
+     "doc": "plan-mossgraph",
+     "section": "Plans",
+     "start": 219,
+     "end": 229
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-mossgraph-v1",
+     "section": "Plans",
+     "start": 219,
+     "end": 229,
+     "value": "25 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.mossgraph.starter.limit": {
+   "value": "10,000 documents",
+   "stated": [
+    {
+     "doc": "plan-mossgraph",
+     "section": "Plans",
+     "start": 232,
+     "end": 248
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-mossgraph-v1",
+     "section": "Plans",
+     "start": 232,
+     "end": 247,
+     "value": "5,000 documents"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.mossgraph.team.price": {
+   "value": "180 credits",
+   "stated": [
+    {
+     "doc": "plan-mossgraph",
+     "section": "Plans",
+     "start": 260,
+     "end": 271
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-mossgraph-v1",
+     "section": "Plans",
+     "start": 259,
+     "end": 270,
+     "value": "180 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.mossgraph.team.limit": {
+   "value": "400,000 documents",
+   "stated": [
+    {
+     "doc": "plan-mossgraph",
+     "section": "Plans",
+     "start": 274,
+     "end": 291
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-mossgraph-v1",
+     "section": "Plans",
+     "start": 273,
+     "end": 290,
+     "value": "250,000 documents"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.mossgraph.ent.price": {
+   "value": "990 credits",
+   "stated": [
+    {
+     "doc": "plan-mossgraph",
+     "section": "Plans",
+     "start": 309,
+     "end": 320
+    }
+   ],
+   "outdated": [
+    {
+     "doc": "plan-mossgraph-v1",
+     "section": "Plans",
+     "start": 308,
+     "end": 319,
+     "value": "990 credits"
+    }
+   ],
+   "conflicting": []
+  },
+  "plan.fernloom.starter.price": {
+   "value": "16 credits",
+   "stated": [
+    {
+     "doc": "plan-fernloom",
+     "section": "Plans",
+     "start": 218,
+     "end": 228
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.fernloom.starter.limit": {
+   "value": "5 raters",
+   "stated": [
+    {
+     "doc": "plan-fernloom",
+     "section": "Plans",
+     "start": 231,
+     "end": 239
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.fernloom.team.price": {
+   "value": "105 credits",
+   "stated": [
+    {
+     "doc": "plan-fernloom",
+     "section": "Plans",
+     "start": 251,
+     "end": 262
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.fernloom.team.limit": {
+   "value": "60 raters",
+   "stated": [
+    {
+     "doc": "plan-fernloom",
+     "section": "Plans",
+     "start": 265,
+     "end": 274
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.fernloom.ent.price": {
+   "value": "560 credits",
+   "stated": [
+    {
+     "doc": "plan-fernloom",
+     "section": "Plans",
+     "start": 292,
+     "end": 303
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.copperkite.starter.price": {
+   "value": "22 credits",
+   "stated": [
+    {
+     "doc": "plan-copperkite",
+     "section": "Plans",
+     "start": 220,
+     "end": 230
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.copperkite.starter.limit": {
+   "value": "20 packing runs a month",
+   "stated": [
+    {
+     "doc": "plan-copperkite",
+     "section": "Plans",
+     "start": 233,
+     "end": 256
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.copperkite.team.price": {
+   "value": "140 credits",
+   "stated": [
+    {
+     "doc": "plan-copperkite",
+     "section": "Plans",
+     "start": 268,
+     "end": 279
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.copperkite.team.limit": {
+   "value": "350 packing runs a month",
+   "stated": [
+    {
+     "doc": "plan-copperkite",
+     "section": "Plans",
+     "start": 282,
+     "end": 306
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "plan.copperkite.ent.price": {
+   "value": "760 credits",
+   "stated": [
+    {
+     "doc": "plan-copperkite",
+     "section": "Plans",
+     "start": 324,
+     "end": 335
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.floor": {
+   "value": "fourth floor",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "",
+     "start": 164,
+     "end": 176
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.hours": {
+   "value": "07:00 to 20:00",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Opening hours",
+     "start": 213,
+     "end": 227
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.wifi": {
+   "value": "lumen-fjord",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Wifi and rooms",
+     "start": 342,
+     "end": 353
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.quiet": {
+   "value": "Birch",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Wifi and rooms",
+     "start": 388,
+     "end": 393
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.lunch": {
+   "value": "11:30",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Wifi and rooms",
+     "start": 435,
+     "end": 440
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.visitors": {
+   "value": "one day",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Visitors",
+     "start": 483,
+     "end": 490
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.oslo.meeting": {
+   "value": "the square by the fountain",
+   "stated": [
+    {
+     "doc": "office-oslo",
+     "section": "Emergencies",
+     "start": 612,
+     "end": 638
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.floor": {
+   "value": "second floor",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "",
+     "start": 161,
+     "end": 173
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.hours": {
+   "value": "08:00 to 21:00",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Opening hours",
+     "start": 210,
+     "end": 224
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.wifi": {
+   "value": "lumen-douro",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Wifi and rooms",
+     "start": 339,
+     "end": 350
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.quiet": {
+   "value": "Cork",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Wifi and rooms",
+     "start": 385,
+     "end": 389
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.lunch": {
+   "value": "13:00",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Wifi and rooms",
+     "start": 431,
+     "end": 436
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.visitors": {
+   "value": "two days",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Visitors",
+     "start": 479,
+     "end": 487
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.porto.meeting": {
+   "value": "the upper car park",
+   "stated": [
+    {
+     "doc": "office-porto",
+     "section": "Emergencies",
+     "start": 609,
+     "end": 627
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.floor": {
+   "value": "ninth floor",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "",
+     "start": 159,
+     "end": 170
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.hours": {
+   "value": "08:30 to 19:30",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Opening hours",
+     "start": 207,
+     "end": 221
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.wifi": {
+   "value": "lumen-crane",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Wifi and rooms",
+     "start": 336,
+     "end": 347
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.quiet": {
+   "value": "Cedar",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Wifi and rooms",
+     "start": 382,
+     "end": 387
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.lunch": {
+   "value": "12:00",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Wifi and rooms",
+     "start": 429,
+     "end": 434
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.visitors": {
+   "value": "three days",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Visitors",
+     "start": 477,
+     "end": 487
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.nagoya.meeting": {
+   "value": "the east garden gate",
+   "stated": [
+    {
+     "doc": "office-nagoya",
+     "section": "Emergencies",
+     "start": 609,
+     "end": 629
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.floor": {
+   "value": "first floor",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "",
+     "start": 164,
+     "end": 175
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.hours": {
+   "value": "07:30 to 19:00",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Opening hours",
+     "start": 212,
+     "end": 226
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.wifi": {
+   "value": "lumen-canal",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Wifi and rooms",
+     "start": 341,
+     "end": 352
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.quiet": {
+   "value": "Heather",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Wifi and rooms",
+     "start": 387,
+     "end": 394
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.lunch": {
+   "value": "12:30",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Wifi and rooms",
+     "start": 436,
+     "end": 441
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.visitors": {
+   "value": "one day",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Visitors",
+     "start": 484,
+     "end": 491
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.leeds.meeting": {
+   "value": "the towpath by the bridge",
+   "stated": [
+    {
+     "doc": "office-leeds",
+     "section": "Emergencies",
+     "start": 613,
+     "end": 638
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.floor": {
+   "value": "third floor",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "",
+     "start": 165,
+     "end": 176
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.hours": {
+   "value": "09:00 to 20:30",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Opening hours",
+     "start": 213,
+     "end": 227
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.wifi": {
+   "value": "lumen-plata",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Wifi and rooms",
+     "start": 342,
+     "end": 353
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.quiet": {
+   "value": "Ceibo",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Wifi and rooms",
+     "start": 388,
+     "end": 393
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.lunch": {
+   "value": "13:30",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Wifi and rooms",
+     "start": 435,
+     "end": 440
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.visitors": {
+   "value": "two days",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Visitors",
+     "start": 483,
+     "end": 491
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.montevideo.meeting": {
+   "value": "the corner of the plaza",
+   "stated": [
+    {
+     "doc": "office-montevideo",
+     "section": "Emergencies",
+     "start": 613,
+     "end": 636
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.floor": {
+   "value": "fifth floor",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "",
+     "start": 159,
+     "end": 170
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.hours": {
+   "value": "07:00 to 18:30",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Opening hours",
+     "start": 207,
+     "end": 221
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.wifi": {
+   "value": "lumen-kente",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Wifi and rooms",
+     "start": 336,
+     "end": 347
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.quiet": {
+   "value": "Shea",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Wifi and rooms",
+     "start": 382,
+     "end": 386
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.lunch": {
+   "value": "12:15",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Wifi and rooms",
+     "start": 428,
+     "end": 433
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.visitors": {
+   "value": "four days",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Visitors",
+     "start": 476,
+     "end": 485
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  },
+  "office.accra.meeting": {
+   "value": "the lawn behind the library",
+   "stated": [
+    {
+     "doc": "office-accra",
+     "section": "Emergencies",
+     "start": 607,
+     "end": 634
+    }
+   ],
+   "outdated": [],
+   "conflicting": []
+  }
+ },
+ "families": {
+  "service": [
+   "svc-auth-gate",
+   "svc-ledger",
+   "svc-embed-worker",
+   "svc-inference-router",
+   "svc-tide-ingest",
+   "svc-search-index",
+   "svc-notify-relay",
+   "svc-config-store",
+   "svc-media-resizer",
+   "svc-job-scheduler",
+   "svc-audit-log",
+   "svc-edge-sync"
+  ],
+  "plans": [
+   "plan-glowpad",
+   "plan-tidepool",
+   "plan-emberline",
+   "plan-quillcast",
+   "plan-lanternwatch",
+   "plan-mossgraph",
+   "plan-fernloom",
+   "plan-copperkite"
+  ],
+  "office": [
+   "office-oslo",
+   "office-porto",
+   "office-nagoya",
+   "office-leeds",
+   "office-montevideo",
+   "office-accra"
+  ]
+ }
+}

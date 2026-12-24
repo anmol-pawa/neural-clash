@@ -1562,3 +1562,20 @@ Append a dated entry after every run: what changed, how it was verified (command
   - nameplate text on the battle canvas is blurry and touches the top border;
   - Prompt Plaza's map and trainers are still not placed in the playable overworld.
 - Next: F2 (Lumen Labs Handbook corpus and golden set). It needs splitting first.
+
+## 2026-12-24: F2a Lumen Labs Handbook corpus
+
+- Split F2 into F2a (the corpus) and F2b (the golden set).
+- 142 original documents for a fictional company in `content/datasets/handbook.json` (policies, FAQs, guides, notes, product specs, plan tables, runbooks, service cards, office guides). Planted difficulties for the Retrieval Reef:
+  - 18 superseded versions sit beside their successors, and only the metadata says they were replaced;
+  - 7 current FAQs or notes contradict a policy (stale, or a proposal). Two are newer than that policy, so neither "newest wins" nor "oldest wins" is a correct rule;
+  - 3 families of near-duplicates: 12 service cards, 8 plan tables, 6 office guides.
+- Facts are marked where they are stated in the sources (`scripts/data/handbook/`). `scripts/data/gen-handbook.mjs` turns the marks into the answer key `handbook-labels.json`: 343 facts, 47 of them changed between versions, each with the exact character range of every current, outdated and conflicting statement. It rejects a fact with two current values.
+- `lib/datasets/handbook.ts` reads the documents and splits them into sections. The answer key is in a separate module, `handbookLabels.ts`, so a retrieval pipeline does not import it by accident.
+- `tests/handbook.test.ts` (9 tests) checks that the files are fresh, every label points at its exact text, versions and conflicts are real, and families are more alike than any other pair of current documents.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. This box is the groundwork for the RAG region, so the order was kept.
+- Verification: lint (0 errors), typecheck, test (77 files, 1279 pass), content:verify (all 60 packages ok), build, build:pages (329 files precached). No screenshots: nothing on screen changed, and no page imports the corpus yet.
+- Known gaps:
+  - only marked facts are checked for contradictions; the unmarked prose was written with care but is not machine-checked;
+  - the documents are short (62 to 138 words, median 96), so chunk size will matter less here than in a real knowledge base. F3 should measure this before a lesson makes claims about chunking.
+- Next: F2b (the golden set).

@@ -1,0 +1,1446 @@
+{
+ "name": "Lumen Labs Handbook",
+ "version": 1,
+ "fictional": true,
+ "process": "Original text for a fictional company, written for this game (scripts/data/gen-handbook.mjs). Superseded versions, stale claims and near-duplicate families are planted on purpose. Names, prices (in credits) and figures are invented.",
+ "docs": [
+  {
+   "id": "pol-leave",
+   "title": "Paid leave policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 3,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Paid leave policy\n\nVersion 3, effective 2026-02-01. Owner: People team.\n\nEveryone at Lumen Labs is expected to rest. This policy covers planned time off; sick days are in the Sick leave policy.\n\n## Allowance\n\nFull-time staff receive 28 days of paid leave each calendar year, on top of public holidays. Part-time staff receive the same allowance scaled to their contracted hours.\n\n## Booking\n\nRequest leave in the People portal at least two weeks ahead for breaks longer than three days. Your lead has three working days to answer. A request with no answer after that counts as approved.\n\n## Carry-over\n\nUp to 8 days of unused leave moves into the next year and must be used by the end of June. Anything above that lapses, unless your lead stopped you from taking it.\n"
+  },
+  {
+   "id": "pol-leave-v2",
+   "title": "Paid leave policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2024-03-01",
+   "status": "superseded",
+   "supersededBy": "pol-leave",
+   "body": "# Paid leave policy\n\nVersion 2, effective 2024-03-01. Owner: People team.\n\nEveryone at Lumen Labs is expected to rest. This policy covers planned time off; sick days are in the Sick leave policy.\n\n## Allowance\n\nFull-time staff receive 25 days of paid leave each calendar year, on top of public holidays. Part-time staff receive the same allowance scaled to their contracted hours.\n\n## Booking\n\nRequest leave in the People portal at least two weeks ahead for breaks longer than three days. Your lead has three working days to answer. A request with no answer after that counts as approved.\n\n## Carry-over\n\nUp to 5 days of unused leave moves into the next year and must be used by the end of March. Anything above that lapses, unless your lead stopped you from taking it.\n"
+  },
+  {
+   "id": "pol-sick",
+   "title": "Sick leave policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2025-09-01",
+   "status": "current",
+   "body": "# Sick leave policy\n\nVersion 2, effective 2025-09-01. Owner: People team.\n\nBeing ill does not use up your holiday.\n\n## Reporting\n\nMessage your lead before 10:00 local time on the first day. You do not have to describe the illness.\n\n## Evidence\n\nA medical note is needed only when an absence lasts longer than five working days. Send it to the People team, not to your lead.\n\n## Pay\n\nSick leave is paid in full for up to twelve weeks in any rolling year. After that the People team will talk you through long-term support.\n"
+  },
+  {
+   "id": "pol-parental",
+   "title": "Parental leave policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2026-01-01",
+   "status": "current",
+   "body": "# Parental leave policy\n\nVersion 2, effective 2026-01-01. Owner: People team.\n\nThis policy applies to birth, adoption and surrogacy, and to every parent equally.\n\n## Length\n\nEach parent may take 20 weeks at full pay. The time can be split into at most three blocks within 18 months of the child arriving.\n\n## Telling us\n\nGive the People team ten weeks of notice where you can. Dates can move; we plan around a range.\n\n## Coming back\n\nThe first four weeks after returning may be worked at 60% time on full pay. New parents are taken off the on-call rota for six months unless they ask to stay on it.\n"
+  },
+  {
+   "id": "pol-parental-v1",
+   "title": "Parental leave policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 1,
+   "effective": "2023-06-01",
+   "status": "superseded",
+   "supersededBy": "pol-parental",
+   "body": "# Parental leave policy\n\nVersion 1, effective 2023-06-01. Owner: People team.\n\nThis policy applies to birth, adoption and surrogacy, and to every parent equally.\n\n## Length\n\nEach parent may take 14 weeks at full pay. The time can be split into at most three blocks within 12 months of the child arriving.\n\n## Telling us\n\nGive the People team ten weeks of notice where you can. Dates can move; we plan around a range.\n\n## Coming back\n\nThe first four weeks after returning may be worked at 60% time on full pay. New parents are taken off the on-call rota for six months unless they ask to stay on it.\n"
+  },
+  {
+   "id": "pol-remote",
+   "title": "Remote work policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 4,
+   "effective": "2026-04-01",
+   "status": "current",
+   "body": "# Remote work policy\n\nVersion 4, effective 2026-04-01. Owner: People team.\n\nMost roles can be done from home, from an office, or from a mix of both.\n\n## Where you may work\n\nYou may work from any country where Lumen Labs has a legal entity. Working from another country is limited to 30 days a year and needs approval from the People team before you travel.\n\n## Core hours\n\nTeams overlap between 13:00 and 16:00 UTC. Meetings that need the whole team belong inside that window.\n\n## Home office money\n\nNew remote staff receive 900 credits for a desk, chair and screen, and may claim a refresh every three years.\n\n## Data at home\n\nCustomer data stays on managed laptops. Do not print it, and do not copy it to a personal device.\n"
+  },
+  {
+   "id": "pol-remote-v3",
+   "title": "Remote work policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 3,
+   "effective": "2024-01-15",
+   "status": "superseded",
+   "supersededBy": "pol-remote",
+   "body": "# Remote work policy\n\nVersion 3, effective 2024-01-15. Owner: People team.\n\nMost roles can be done from home, from an office, or from a mix of both.\n\n## Where you may work\n\nYou may work from any country where Lumen Labs has a legal entity. Working from another country is limited to 20 days a year and needs approval from the People team before you travel.\n\n## Core hours\n\nTeams overlap between 13:00 and 16:00 UTC. Meetings that need the whole team belong inside that window.\n\n## Home office money\n\nNew remote staff receive 600 credits for a desk, chair and screen, and may claim a refresh every three years.\n\n## Data at home\n\nCustomer data stays on managed laptops. Do not print it, and do not copy it to a personal device.\n"
+  },
+  {
+   "id": "pol-expenses",
+   "title": "Expenses policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 5,
+   "effective": "2026-03-01",
+   "status": "current",
+   "body": "# Expenses policy\n\nVersion 5, effective 2026-03-01. Owner: Finance team.\n\nSpend company money as carefully as your own, then claim it quickly.\n\n## Limits without prior approval\n\n| Category | Limit |\n| --- | --- |\n| Meals while travelling | 55 credits a day |\n| Team event, per person | 35 credits |\n| Books and courses | 400 credits a year |\n\n## Claiming\n\nSubmit receipts within 45 days of the purchase. Late claims need a note from a director. A receipt is not needed for purchases under 15 credits.\n\n## Payment\n\nApproved claims are paid on the 10th and 25th of the month.\n"
+  },
+  {
+   "id": "pol-expenses-v4",
+   "title": "Expenses policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 4,
+   "effective": "2024-09-01",
+   "status": "superseded",
+   "supersededBy": "pol-expenses",
+   "body": "# Expenses policy\n\nVersion 4, effective 2024-09-01. Owner: Finance team.\n\nSpend company money as carefully as your own, then claim it quickly.\n\n## Limits without prior approval\n\n| Category | Limit |\n| --- | --- |\n| Meals while travelling | 40 credits a day |\n| Team event, per person | 35 credits |\n| Books and courses | 400 credits a year |\n\n## Claiming\n\nSubmit receipts within 60 days of the purchase. Late claims need a note from a director. A receipt is not needed for purchases under 15 credits.\n\n## Payment\n\nApproved claims are paid on the last working day of the month.\n"
+  },
+  {
+   "id": "pol-travel",
+   "title": "Business travel policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 3,
+   "effective": "2025-11-01",
+   "status": "current",
+   "body": "# Business travel policy\n\nVersion 3, effective 2025-11-01. Owner: Finance team.\n\nTravel when being in the room changes the outcome. Otherwise, call.\n\n## Booking\n\nBook through the travel desk at least 21 days before departure. Trains are the default for journeys under five hours.\n\n## Flights and rooms\n\nEconomy is standard. Premium economy is allowed on flights longer than eight hours. Hotel rooms are capped at 180 credits a night.\n\n## Safety\n\nRegister every international trip with the Security team. If you lose a laptop while travelling, follow the Lost or stolen device guide straight away.\n"
+  },
+  {
+   "id": "pol-travel-v2",
+   "title": "Business travel policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2023-10-01",
+   "status": "superseded",
+   "supersededBy": "pol-travel",
+   "body": "# Business travel policy\n\nVersion 2, effective 2023-10-01. Owner: Finance team.\n\nTravel when being in the room changes the outcome. Otherwise, call.\n\n## Booking\n\nBook through the travel desk at least 14 days before departure. Trains are the default for journeys under five hours.\n\n## Flights and rooms\n\nEconomy is standard. Premium economy is allowed on flights longer than ten hours. Hotel rooms are capped at 150 credits a night.\n\n## Safety\n\nRegister every international trip with the Security team. If you lose a laptop while travelling, follow the Lost or stolen device guide straight away.\n"
+  },
+  {
+   "id": "pol-purchasing",
+   "title": "Purchasing policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 3,
+   "effective": "2026-01-15",
+   "status": "current",
+   "body": "# Purchasing policy\n\nVersion 3, effective 2026-01-15. Owner: Finance team.\n\nThis policy covers anything bought from an outside supplier, including software subscriptions.\n\n## Who can approve\n\n| Yearly cost | Approver |\n| --- | --- |\n| Up to 2,000 credits | Team lead |\n| Up to 25,000 credits | Director |\n| Above that | Finance lead and one founder |\n\n## New suppliers\n\nA supplier that will hold customer data needs a vendor review before the contract is signed. The Security team completes a review in ten working days.\n\n## Renewals\n\nFinance emails the owner of each subscription 60 days before it renews. If nobody answers, the subscription is cancelled.\n"
+  },
+  {
+   "id": "pol-purchasing-v2",
+   "title": "Purchasing policy",
+   "kind": "policy",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2024-02-01",
+   "status": "superseded",
+   "supersededBy": "pol-purchasing",
+   "body": "# Purchasing policy\n\nVersion 2, effective 2024-02-01. Owner: Finance team.\n\nThis policy covers anything bought from an outside supplier, including software subscriptions.\n\n## Who can approve\n\n| Yearly cost | Approver |\n| --- | --- |\n| Up to 2,000 credits | Team lead |\n| Up to 15,000 credits | Director |\n| Above that | Finance lead and one founder |\n\n## New suppliers\n\nA supplier that will hold customer data needs a vendor review before the contract is signed. The Security team completes a review in ten working days.\n\n## Renewals\n\nFinance emails the owner of each subscription 30 days before it renews. If nobody answers, the subscription is cancelled.\n"
+  },
+  {
+   "id": "pol-access",
+   "title": "Access control policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 4,
+   "effective": "2026-05-01",
+   "status": "current",
+   "body": "# Access control policy\n\nVersion 4, effective 2026-05-01. Owner: Security team.\n\nPeople get the access they need for their work, for as long as they need it, and no more.\n\n## Sign-in\n\nEvery account uses single sign-on with a hardware security key. Text-message codes are not accepted.\n\n## Production access\n\nProduction access is granted per service and expires after 8 hours. Request it in the access tool with a ticket number. Service owners approve requests; nobody approves their own.\n\n## Reviews\n\nService owners review their access lists every 90 days. Access that nobody confirms is removed.\n\n## Leavers\n\nAll access is removed within one hour of a person's last working day ending.\n"
+  },
+  {
+   "id": "pol-access-v3",
+   "title": "Access control policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 3,
+   "effective": "2024-06-01",
+   "status": "superseded",
+   "supersededBy": "pol-access",
+   "body": "# Access control policy\n\nVersion 3, effective 2024-06-01. Owner: Security team.\n\nPeople get the access they need for their work, for as long as they need it, and no more.\n\n## Sign-in\n\nEvery account uses single sign-on with a code from an authenticator app. Text-message codes are not accepted.\n\n## Production access\n\nProduction access is granted per service and expires after 24 hours. Request it in the access tool with a ticket number. Service owners approve requests; nobody approves their own.\n\n## Reviews\n\nService owners review their access lists every 180 days. Access that nobody confirms is removed.\n\n## Leavers\n\nAll access is removed within one hour of a person's last working day ending.\n"
+  },
+  {
+   "id": "pol-secrets",
+   "title": "Secrets and keys policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-02-15",
+   "status": "current",
+   "body": "# Secrets and keys policy\n\nVersion 2, effective 2026-02-15. Owner: Security team.\n\nA secret is anything that grants access: passwords, API keys, tokens and private certificates.\n\n## Storage\n\nKeep secrets in the vault. Never put them in source code, tickets, chat or a prompt.\n\n## Rotation\n\nService keys rotate every 60 days. Customer-facing signing keys rotate every 12 months.\n\n## Leaks\n\nA leaked secret is revoked first and investigated second. The service owner must revoke it within 30 minutes of the report, even if that causes an outage.\n"
+  },
+  {
+   "id": "pol-secrets-v1",
+   "title": "Secrets and keys policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 1,
+   "effective": "2024-08-01",
+   "status": "superseded",
+   "supersededBy": "pol-secrets",
+   "body": "# Secrets and keys policy\n\nVersion 1, effective 2024-08-01. Owner: Security team.\n\nA secret is anything that grants access: passwords, API keys, tokens and private certificates.\n\n## Storage\n\nKeep secrets in the vault. Never put them in source code, tickets, chat or a prompt.\n\n## Rotation\n\nService keys rotate every 180 days. Customer-facing signing keys rotate every 12 months.\n\n## Leaks\n\nA leaked secret is revoked first and investigated second. The service owner must revoke it within 4 hours of the report, even if that causes an outage.\n"
+  },
+  {
+   "id": "pol-dataclass",
+   "title": "Data classification policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 2,
+   "effective": "2025-10-01",
+   "status": "current",
+   "body": "# Data classification policy\n\nVersion 2, effective 2025-10-01. Owner: Security team.\n\nEvery dataset and document has one of four labels.\n\n## Labels\n\n| Label | Meaning | Example |\n| --- | --- | --- |\n| Public | Anyone may read it | Product documentation |\n| Internal | Staff only | This handbook |\n| Confidential | Named teams only | Customer contracts |\n| Restricted | Named people only | Health and payment records |\n\n## Handling\n\nConfidential and Restricted data must be encrypted at rest and in transit. Restricted data may never be used in a prompt, a training set or a demo.\n\n## Unlabelled data\n\nTreat anything without a label as Confidential until its owner decides.\n"
+  },
+  {
+   "id": "pol-retention",
+   "title": "Data retention policy",
+   "kind": "policy",
+   "team": "Legal",
+   "version": 3,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Data retention policy\n\nVersion 3, effective 2026-06-01. Owner: Legal team.\n\nWe keep data for as long as it has a use or a legal reason, and then delete it.\n\n## Schedule\n\n| Data | Kept for |\n| --- | --- |\n| Request logs | 30 days |\n| Audit events | 7 years |\n| Support tickets | 24 months |\n| Deleted customer datasets | 14 days in the recycle area |\n\n## Legal hold\n\nA legal hold pauses deletion for named records. Only the Legal team can place or lift one.\n\n## Backups\n\nBackups expire after 35 days. A deleted record may therefore remain in a backup for that long.\n"
+  },
+  {
+   "id": "pol-retention-v2",
+   "title": "Data retention policy",
+   "kind": "policy",
+   "team": "Legal",
+   "version": 2,
+   "effective": "2024-04-01",
+   "status": "superseded",
+   "supersededBy": "pol-retention",
+   "body": "# Data retention policy\n\nVersion 2, effective 2024-04-01. Owner: Legal team.\n\nWe keep data for as long as it has a use or a legal reason, and then delete it.\n\n## Schedule\n\n| Data | Kept for |\n| --- | --- |\n| Request logs | 90 days |\n| Audit events | 7 years |\n| Support tickets | 36 months |\n| Deleted customer datasets | 30 days in the recycle area |\n\n## Legal hold\n\nA legal hold pauses deletion for named records. Only the Legal team can place or lift one.\n\n## Backups\n\nBackups expire after 35 days. A deleted record may therefore remain in a backup for that long.\n"
+  },
+  {
+   "id": "pol-aiuse",
+   "title": "Responsible AI use policy",
+   "kind": "policy",
+   "team": "Research",
+   "version": 3,
+   "effective": "2026-07-01",
+   "status": "current",
+   "body": "# Responsible AI use policy\n\nVersion 3, effective 2026-07-01. Owner: Research team.\n\nThis policy covers how staff use language models at work, and how we ship them to customers.\n\n## Staff use\n\nUse only assistants on the approved list. Internal data is allowed; Confidential data needs a signed zero-retention agreement.\n\n## Shipping a model feature\n\nA feature that shows generated text to customers needs an evaluation set of at least 200 labelled cases, a named owner and a way to switch it off.\n\n## Human review\n\nA person must approve any model-suggested action that moves money, deletes data or contacts a customer.\n\n## Disclosure\n\nTell customers when they are talking to a model.\n"
+  },
+  {
+   "id": "pol-aiuse-v2",
+   "title": "Responsible AI use policy",
+   "kind": "policy",
+   "team": "Research",
+   "version": 2,
+   "effective": "2025-01-15",
+   "status": "superseded",
+   "supersededBy": "pol-aiuse",
+   "body": "# Responsible AI use policy\n\nVersion 2, effective 2025-01-15. Owner: Research team.\n\nThis policy covers how staff use language models at work, and how we ship them to customers.\n\n## Staff use\n\nUse only assistants on the approved list. Only Public data is allowed.\n\n## Shipping a model feature\n\nA feature that shows generated text to customers needs an evaluation set of at least 50 labelled cases, a named owner and a way to switch it off.\n\n## Human review\n\nA person must approve any model-suggested action that moves money, deletes data or contacts a customer.\n\n## Disclosure\n\nTell customers when they are talking to a model.\n"
+  },
+  {
+   "id": "pol-incident",
+   "title": "Incident management policy",
+   "kind": "policy",
+   "team": "Platform",
+   "version": 4,
+   "effective": "2026-03-15",
+   "status": "current",
+   "body": "# Incident management policy\n\nVersion 4, effective 2026-03-15. Owner: Platform team.\n\nAn incident is any unplanned event that harms customers or puts their data at risk.\n\n## Severity\n\n| Level | Meaning | First public update |\n| --- | --- | --- |\n| SEV1 | Most customers cannot work | 20 minutes |\n| SEV2 | A major feature is broken | 60 minutes |\n| SEV3 | A minor or partial fault | None required |\n\n## Roles\n\nThe first responder is incident commander until they hand over. The commander coordinates and does not debug.\n\n## Afterwards\n\nEvery SEV1 and SEV2 gets a blameless review within five working days. Each action in the review has one owner and a date.\n"
+  },
+  {
+   "id": "pol-incident-v3",
+   "title": "Incident management policy",
+   "kind": "policy",
+   "team": "Platform",
+   "version": 3,
+   "effective": "2024-05-15",
+   "status": "superseded",
+   "supersededBy": "pol-incident",
+   "body": "# Incident management policy\n\nVersion 3, effective 2024-05-15. Owner: Platform team.\n\nAn incident is any unplanned event that harms customers or puts their data at risk.\n\n## Severity\n\n| Level | Meaning | First public update |\n| --- | --- | --- |\n| SEV1 | Most customers cannot work | 45 minutes |\n| SEV2 | A major feature is broken | 2 hours |\n| SEV3 | A minor or partial fault | None required |\n\n## Roles\n\nThe first responder is incident commander until they hand over. The commander coordinates and does not debug.\n\n## Afterwards\n\nEvery SEV1 and SEV2 gets a blameless review within ten working days. Each action in the review has one owner and a date.\n"
+  },
+  {
+   "id": "pol-oncall",
+   "title": "On-call policy",
+   "kind": "policy",
+   "team": "Platform",
+   "version": 3,
+   "effective": "2026-03-15",
+   "status": "current",
+   "body": "# On-call policy\n\nVersion 3, effective 2026-03-15. Owner: Platform team.\n\nEach production service has a rota with a primary and a secondary responder.\n\n## Response times\n\n| Service tier | Acknowledge within | Hours |\n| --- | --- | --- |\n| Tier 1 | 5 minutes | All day, every day |\n| Tier 2 | 15 minutes | All day, every day |\n| Tier 3 | Next working day | Working hours |\n\nA page that nobody acknowledges moves to the secondary, then to the engineering director.\n\n## Pay and rest\n\nA week on call pays 350 credits. If you are paged between midnight and 06:00, take the next morning off.\n\n## Rota rules\n\nNobody is on call more than one week in five. New engineers shadow for two weeks before taking the pager.\n"
+  },
+  {
+   "id": "pol-oncall-v2",
+   "title": "On-call policy",
+   "kind": "policy",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2024-05-15",
+   "status": "superseded",
+   "supersededBy": "pol-oncall",
+   "body": "# On-call policy\n\nVersion 2, effective 2024-05-15. Owner: Platform team.\n\nEach production service has a rota with a primary and a secondary responder.\n\n## Response times\n\n| Service tier | Acknowledge within | Hours |\n| --- | --- | --- |\n| Tier 1 | 10 minutes | All day, every day |\n| Tier 2 | 30 minutes | All day, every day |\n| Tier 3 | Next working day | Working hours |\n\nA page that nobody acknowledges moves to the secondary, then to the engineering director.\n\n## Pay and rest\n\nA week on call pays 250 credits. If you are paged between midnight and 06:00, take the next morning off.\n\n## Rota rules\n\nNobody is on call more than one week in four. New engineers shadow for two weeks before taking the pager.\n"
+  },
+  {
+   "id": "pol-change",
+   "title": "Change and release policy",
+   "kind": "policy",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-04-15",
+   "status": "current",
+   "body": "# Change and release policy\n\nVersion 2, effective 2026-04-15. Owner: Platform team.\n\nSmall, reversible changes reach customers sooner and break less.\n\n## Before release\n\nEvery change needs one reviewer who did not write it and a passing test run. A database migration needs two reviewers, and one of them must be from the Data team.\n\n## Rolling out\n\nTier 1 services release to 5% of traffic for 30 minutes before going further. The rollout tool stops by itself if the error rate doubles.\n\n## Freeze\n\nNo releases from 20 December to 3 January, except for fixes approved by the engineering director.\n"
+  },
+  {
+   "id": "pol-vuln",
+   "title": "Vulnerability response policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 2,
+   "effective": "2025-12-01",
+   "status": "current",
+   "body": "# Vulnerability response policy\n\nVersion 2, effective 2025-12-01. Owner: Security team.\n\nWe fix security weaknesses on a clock that starts when the finding is confirmed.\n\n## Deadlines\n\n| Rating | Fix within |\n| --- | --- |\n| Critical | 48 hours |\n| High | 14 days |\n| Medium | 60 days |\n\n## Outside reports\n\nResearchers can write to the security inbox. We reply within two working days and never threaten anyone who reports in good faith.\n\n## Exceptions\n\nOnly the head of Security can grant more time, and only in writing.\n"
+  },
+  {
+   "id": "pol-vuln-v1",
+   "title": "Vulnerability response policy",
+   "kind": "policy",
+   "team": "Security",
+   "version": 1,
+   "effective": "2024-07-01",
+   "status": "superseded",
+   "supersededBy": "pol-vuln",
+   "body": "# Vulnerability response policy\n\nVersion 1, effective 2024-07-01. Owner: Security team.\n\nWe fix security weaknesses on a clock that starts when the finding is confirmed.\n\n## Deadlines\n\n| Rating | Fix within |\n| --- | --- |\n| Critical | 7 days |\n| High | 30 days |\n| Medium | 90 days |\n\n## Outside reports\n\nResearchers can write to the security inbox. We reply within two working days and never threaten anyone who reports in good faith.\n\n## Exceptions\n\nOnly the head of Security can grant more time, and only in writing.\n"
+  },
+  {
+   "id": "pol-hiring",
+   "title": "Hiring policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2025-08-01",
+   "status": "current",
+   "body": "# Hiring policy\n\nVersion 2, effective 2025-08-01. Owner: People team.\n\nWe hire for evidence of skill, not for polish.\n\n## Panels\n\nAn interview loop has four stages and at least two interviewers who do not work in the hiring team. Interviewers write notes before reading anyone else's.\n\n## Decisions\n\nThe hiring lead decides within three working days of the last interview. Every candidate gets an answer.\n\n## Referrals\n\nStaff who refer a successful candidate receive 1,200 credits once the new colleague has worked here for 90 days.\n"
+  },
+  {
+   "id": "pol-probation",
+   "title": "Probation policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 1,
+   "effective": "2025-08-01",
+   "status": "current",
+   "body": "# Probation policy\n\nVersion 1, effective 2025-08-01. Owner: People team.\n\nProbation is a period of extra support for new colleagues.\n\n## Length\n\nProbation lasts four months. It can be extended once, by up to two months, with written reasons.\n\n## Check-ins\n\nLeads hold a written check-in at weeks 4, 8 and 14. Nothing in the final decision should come as a surprise.\n\n## Notice\n\nDuring probation either side can end the contract with one week of notice.\n"
+  },
+  {
+   "id": "pol-notice",
+   "title": "Leaving Lumen Labs",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2025-08-01",
+   "status": "current",
+   "body": "# Leaving Lumen Labs\n\nVersion 2, effective 2025-08-01. Owner: People team.\n\nPeople move on, and we want to do it well.\n\n## Notice periods\n\nAfter probation the notice period is six weeks. Staff at director level give three months.\n\n## Final pay\n\nUnused paid leave is paid out with the last salary. Leave that was taken but not yet earned is deducted.\n\n## Equipment\n\nReturn your laptop and security key within ten days. Facilities sends a prepaid box to remote staff.\n"
+  },
+  {
+   "id": "pol-learning",
+   "title": "Learning budget policy",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2026-01-01",
+   "status": "current",
+   "body": "# Learning budget policy\n\nVersion 2, effective 2026-01-01. Owner: People team.\n\nLearning is part of the job, not something for evenings.\n\n## Time\n\nEveryone may use two days a month for structured study. Agree the days with your team so that releases and on-call cover still work.\n\n## Conferences\n\nOne conference a year is covered, up to 1,800 credits including travel. Speakers may attend a second one.\n\n## Sharing back\n\nAfter a conference, give a short talk or write a page of notes within a month.\n"
+  },
+  {
+   "id": "pol-opensource",
+   "title": "Open source policy",
+   "kind": "policy",
+   "team": "Legal",
+   "version": 1,
+   "effective": "2025-07-01",
+   "status": "current",
+   "body": "# Open source policy\n\nVersion 1, effective 2025-07-01. Owner: Legal team.\n\nWe use open source every day and give back where we can.\n\n## Using a library\n\nLibraries under permissive licences may be used freely. Copyleft licences need approval from Legal, who answer within five working days.\n\n## Contributing\n\nBug fixes to outside projects need no approval. Releasing a new project needs a sign-off from Legal and Security.\n\n## Personal projects\n\nWhat you build in your own time, on your own equipment and unrelated to our products, is yours.\n"
+  },
+  {
+   "id": "pol-support",
+   "title": "Customer support policy",
+   "kind": "policy",
+   "team": "Support",
+   "version": 3,
+   "effective": "2026-05-15",
+   "status": "current",
+   "body": "# Customer support policy\n\nVersion 3, effective 2026-05-15. Owner: Support team.\n\nSupport is a product feature. Its targets depend on the customer's plan.\n\n## First reply targets\n\n| Plan | Urgent | Normal |\n| --- | --- | --- |\n| Starter | 8 working hours | 2 working days |\n| Team | 2 hours | 1 working day |\n| Enterprise | 30 minutes | 4 hours |\n\n## Refunds\n\nSupport staff may refund up to 500 credits without asking. Larger refunds go to the Finance lead.\n\n## Tone\n\nSay what happened, what we are doing and when the customer will hear from us next.\n"
+  },
+  {
+   "id": "pol-support-v2",
+   "title": "Customer support policy",
+   "kind": "policy",
+   "team": "Support",
+   "version": 2,
+   "effective": "2024-11-01",
+   "status": "superseded",
+   "supersededBy": "pol-support",
+   "body": "# Customer support policy\n\nVersion 2, effective 2024-11-01. Owner: Support team.\n\nSupport is a product feature. Its targets depend on the customer's plan.\n\n## First reply targets\n\n| Plan | Urgent | Normal |\n| --- | --- | --- |\n| Starter | 1 working day | 2 working days |\n| Team | 4 hours | 1 working day |\n| Enterprise | 1 hour | 4 hours |\n\n## Refunds\n\nSupport staff may refund up to 200 credits without asking. Larger refunds go to the Finance lead.\n\n## Tone\n\nSay what happened, what we are doing and when the customer will hear from us next.\n"
+  },
+  {
+   "id": "pol-sla",
+   "title": "Service credits policy",
+   "kind": "policy",
+   "team": "Legal",
+   "version": 2,
+   "effective": "2026-05-15",
+   "status": "current",
+   "body": "# Service credits policy\n\nVersion 2, effective 2026-05-15. Owner: Legal team.\n\nThis policy explains what customers are owed when a product misses its uptime promise.\n\n## Promise\n\nTeam plans are promised 99.5% uptime each month and Enterprise plans 99.9% uptime. Starter plans have no promise.\n\n## Credits\n\nBelow the promise, a customer receives 10% of the monthly fee. Below 99%, they receive 25%.\n\n## Claiming\n\nThe customer must ask within 30 days of the end of the affected month. Planned maintenance announced three days ahead does not count as downtime.\n"
+  },
+  {
+   "id": "pol-conduct",
+   "title": "Code of conduct",
+   "kind": "policy",
+   "team": "People",
+   "version": 2,
+   "effective": "2025-06-01",
+   "status": "current",
+   "body": "# Code of conduct\n\nVersion 2, effective 2025-06-01. Owner: People team.\n\nBe kind, be honest, and leave room for other people.\n\n## Expectations\n\nCriticise work, never people. Assume that someone in every meeting is hearing the topic for the first time.\n\n## Reporting a concern\n\nTalk to the People team or use the anonymous form. Someone will answer within two working days. Retaliation against a person who reports is itself a serious breach.\n\n## Gifts\n\nDecline gifts from suppliers worth more than 50 credits.\n"
+  },
+  {
+   "id": "pol-privacy",
+   "title": "Customer privacy policy (internal)",
+   "kind": "policy",
+   "team": "Legal",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Customer privacy policy (internal)\n\nVersion 2, effective 2026-06-01. Owner: Legal team.\n\nThis is the internal guide to handling privacy requests from customers.\n\n## Requests to see or delete data\n\nLog the request the day it arrives. We answer within 30 days. Confirm the person's identity before sending anything.\n\n## Breach\n\nIf personal data may have been exposed, tell Legal at once. The regulator must be told within 72 hours, so do not wait until you are certain.\n\n## Training data\n\nCustomer data is used to train models only when the customer has opted in in writing.\n"
+  },
+  {
+   "id": "pol-meetings",
+   "title": "Meeting guidelines",
+   "kind": "policy",
+   "team": "People",
+   "version": 1,
+   "effective": "2025-05-01",
+   "status": "current",
+   "body": "# Meeting guidelines\n\nVersion 1, effective 2025-05-01. Owner: People team.\n\nA meeting is the most expensive way to share information, so use it for decisions.\n\n## Before\n\nSend an agenda one day ahead. If there is no agenda, anyone may decline.\n\n## Quiet time\n\nWednesday has no internal meetings. Interviews and incidents are the only exceptions.\n\n## After\n\nPost decisions, owners and dates in the team channel the same day.\n"
+  },
+  {
+   "id": "faq-holiday",
+   "title": "Holiday questions people ask",
+   "kind": "faq",
+   "team": "People",
+   "version": 1,
+   "effective": "2026-02-10",
+   "status": "current",
+   "body": "# Holiday questions people ask\n\nVersion 1, effective 2026-02-10. Owner: People team.\n\n## How much holiday do I get?\n\nYou get 28 days a year if you work full time, plus the public holidays where you live.\n\n## I did not use all my days. Do I lose them?\n\nNot all of them. You can bring 8 days with you into the new year, but use them before the end of June.\n\n## I fell ill on holiday. What now?\n\nReport it as you would any sick day. Those days go back into your holiday balance.\n"
+  },
+  {
+   "id": "faq-newjoiner",
+   "title": "Your first week",
+   "kind": "faq",
+   "team": "People",
+   "version": 2,
+   "effective": "2026-05-20",
+   "status": "current",
+   "body": "# Your first week\n\nVersion 2, effective 2026-05-20. Owner: People team.\n\n## What happens on day one?\n\nYour laptop and security key arrive before you start. A buddy from another team meets you at 09:30 and shows you around.\n\n## When do I get access to production?\n\nNot in the first week. Finish the security course first; it takes about two hours. Access is then granted per service and for a few hours at a time.\n\n## Can I work from the beach?\n\nFrom another country, yes, for up to 20 days a year, once the People team has agreed.\n"
+  },
+  {
+   "id": "faq-expenses",
+   "title": "Getting your money back",
+   "kind": "faq",
+   "team": "Finance",
+   "version": 1,
+   "effective": "2025-02-01",
+   "status": "current",
+   "body": "# Getting your money back\n\nVersion 1, effective 2025-02-01. Owner: Finance team.\n\n## What can I spend on food when I travel?\n\nUp to 40 credits a day. Alcohol is not covered.\n\n## I lost the receipt. Can I still claim?\n\nYes, if it cost less than 15 credits. Otherwise ask the shop for a copy, or have a director sign a note.\n\n## How do I claim for a taxi?\n\nPhotograph the receipt in the expenses app and choose \"Local transport\". Taxis are fine late at night or with heavy equipment.\n"
+  },
+  {
+   "id": "faq-laptop",
+   "title": "Laptop and hardware questions",
+   "kind": "faq",
+   "team": "Facilities",
+   "version": 2,
+   "effective": "2026-01-20",
+   "status": "current",
+   "body": "# Laptop and hardware questions\n\nVersion 2, effective 2026-01-20. Owner: Facilities team.\n\n## When can I get a new laptop?\n\nLaptops are replaced every four years, or earlier if repair costs more than half the price of a new one.\n\n## My laptop is slow. What should I try?\n\nRestart it, install pending updates, and check that the disk is less than 85% full. If it is still slow, open a ticket and Facilities will lend you a spare.\n\n## Can I keep my old laptop?\n\nYes. After the disk is wiped you may buy it for 90 credits.\n"
+  },
+  {
+   "id": "faq-vpn",
+   "title": "Private network questions",
+   "kind": "faq",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-03-05",
+   "status": "current",
+   "body": "# Private network questions\n\nVersion 2, effective 2026-03-05. Owner: Security team.\n\n## Do I need the private network at home?\n\nOnly for the admin tools and the finance system. Everything else sits behind single sign-on.\n\n## It says my session has expired\n\nSessions last 12 hours. Sign in again with your security key.\n\n## It connects and then drops every few minutes\n\nThis is usually caused by hotel or train wifi. Switch the client to port 443 mode in Settings, then reconnect.\n"
+  },
+  {
+   "id": "faq-securitykey",
+   "title": "Security key questions",
+   "kind": "faq",
+   "team": "Security",
+   "version": 1,
+   "effective": "2026-05-05",
+   "status": "current",
+   "body": "# Security key questions\n\nVersion 1, effective 2026-05-05. Owner: Security team.\n\n## Why do we use a key and not codes on a phone?\n\nA fake sign-in page can trick you into typing a code. A hardware security key checks the site's address for you, so there is nothing to hand over.\n\n## I left my key at home\n\nAsk the Security desk for a temporary pass. It works for one day.\n\n## How many keys should I have?\n\nTwo: one that you carry and one that stays in a safe place.\n"
+  },
+  {
+   "id": "faq-billing",
+   "title": "Customer billing questions",
+   "kind": "faq",
+   "team": "Support",
+   "version": 3,
+   "effective": "2026-06-10",
+   "status": "current",
+   "body": "# Customer billing questions\n\nVersion 3, effective 2026-06-10. Owner: Support team.\n\n## When are customers charged?\n\nOn the first day of the month, for the month ahead. Usage above the plan is added to the next invoice.\n\n## A payment failed. Does the customer lose access?\n\nNot immediately. We retry for ten days, then the workspace becomes read-only. Nothing is deleted.\n\n## Can a customer switch plans mid-month?\n\nYes. Upgrades apply at once and are charged pro rata. Downgrades apply from the next billing day.\n"
+  },
+  {
+   "id": "faq-refunds",
+   "title": "Refund questions from support staff",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2025-03-01",
+   "status": "current",
+   "body": "# Refund questions from support staff\n\nVersion 1, effective 2025-03-01. Owner: Support team.\n\n## How much may I refund by myself?\n\nUp to 200 credits. Above that, ask the Finance lead.\n\n## How long does the money take to arrive?\n\nCard refunds take five to seven working days. Bank transfers take three.\n\n## The customer wants a refund for downtime\n\nThat is a service credit, not a refund. Use the Service credits policy, because the amount depends on the measured uptime.\n"
+  },
+  {
+   "id": "faq-models",
+   "title": "Questions about using AI assistants at work",
+   "kind": "faq",
+   "team": "Research",
+   "version": 1,
+   "effective": "2025-02-10",
+   "status": "current",
+   "body": "# Questions about using AI assistants at work\n\nVersion 1, effective 2025-02-10. Owner: Research team.\n\n## What may I paste into an assistant?\n\nOnly Public data is allowed. If in doubt, leave it out.\n\n## The assistant gave me a confident wrong answer\n\nThat happens. A language model produces likely text, not checked facts. Verify anything you plan to act on, and open the cited source before you quote it.\n\n## Can I use one to write code?\n\nYes. You are the author of whatever you commit, so read it, test it and be ready to explain it in review.\n"
+  },
+  {
+   "id": "faq-interviews",
+   "title": "Interviewer questions",
+   "kind": "faq",
+   "team": "People",
+   "version": 1,
+   "effective": "2025-08-15",
+   "status": "current",
+   "body": "# Interviewer questions\n\nVersion 1, effective 2025-08-15. Owner: People team.\n\n## How many stages does a loop have?\n\nIt has four stages: a call, a practical exercise, a design discussion and a team conversation.\n\n## May a candidate use an AI assistant?\n\nIn the practical exercise, yes, and we ask them to share the screen. We score how they check the suggestions. The design discussion is done without one.\n\n## When are my notes due?\n\nWithin 24 hours, before you read the notes of others.\n"
+  },
+  {
+   "id": "faq-oncall",
+   "title": "First time on call",
+   "kind": "faq",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2024-06-01",
+   "status": "current",
+   "body": "# First time on call\n\nVersion 1, effective 2024-06-01. Owner: Platform team.\n\n## How quickly must I respond?\n\nAcknowledge a Tier 1 page within 10 minutes. Acknowledging is not fixing. It tells everyone that a person is looking.\n\n## What if I do not know the system?\n\nOpen the runbook, follow it, and call the secondary early. Nobody has ever been criticised for asking too soon.\n\n## Can I swap a shift?\n\nYes. Agree the swap with a colleague and change the rota yourself. Do it at least a day ahead.\n"
+  },
+  {
+   "id": "faq-datasets",
+   "title": "Dataset questions",
+   "kind": "faq",
+   "team": "Data",
+   "version": 2,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Dataset questions\n\nVersion 2, effective 2026-06-15. Owner: Data team.\n\n## A customer deleted a dataset by mistake. Can we bring it back?\n\nYes, for 14 days. After that it is gone from the recycle area and only Legal can request a backup search.\n\n## How do I find out who owns a dataset?\n\nOpen its page in the catalogue. If the owner has left, the Data team takes over until someone volunteers.\n\n## Can I copy production data into a test system?\n\nNo. Use the synthetic sets, which are rebuilt every Monday.\n"
+  },
+  {
+   "id": "faq-parking",
+   "title": "Bikes, cars and showers",
+   "kind": "faq",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2025-04-01",
+   "status": "current",
+   "body": "# Bikes, cars and showers\n\nVersion 1, effective 2025-04-01. Owner: Facilities team.\n\n## Is there parking?\n\nBike racks are free at every office. Car spaces are kept for visitors and for people who need one for medical reasons.\n\n## Where are the showers?\n\nOn the same floor as the bike racks. Towels are changed twice a week.\n\n## Does Lumen Labs help with a bicycle?\n\nYes. The bike scheme lends up to 1,000 credits, repaid from salary over a year.\n"
+  },
+  {
+   "id": "faq-payroll",
+   "title": "Payroll questions",
+   "kind": "faq",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2026-01-05",
+   "status": "current",
+   "body": "# Payroll questions\n\nVersion 2, effective 2026-01-05. Owner: Finance team.\n\n## When is salary paid?\n\nOn the 27th of each month, or on the working day before if that falls on a weekend.\n\n## I moved house. What do I change?\n\nUpdate your address in the People portal. If you changed country, talk to the People team first, because tax rules may differ.\n\n## My payslip looks wrong\n\nWrite to payroll before the 15th and it can be corrected in the same month.\n"
+  },
+  {
+   "id": "faq-research",
+   "title": "Working with the Research team",
+   "kind": "faq",
+   "team": "Research",
+   "version": 1,
+   "effective": "2026-04-20",
+   "status": "current",
+   "body": "# Working with the Research team\n\nVersion 1, effective 2026-04-20. Owner: Research team.\n\n## How do I ask Research for help?\n\nBring a problem and a number to improve, not a model name. Office hours are on Thursday at 14:00 UTC.\n\n## Which model should my feature use?\n\nStart with the smallest one that passes your evaluation set. Larger models cost more on every request, for as long as the feature lives.\n\n## Can we train our own model?\n\nSometimes. First show that better prompts and retrieval did not solve the problem.\n"
+  },
+  {
+   "id": "faq-press",
+   "title": "Press and social media",
+   "kind": "faq",
+   "team": "Legal",
+   "version": 1,
+   "effective": "2025-10-10",
+   "status": "current",
+   "body": "# Press and social media\n\nVersion 1, effective 2025-10-10. Owner: Legal team.\n\n## A journalist wrote to me\n\nDo not answer on behalf of the company. Forward the message to the press contact, who replies within one working day.\n\n## May I post about my work?\n\nYes, about anything already public. Customer names, unreleased features and incident details stay inside.\n\n## Can I give a talk?\n\nPlease do. Send the slides to Legal one week before the event.\n"
+  },
+  {
+   "id": "eng-review",
+   "title": "Code review guide",
+   "kind": "guide",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-02-20",
+   "status": "current",
+   "body": "# Code review guide\n\nVersion 2, effective 2026-02-20. Owner: Platform team.\n\n## What a reviewer checks\n\nCorrectness first, then tests, then clarity. Style is the formatter's job.\n\n## Size\n\nKeep a change under 400 lines. Past that, reviewers skim and miss faults. Split the refactoring from the behaviour change.\n\n## Speed\n\nGive a first response within four working hours. If you cannot, say so, and the author will ask someone else.\n\n## Disagreement\n\nPrefer the author's choice when both options are sound. If you are stuck after two rounds, talk in person and write the result in the review.\n"
+  },
+  {
+   "id": "eng-testing",
+   "title": "Testing guide",
+   "kind": "guide",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2025-11-20",
+   "status": "current",
+   "body": "# Testing guide\n\nVersion 2, effective 2025-11-20. Owner: Platform team.\n\n## Kinds of test\n\nUnit tests cover logic, contract tests cover the edges between services, and a small set of end-to-end tests covers the paths that earn money.\n\n## Flaky tests\n\nA test that fails without a code change gets an owner the same day. It must be fixed within three working days. Rerunning until it passes hides real races.\n\n## Speed budget\n\nThe unit suite must finish in under six minutes. When it does not, the Platform team looks for the slowest ten tests first.\n"
+  },
+  {
+   "id": "eng-api",
+   "title": "API design guide",
+   "kind": "guide",
+   "team": "Platform",
+   "version": 3,
+   "effective": "2026-01-25",
+   "status": "current",
+   "body": "# API design guide\n\nVersion 3, effective 2026-01-25. Owner: Platform team.\n\n## Names and shapes\n\nUse plural nouns for collections and plain verbs only for actions. Return the same shape for one item and for a list of items.\n\n## Paging\n\nList endpoints use cursors, not page numbers, and return at most 100 items. Cursors stay valid for a day.\n\n## Safe retries\n\nEvery endpoint that creates something accepts an idempotency key. We remember keys for 24 hours.\n\n## Retiring an endpoint\n\nAnnounce it six months ahead, return a warning header, and contact the ten heaviest callers yourself.\n"
+  },
+  {
+   "id": "eng-logging",
+   "title": "Logging and tracing guide",
+   "kind": "guide",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-06-05",
+   "status": "current",
+   "body": "# Logging and tracing guide\n\nVersion 2, effective 2026-06-05. Owner: Platform team.\n\n## What to log\n\nLog one structured line per request with its trace id, caller, duration and result. Never log request bodies, tokens or personal data.\n\n## Sampling\n\nTraces are sampled at 10% of requests. Errors are always kept.\n\n## How long logs live\n\nRequest logs are searchable for 30 days. Copy what you need for an incident review before then.\n\n## Alerts\n\nAlert on what customers feel, such as error rate and slow responses, and not on processor load by itself.\n"
+  },
+  {
+   "id": "eng-postmortem",
+   "title": "How to write an incident review",
+   "kind": "guide",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-03-20",
+   "status": "current",
+   "body": "# How to write an incident review\n\nVersion 2, effective 2026-03-20. Owner: Platform team.\n\n## Purpose\n\nA review explains how the system allowed the failure. It never asks who to blame.\n\n## Contents\n\nWrite a timeline in UTC, the customer impact in numbers, what helped, what slowed us down, and the actions. Have it ready within five working days.\n\n## Good actions\n\nEach action changes a system, not a person's behaviour. \"Be more careful\" is not an action. Limit the list to five actions, so that they get done.\n"
+  },
+  {
+   "id": "eng-migration",
+   "title": "Database migration guide",
+   "kind": "guide",
+   "team": "Data",
+   "version": 2,
+   "effective": "2025-09-15",
+   "status": "current",
+   "body": "# Database migration guide\n\nVersion 2, effective 2025-09-15. Owner: Data team.\n\n## Expand, then contract\n\nAdd the new column, write to both, backfill, read from the new one, and only then drop the old one. Every step can be undone on its own.\n\n## Backfills\n\nBackfill in batches of 5,000 rows and pause when replica lag passes 10 seconds.\n\n## Approval\n\nYou need two reviewers, including one from the Data team. Attach the lock time measured on a copy of production.\n"
+  },
+  {
+   "id": "eng-rag",
+   "title": "Retrieval feature checklist",
+   "kind": "guide",
+   "team": "Research",
+   "version": 1,
+   "effective": "2026-08-01",
+   "status": "current",
+   "body": "# Retrieval feature checklist\n\nVersion 1, effective 2026-08-01. Owner: Research team.\n\n## Before you build\n\nCheck that the answer lives in documents. A question about live numbers, such as today's usage, needs a database query and not a search index.\n\n## Index\n\nStore the version, owner and effective date with every chunk. Remove superseded pages from the index within one hour of a new version going live.\n\n## Measure\n\nMeasure retrieval separately from generation. Ship only when recall at five reaches 0.85 on the labelled questions, and look at each question type by itself.\n\n## Answers\n\nCite the page and section. When nothing relevant is found, the feature must say so.\n"
+  },
+  {
+   "id": "eng-prompts",
+   "title": "Prompt release checklist",
+   "kind": "guide",
+   "team": "Research",
+   "version": 1,
+   "effective": "2026-07-10",
+   "status": "current",
+   "body": "# Prompt release checklist\n\nVersion 1, effective 2026-07-10. Owner: Research team.\n\n## Version it\n\nA prompt is code. Keep it in the repository, give it an owner, and review every change.\n\n## Test it\n\nRun the evaluation set on the old and the new prompt. A launch needs at least 200 labelled cases.\n\n## Watch it\n\nRelease to 10% of users first, and compare thumbs-down rates for three days before going further.\n"
+  },
+  {
+   "id": "eng-cost",
+   "title": "Cloud cost guide",
+   "kind": "guide",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2026-02-05",
+   "status": "current",
+   "body": "# Cloud cost guide\n\nVersion 2, effective 2026-02-05. Owner: Finance team.\n\n## Tags\n\nEvery resource carries a team tag and a service tag. Untagged resources are switched off after seven days.\n\n## Budgets\n\nTeams get a warning at 80% of budget. At 100%, new test environments are blocked. Production is never blocked.\n\n## Easy savings\n\nTurn off test systems at night, delete old snapshots, and check whether a smaller model gives the same evaluation score.\n"
+  },
+  {
+   "id": "eng-device",
+   "title": "Lost or stolen device guide",
+   "kind": "guide",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-02-25",
+   "status": "current",
+   "body": "# Lost or stolen device guide\n\nVersion 2, effective 2026-02-25. Owner: Security team.\n\n## Straight away\n\nCall the Security desk within one hour of noticing, day or night. You will not be in trouble for losing it. You will be in trouble for hiding it.\n\n## What Security does\n\nThey lock and wipe the device from a distance, end every session and revoke your security keys.\n\n## Replacement\n\nFacilities ships a new laptop within two working days. File a police report if it was stolen, because the insurer asks for one.\n"
+  },
+  {
+   "id": "note-allhands-mar",
+   "title": "All-hands notes, March",
+   "kind": "note",
+   "team": "People",
+   "version": 1,
+   "effective": "2026-03-28",
+   "status": "current",
+   "body": "# All-hands notes, March\n\nVersion 1, effective 2026-03-28. Owner: People team.\n\n## Decisions\n\nThe remote work policy changes in April: the limit for working abroad goes up to 30 days a year. The People team will publish the full text.\n\n## Numbers\n\nEmberline served its first full month above target. The support backlog fell by a third after the new help centre opened.\n\n## Questions\n\nSomeone asked about a four-day week. The founders are not planning a trial this year.\n"
+  },
+  {
+   "id": "note-allhands-sep",
+   "title": "All-hands notes, September",
+   "kind": "note",
+   "team": "People",
+   "version": 1,
+   "effective": "2026-09-26",
+   "status": "current",
+   "body": "# All-hands notes, September\n\nVersion 1, effective 2026-09-26. Owner: People team.\n\n## Decisions\n\nThe winter shutdown runs from 24 December to 1 January. It does not use up paid leave. On-call and support cover continue.\n\n## Numbers\n\nTidepool passed one thousand customer workspaces. Two of every five new customers now begin with Mossgraph.\n\n## Questions\n\nThe Oslo office is full on Tuesdays. Facilities will look at the lease next spring.\n"
+  },
+  {
+   "id": "note-security-may",
+   "title": "Security bulletin, May",
+   "kind": "note",
+   "team": "Security",
+   "version": 1,
+   "effective": "2026-05-02",
+   "status": "current",
+   "body": "# Security bulletin, May\n\nVersion 1, effective 2026-05-02. Owner: Security team.\n\n## What changed\n\nSign-in now needs a hardware security key. App codes stopped working on 1 May.\nProduction access now ends after 8 hours and not after a full day.\n\n## What to do\n\nRegister both of your keys. If you run a service, read your access list this week, because unconfirmed entries will be removed.\n\n## Need help\n\nThe Security desk is staffed day and night. It can register a key for you in a few minutes.\n"
+  },
+  {
+   "id": "note-finance-mar",
+   "title": "Finance bulletin, March",
+   "kind": "note",
+   "team": "Finance",
+   "version": 1,
+   "effective": "2026-03-02",
+   "status": "current",
+   "body": "# Finance bulletin, March\n\nVersion 1, effective 2026-03-02. Owner: Finance team.\n\n## What changed\n\nThe meal limit for travel is now 55 credits a day. Claims must arrive within 45 days, which is shorter than before.\n\n## Why\n\nLate claims made the monthly accounts wrong four times last year.\n\n## What stayed the same\n\nPurchases under 15 credits still need no receipt.\n"
+  },
+  {
+   "id": "note-platform-apr",
+   "title": "Platform planning notes, April",
+   "kind": "note",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2026-04-08",
+   "status": "current",
+   "body": "# Platform planning notes, April\n\nVersion 1, effective 2026-04-08. Owner: Platform team.\n\n## Discussed, not decided\n\nWe talked about shortening the canary step to 15 minutes to speed up releases. No decision was made, and the current rule stands until the policy changes.\n\n## Agreed\n\nThe scheduler gets a second region in the third quarter. Mobile alerts move to notify-relay.\n\n## Open\n\nWho owns the old image pipeline once media-resizer replaces it?\n"
+  },
+  {
+   "id": "note-support-draft",
+   "title": "Draft: faster support targets",
+   "kind": "note",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-10-12",
+   "status": "current",
+   "body": "# Draft: faster support targets\n\nVersion 1, effective 2026-10-12. Owner: Support team.\n\n## Status\n\nThis is a proposal for comment. It is not in force.\n\n## Proposal\n\nAnswer urgent Team tickets within 1 hour by adding a weekend shift. Enterprise targets would not change.\n\n## Cost\n\nFour extra people, or about a tenth of the current support budget. Finance has not approved it.\n"
+  },
+  {
+   "id": "prod-glowpad",
+   "title": "Glowpad product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-03-10",
+   "status": "current",
+   "body": "# Glowpad product spec\n\nVersion 2, effective 2026-03-10. Owner: Product team.\n\nGlowpad is a handheld trainer that runs small companion models without a connection.\n\n## Who it is for\n\nField teams who work where there is no signal: rangers, inspectors and ship crews.\n\n## How it works\n\nModels are compressed to 8-bit weights and loaded over a cable or local wifi. The device holds up to six models and swaps between them in under a second. Results wait on the device and are sent by edge-sync when a connection returns.\n\n## Hardware\n\nThe battery lasts 11 hours of steady use. The case survives rain and a drop from 1.5 metres, but not being under water.\n"
+  },
+  {
+   "id": "help-glowpad",
+   "title": "Glowpad help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-03-12",
+   "status": "current",
+   "body": "# Glowpad help\n\nVersion 1, effective 2026-03-12. Owner: Support team.\n\n## The screen stays dark\n\nHold the power button for 12 seconds to force a restart. If nothing happens, charge it for half an hour and try again.\n\n## Results are not arriving in the workspace\n\nOpen Settings, then Sync, and check the queue. The device keeps results for 21 days without a connection. After that the oldest are overwritten.\n\n## A model will not load\n\nThe file is probably not in 8-bit form. Export it again from Copperkite with the \"handheld\" profile.\n"
+  },
+  {
+   "id": "prod-tidepool",
+   "title": "Tidepool product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 3,
+   "effective": "2026-02-12",
+   "status": "current",
+   "body": "# Tidepool product spec\n\nVersion 3, effective 2026-02-12. Owner: Product team.\n\nTidepool stores datasets, keeps every version and shows who changed what.\n\n## Who it is for\n\nData teams who need to answer the question \"which data trained this model?\"\n\n## How it works\n\nFiles are cut into blocks, and a block that has been seen before is stored only once. Each saved version is a list of blocks, so going back is instant. Uploads arrive through tide-ingest. One file may be up to 50 GB.\n\n## Sharing\n\nA dataset can be shared with a person, a team or a link. Links expire after seven days and never work for Restricted data.\n"
+  },
+  {
+   "id": "help-tidepool",
+   "title": "Tidepool help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 2,
+   "effective": "2026-02-20",
+   "status": "current",
+   "body": "# Tidepool help\n\nVersion 2, effective 2026-02-20. Owner: Support team.\n\n## My upload stops halfway\n\nUploads resume from the last complete block. Start the same upload again within 48 hours and it continues.\n\n## Two people edited the same dataset\n\nBoth edits are kept as separate branches. Open Compare, choose which rows win, and save a merged version.\n\n## Storage use did not fall after I deleted a version\n\nBlocks shared with another version are still needed. Space is returned by a clean-up that runs every Sunday.\n"
+  },
+  {
+   "id": "prod-emberline",
+   "title": "Emberline product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 4,
+   "effective": "2026-04-01",
+   "status": "current",
+   "body": "# Emberline product spec\n\nVersion 4, effective 2026-04-01. Owner: Product team.\n\nEmberline serves models over an API, with one address for every model size.\n\n## Who it is for\n\nProduct teams who want an answer from a model without running graphics cards.\n\n## How it works\n\nThe inference-router picks a machine that already holds the model. Requests are batched as they arrive, and tokens stream back as they are made. Requests that repeat the same opening text are cheaper, because that part is cached for 10 minutes.\n\n## Limits\n\nPrompt and answer together may use up to 64,000 tokens. A single request may run for 120 seconds.\n"
+  },
+  {
+   "id": "help-emberline",
+   "title": "Emberline help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 2,
+   "effective": "2026-04-15",
+   "status": "current",
+   "body": "# Emberline help\n\nVersion 2, effective 2026-04-15. Owner: Support team.\n\n## I get error 429\n\nYou are sending requests faster than your plan allows. Wait for the time in the retry header, then try again with growing pauses. The limit counts per minute, not per day.\n\n## The answer stops in the middle of a sentence\n\nThe answer reached its maximum length. Raise the limit in the request; the default is 1,024 tokens.\n\n## The first word takes a long time\n\nLong prompts take longer to read. Put the unchanging part first so that it can be cached, and trim documents you do not need.\n"
+  },
+  {
+   "id": "prod-quillcast",
+   "title": "Quillcast product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-05-06",
+   "status": "current",
+   "body": "# Quillcast product spec\n\nVersion 2, effective 2026-05-06. Owner: Product team.\n\nQuillcast is a workshop for prompts: write them, test them and release them.\n\n## Who it is for\n\nTeams with more prompts than they can keep in their heads.\n\n## How it works\n\nEvery prompt has versions, an owner and an evaluation set. A new version goes live only if it passes. Rolling back takes one click, and the last 50 versions are kept.\n\n## Checks\n\nA test run may use up to 2,000 cases. Results are split by label, so a drop in one group is not hidden by a rise in another.\n"
+  },
+  {
+   "id": "help-quillcast",
+   "title": "Quillcast help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-05-20",
+   "status": "current",
+   "body": "# Quillcast help\n\nVersion 1, effective 2026-05-20. Owner: Support team.\n\n## My new version will not go live\n\nOpen the test report. A version is held back when any labelled group falls by more than two points, even if the average went up.\n\n## A variable shows up as plain text\n\nThe name in the braces does not match the input. Names are case sensitive.\n\n## Someone changed my prompt\n\nOpen History to see who and why. To stop it, turn on owner approval in the prompt's settings.\n"
+  },
+  {
+   "id": "prod-lanternwatch",
+   "title": "Lanternwatch product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 3,
+   "effective": "2026-01-28",
+   "status": "current",
+   "body": "# Lanternwatch product spec\n\nVersion 3, effective 2026-01-28. Owner: Product team.\n\nLanternwatch tells you when a live model starts to behave differently.\n\n## Who it is for\n\nAnyone who has learned about a broken model from an angry customer.\n\n## How it works\n\nIt compares today's inputs and outputs with a reference window of 28 days. When the difference passes a threshold, it raises an alert and shows the examples that moved most.\n\n## What it cannot do\n\nIt sees change, not mistakes. Without labelled outcomes it cannot tell you that accuracy fell. Checks run every 15 minutes.\n"
+  },
+  {
+   "id": "help-lanternwatch",
+   "title": "Lanternwatch help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-02-08",
+   "status": "current",
+   "body": "# Lanternwatch help\n\nVersion 1, effective 2026-02-08. Owner: Support team.\n\n## I get too many alerts\n\nRaise the threshold or group the features. A weekly pattern is often mistaken for drift, so use a reference window that covers full weeks.\n\n## An alert fired but the model is fine\n\nInputs can shift without harm. Mark the alert as expected and the new data joins the reference window after three days.\n\n## The dashboard is empty\n\nThe first comparison needs at least 1,000 predictions. Check that the model is sending its logs.\n"
+  },
+  {
+   "id": "prod-mossgraph",
+   "title": "Mossgraph product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-18",
+   "status": "current",
+   "body": "# Mossgraph product spec\n\nVersion 2, effective 2026-06-18. Owner: Product team.\n\nMossgraph searches documents by words and by meaning, and returns the passages with their sources.\n\n## Who it is for\n\nTeams that build question answering over their own documents.\n\n## How it works\n\nDocuments are split into passages, turned into vectors by embed-worker and stored in search-index. Word search and vector search run side by side and their rankings are merged. A changed document is searchable again within five minutes.\n\n## Filters\n\nEvery passage carries its date, owner and version. A search can use up to ten filters at once, and access rules are applied before ranking.\n"
+  },
+  {
+   "id": "help-mossgraph",
+   "title": "Mossgraph help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-07-02",
+   "status": "current",
+   "body": "# Mossgraph help\n\nVersion 1, effective 2026-07-02. Owner: Support team.\n\n## It finds an old version of a page\n\nAdd a filter on status, or remove the old page. Mossgraph does not guess which version you meant.\n\n## A product code is never found\n\nVectors blur rare codes. Set the word-search weight above 0.5 for searches that contain part numbers or error codes.\n\n## Some passages are missing\n\nScanned pages contain pictures of text. Turn on text recognition for the source, and expect it to take about two seconds a page.\n"
+  },
+  {
+   "id": "prod-fernloom",
+   "title": "Fernloom product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 2,
+   "effective": "2025-12-03",
+   "status": "current",
+   "body": "# Fernloom product spec\n\nVersion 2, effective 2025-12-03. Owner: Product team.\n\nFernloom is where people label data and settle disagreements.\n\n## Who it is for\n\nTeams who need labels they can trust, and proof of that trust.\n\n## How it works\n\nEach item goes to three raters. When they disagree, a senior rater decides and writes the reason, which becomes part of the guide. Agreement is reported with a figure that removes luck.\n\n## Quality checks\n\nKnown answers are mixed in at a rate of one in twenty. A rater who misses too many is paused and retrained.\n"
+  },
+  {
+   "id": "help-fernloom",
+   "title": "Fernloom help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2025-12-18",
+   "status": "current",
+   "body": "# Fernloom help\n\nVersion 1, effective 2025-12-18. Owner: Support team.\n\n## Raters keep disagreeing\n\nRead the items they split on. Usually the guide is missing a rule. Add one with an example, and relabel the affected items.\n\n## How do I bring in labels from a spreadsheet?\n\nSave it as CSV with one row per item. The import accepts 100,000 rows at a time.\n\n## A project is stuck at 99%\n\nThe last items are waiting for a senior rater. Items left for four days trigger a reminder to the project owner.\n"
+  },
+  {
+   "id": "prod-copperkite",
+   "title": "Copperkite product spec",
+   "kind": "spec",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-05-28",
+   "status": "current",
+   "body": "# Copperkite product spec\n\nVersion 2, effective 2026-05-28. Owner: Product team.\n\nCopperkite shrinks a trained model and packs it for small devices.\n\n## Who it is for\n\nEngineers who must fit a model into a fixed amount of memory.\n\n## How it works\n\nChoose a target device and a largest acceptable loss in score. Copperkite tries 8-bit and 4-bit weights, measures each on your own test data and keeps the smallest one that passes. A typical run takes 40 minutes.\n\n## Output\n\nYou receive one signed file. Devices refuse a file whose signature is older than 180 days.\n"
+  },
+  {
+   "id": "help-copperkite",
+   "title": "Copperkite help",
+   "kind": "faq",
+   "team": "Support",
+   "version": 1,
+   "effective": "2026-06-09",
+   "status": "current",
+   "body": "# Copperkite help\n\nVersion 1, effective 2026-06-09. Owner: Support team.\n\n## The packed model scores much lower\n\nA few very large weights spoil a shared scale. Turn on per-channel scaling and run it again. Keep the last layer at 16-bit if that is not enough.\n\n## The device rejects the file\n\nIts signature has probably expired. Pack the model again; the score does not change.\n\n## The run ends with \"no candidate passed\"\n\nYour largest acceptable loss is too strict for the target. Start with one point and tighten it later.\n"
+  },
+  {
+   "id": "rb-auth-lockout",
+   "title": "Runbook: auth-gate rejects every sign-in",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-05-10",
+   "status": "current",
+   "body": "# Runbook: auth-gate rejects every sign-in\n\nVersion 2, effective 2026-05-10. Owner: Platform team.\n\n## Symptoms\n\nSign-ins fail for everyone with \"invalid signature\". Existing sessions keep working.\n\n## Likely cause\n\nThe signing key rotated, but some machines still hold the old one.\n\n## Fix\n\n1. Compare the key id on each machine with the one in the vault.\n2. Reload keys with the `keys refresh` action. It takes 90 seconds.\n3. If that fails, restart machines one zone at a time.\n"
+  },
+  {
+   "id": "rb-auth-slow",
+   "title": "Runbook: auth-gate is slow",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2025-10-14",
+   "status": "current",
+   "body": "# Runbook: auth-gate is slow\n\nVersion 1, effective 2025-10-14. Owner: Platform team.\n\n## Symptoms\n\nSign-in takes several seconds. The session store shows high memory use.\n\n## Likely cause\n\nExpired sessions are not being removed, so every lookup scans more entries.\n\n## Fix\n\n1. Check the clean-up job; it should run every five minutes.\n2. Start it by hand and watch memory fall.\n3. Do not flush the whole store: that signs out every customer.\n"
+  },
+  {
+   "id": "rb-ledger-double",
+   "title": "Runbook: ledger charged a customer twice",
+   "kind": "runbook",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2026-06-12",
+   "status": "current",
+   "body": "# Runbook: ledger charged a customer twice\n\nVersion 2, effective 2026-06-12. Owner: Finance team.\n\n## Symptoms\n\nTwo invoices share a period, or a customer reports a double charge.\n\n## Likely cause\n\nA payment was retried after a timeout without its idempotency key.\n\n## Fix\n\n1. Stop the retry queue. Do not delete anything from it.\n2. Find pairs of charges with the same invoice id.\n3. Reverse the later one and tell Support, who write to the customer within one working day.\n"
+  },
+  {
+   "id": "rb-ledger-late",
+   "title": "Runbook: ledger invoices are late",
+   "kind": "runbook",
+   "team": "Finance",
+   "version": 1,
+   "effective": "2025-11-04",
+   "status": "current",
+   "body": "# Runbook: ledger invoices are late\n\nVersion 1, effective 2025-11-04. Owner: Finance team.\n\n## Symptoms\n\nIt is past 06:00 UTC on billing day and invoices are missing.\n\n## Likely cause\n\nThe usage totals from audit-log were not ready when the job began.\n\n## Fix\n\n1. Check that the usage export has finished.\n2. Start the invoice job again. It skips invoices that already exist, so running it twice is safe.\n3. A full run takes three hours. Tell Support if it will end after noon.\n"
+  },
+  {
+   "id": "rb-embed-backlog",
+   "title": "Runbook: embed-worker backlog is growing",
+   "kind": "runbook",
+   "team": "Research",
+   "version": 2,
+   "effective": "2026-07-08",
+   "status": "current",
+   "body": "# Runbook: embed-worker backlog is growing\n\nVersion 2, effective 2026-07-08. Owner: Research team.\n\n## Symptoms\n\nNew documents do not show up in search. The queue is longer than 20,000 passages.\n\n## Likely cause\n\nOne customer uploaded a very large collection, or a graphics card dropped out.\n\n## Fix\n\n1. Look at the queue by customer. Move a single large upload to the slow lane.\n2. Count the healthy workers and replace any that report memory errors.\n3. Add workers only after both checks, because each one costs money for a full hour.\n"
+  },
+  {
+   "id": "rb-embed-mismatch",
+   "title": "Runbook: embed-worker vectors have the wrong size",
+   "kind": "runbook",
+   "team": "Research",
+   "version": 1,
+   "effective": "2026-07-09",
+   "status": "current",
+   "body": "# Runbook: embed-worker vectors have the wrong size\n\nVersion 1, effective 2026-07-09. Owner: Research team.\n\n## Symptoms\n\nsearch-index refuses writes with \"dimension mismatch\".\n\n## Likely cause\n\nA new embedding model was released without a new index. Vectors from two models cannot be compared, even when their sizes match.\n\n## Fix\n\n1. Roll the model back.\n2. Build a second index with the new model and fill it completely.\n3. Switch reads over, and keep the old index for seven days.\n"
+  },
+  {
+   "id": "rb-router-timeouts",
+   "title": "Runbook: inference-router timeouts",
+   "kind": "runbook",
+   "team": "Research",
+   "version": 3,
+   "effective": "2026-04-22",
+   "status": "current",
+   "body": "# Runbook: inference-router timeouts\n\nVersion 3, effective 2026-04-22. Owner: Research team.\n\n## Symptoms\n\nEmberline requests end with error 504. Time to first token climbs before the errors begin.\n\n## Likely cause\n\nLong prompts fill the cache memory, so new requests wait in line.\n\n## Fix\n\n1. Check cache memory use. Above 92%, new requests cannot start.\n2. Lower the largest batch by a quarter.\n3. Send prompts longer than 32,000 tokens to the reserve pool.\n"
+  },
+  {
+   "id": "rb-router-hot",
+   "title": "Runbook: inference-router sends everything to one machine",
+   "kind": "runbook",
+   "team": "Research",
+   "version": 1,
+   "effective": "2026-02-17",
+   "status": "current",
+   "body": "# Runbook: inference-router sends everything to one machine\n\nVersion 1, effective 2026-02-17. Owner: Research team.\n\n## Symptoms\n\nOne machine is full while the others are idle.\n\n## Likely cause\n\nRouting prefers the machine that has the opening text cached. One popular prompt then pulls all traffic to one place.\n\n## Fix\n\n1. Confirm that the busy requests share an opening.\n2. Set the copy count for that prompt to three.\n3. Watch the cache hit rate; it should dip and then recover.\n"
+  },
+  {
+   "id": "rb-ingest-stuck",
+   "title": "Runbook: tide-ingest uploads are stuck",
+   "kind": "runbook",
+   "team": "Data",
+   "version": 2,
+   "effective": "2026-03-19",
+   "status": "current",
+   "body": "# Runbook: tide-ingest uploads are stuck\n\nVersion 2, effective 2026-03-19. Owner: Data team.\n\n## Symptoms\n\nUploads stay at 0% for many customers at once.\n\n## Likely cause\n\nThe staging disk is full of parts from abandoned uploads.\n\n## Fix\n\n1. Check staging disk use. Uploads pause at 90%.\n2. Run the sweep action, which removes parts older than the resume window.\n3. Never delete parts by hand: a live upload may still need them.\n"
+  },
+  {
+   "id": "rb-ingest-corrupt",
+   "title": "Runbook: tide-ingest checksum failures",
+   "kind": "runbook",
+   "team": "Data",
+   "version": 1,
+   "effective": "2025-12-11",
+   "status": "current",
+   "body": "# Runbook: tide-ingest checksum failures\n\nVersion 1, effective 2025-12-11. Owner: Data team.\n\n## Symptoms\n\nUploads finish and then fail with \"checksum mismatch\".\n\n## Likely cause\n\nA proxy between the customer and us changes the data, or a disk is failing.\n\n## Fix\n\n1. See whether the failures share a customer or a machine.\n2. Same customer: ask them to upload with encryption end to end.\n3. Same machine: take it out of service. Replace it after three failures in a day.\n"
+  },
+  {
+   "id": "rb-search-stale",
+   "title": "Runbook: search-index returns old documents",
+   "kind": "runbook",
+   "team": "Data",
+   "version": 2,
+   "effective": "2026-06-25",
+   "status": "current",
+   "body": "# Runbook: search-index returns old documents\n\nVersion 2, effective 2026-06-25. Owner: Data team.\n\n## Symptoms\n\nCustomers find pages that were replaced or deleted.\n\n## Likely cause\n\nDelete messages were lost while a copy of the index was being rebuilt.\n\n## Fix\n\n1. Compare the document count with the source.\n2. Replay changes from the last six hours.\n3. If counts still differ, rebuild that copy and keep it out of service until it is done.\n"
+  },
+  {
+   "id": "rb-search-recall",
+   "title": "Runbook: search-index misses obvious results",
+   "kind": "runbook",
+   "team": "Data",
+   "version": 1,
+   "effective": "2026-08-14",
+   "status": "current",
+   "body": "# Runbook: search-index misses obvious results\n\nVersion 1, effective 2026-08-14. Owner: Data team.\n\n## Symptoms\n\nResults got worse, but nothing is failing. The labelled questions score lower than last week.\n\n## Likely cause\n\nThe vector index is approximate. As it grows, the old search width visits too small a share of it.\n\n## Fix\n\n1. Measure recall against an exact search on 500 queries.\n2. Raise the search width until recall returns, and note the added delay.\n3. If the delay is too high, split the index by customer.\n"
+  },
+  {
+   "id": "rb-notify-dup",
+   "title": "Runbook: notify-relay sends messages twice",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2025-09-30",
+   "status": "current",
+   "body": "# Runbook: notify-relay sends messages twice\n\nVersion 1, effective 2025-09-30. Owner: Platform team.\n\n## Symptoms\n\nCustomers receive the same email two or three times.\n\n## Likely cause\n\nA worker sent the message and stopped before recording it, so another worker sent it again.\n\n## Fix\n\n1. Check for workers that restart often.\n2. Make sure the duplicate filter is on. It remembers message ids for 36 hours.\n3. Apologise once, not twice.\n"
+  },
+  {
+   "id": "rb-notify-blocked",
+   "title": "Runbook: notify-relay emails go to spam",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2026-01-30",
+   "status": "current",
+   "body": "# Runbook: notify-relay emails go to spam\n\nVersion 1, effective 2026-01-30. Owner: Platform team.\n\n## Symptoms\n\nDelivery looks normal, but customers say nothing arrived.\n\n## Likely cause\n\nOur sending address lost its good name after a burst of complaints.\n\n## Fix\n\n1. Check the complaint rate. It must stay below 0.1%.\n2. Pause announcements. Keep sign-in and billing messages running on the second address.\n3. Raise the volume slowly over a week.\n"
+  },
+  {
+   "id": "rb-config-bad",
+   "title": "Runbook: config-store shipped a bad value",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-04-29",
+   "status": "current",
+   "body": "# Runbook: config-store shipped a bad value\n\nVersion 2, effective 2026-04-29. Owner: Platform team.\n\n## Symptoms\n\nSeveral services fail within the same minute, with no release in progress.\n\n## Likely cause\n\nA setting changed. Settings reach every service at once, without a canary.\n\n## Fix\n\n1. Open the change list and look at the last 15 minutes.\n2. Revert first and ask questions afterwards.\n3. Add a rule that rejects the bad value before you close the incident.\n"
+  },
+  {
+   "id": "rb-config-split",
+   "title": "Runbook: config-store copies disagree",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2025-08-26",
+   "status": "current",
+   "body": "# Runbook: config-store copies disagree\n\nVersion 1, effective 2025-08-26. Owner: Platform team.\n\n## Symptoms\n\nA setting has one value in one region and another value elsewhere.\n\n## Likely cause\n\nThe link between regions broke, and one side stopped accepting writes.\n\n## Fix\n\n1. Find the side that holds the majority: three of five copies. That side is right.\n2. Mend the link and let the others catch up.\n3. Never force a write on the smaller side. It will be lost.\n"
+  },
+  {
+   "id": "rb-media-queue",
+   "title": "Runbook: media-resizer is behind",
+   "kind": "runbook",
+   "team": "Product",
+   "version": 1,
+   "effective": "2025-10-22",
+   "status": "current",
+   "body": "# Runbook: media-resizer is behind\n\nVersion 1, effective 2025-10-22. Owner: Product team.\n\n## Symptoms\n\nProfile pictures and report images appear late or not at all.\n\n## Likely cause\n\nOne huge image blocks a worker until its time runs out.\n\n## Fix\n\n1. Find jobs that have run for longer than 45 seconds.\n2. Move them to the large-image lane.\n3. Images can always be made again, so clearing the queue is safe.\n"
+  },
+  {
+   "id": "rb-media-memory",
+   "title": "Runbook: media-resizer runs out of memory",
+   "kind": "runbook",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-02-26",
+   "status": "current",
+   "body": "# Runbook: media-resizer runs out of memory\n\nVersion 1, effective 2026-02-26. Owner: Product team.\n\n## Symptoms\n\nWorkers restart in a loop, always on the same job.\n\n## Likely cause\n\nA small file unpacks into an enormous picture.\n\n## Fix\n\n1. Remove the job from the queue and keep a copy for a test.\n2. Check that the pixel limit is on. It rejects anything above 80 megapixels.\n3. Add the file to the test set.\n"
+  },
+  {
+   "id": "rb-sched-missed",
+   "title": "Runbook: job-scheduler missed a job",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-05-18",
+   "status": "current",
+   "body": "# Runbook: job-scheduler missed a job\n\nVersion 2, effective 2026-05-18. Owner: Platform team.\n\n## Symptoms\n\nA nightly job did not run and nobody was told.\n\n## Likely cause\n\nThe leader changed at the moment the job was due.\n\n## Fix\n\n1. Check the leader history around the due time. A change takes up to 25 seconds.\n2. Read the job's notes to see if it is safe to run late.\n3. Start it by hand and add a \"did not run\" alert.\n"
+  },
+  {
+   "id": "rb-sched-overlap",
+   "title": "Runbook: job-scheduler runs a job twice at once",
+   "kind": "runbook",
+   "team": "Platform",
+   "version": 1,
+   "effective": "2025-12-19",
+   "status": "current",
+   "body": "# Runbook: job-scheduler runs a job twice at once\n\nVersion 1, effective 2025-12-19. Owner: Platform team.\n\n## Symptoms\n\nTwo copies of the same job work on the same data.\n\n## Likely cause\n\nThe first copy ran longer than its lease, so the scheduler thought it was dead.\n\n## Fix\n\n1. Stop the newer copy.\n2. Set the lease to twice the longest normal run. The default is ten minutes.\n3. Make the job renew its lease while it works.\n"
+  },
+  {
+   "id": "rb-audit-gap",
+   "title": "Runbook: audit-log has a gap",
+   "kind": "runbook",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-03-27",
+   "status": "current",
+   "body": "# Runbook: audit-log has a gap\n\nVersion 2, effective 2026-03-27. Owner: Security team.\n\n## Symptoms\n\nThe sequence numbers jump. An auditor or a daily check reports missing events.\n\n## Likely cause\n\nA sender dropped events while its local buffer was full.\n\n## Fix\n\n1. Tell the Security team before you do anything else.\n2. Ask senders to resend. They keep events locally for four days.\n3. Write a gap record. Never renumber events to hide the hole.\n"
+  },
+  {
+   "id": "rb-audit-slow",
+   "title": "Runbook: audit-log searches time out",
+   "kind": "runbook",
+   "team": "Security",
+   "version": 1,
+   "effective": "2026-01-13",
+   "status": "current",
+   "body": "# Runbook: audit-log searches time out\n\nVersion 1, effective 2026-01-13. Owner: Security team.\n\n## Symptoms\n\nSearches over long periods end without a result.\n\n## Likely cause\n\nOlder events sit in cold storage, which is cheap and slow.\n\n## Fix\n\n1. Ask for a shorter period. The last 60 days are in fast storage.\n2. For anything older, start an export and wait for the message.\n3. Do not add a new index during the day.\n"
+  },
+  {
+   "id": "rb-edge-conflict",
+   "title": "Runbook: edge-sync conflicts after a long trip offline",
+   "kind": "runbook",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-04-24",
+   "status": "current",
+   "body": "# Runbook: edge-sync conflicts after a long trip offline\n\nVersion 2, effective 2026-04-24. Owner: Product team.\n\n## Symptoms\n\nA Glowpad comes back online and its results appear beside newer ones.\n\n## Likely cause\n\nThe device clock drifted, so its records look older or newer than they are.\n\n## Fix\n\n1. Check the clock difference in the sync report. Above two minutes, records are held for review.\n2. Correct the times using the first contact as the reference.\n3. Release the records. Both copies are kept until someone chooses.\n"
+  },
+  {
+   "id": "rb-edge-storm",
+   "title": "Runbook: edge-sync is flooded after an outage",
+   "kind": "runbook",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-05-30",
+   "status": "current",
+   "body": "# Runbook: edge-sync is flooded after an outage\n\nVersion 1, effective 2026-05-30. Owner: Product team.\n\n## Symptoms\n\nThousands of devices reconnect in the same minute and most are refused.\n\n## Likely cause\n\nAll devices waited for the same length of time before trying again.\n\n## Fix\n\n1. Turn on admission control, which lets in 400 devices a second.\n2. Check that devices use a random wait before each retry.\n3. Do not restart the service. That starts the flood again.\n"
+  },
+  {
+   "id": "svc-auth-gate",
+   "title": "Service card: auth-gate",
+   "kind": "service",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: auth-gate\n\nVersion 2, effective 2026-06-01. Owner: Security team.\n\nThe auth-gate service signs people and programs in, and checks every request for a valid session.\n\n## Ownership\n\nThe Security team owns auth-gate. It is a Tier 1 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: Porto. Storage: session store, 12 hours.\n\n## Targets\n\n95 of 100 requests should finish within 80 ms.\n\n## Depends on\n\nIf config-store is down, auth-gate stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-ledger",
+   "title": "Service card: ledger",
+   "kind": "service",
+   "team": "Finance",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: ledger\n\nVersion 2, effective 2026-06-01. Owner: Finance team.\n\nThe ledger service counts usage, writes invoices and takes payments.\n\n## Ownership\n\nThe Finance team owns ledger. It is a Tier 1 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Porto. Standby region: Oslo. Storage: relational database.\n\n## Targets\n\n95 of 100 requests should finish within 200 ms.\n\n## Depends on\n\nIf audit-log is down, ledger stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-embed-worker",
+   "title": "Service card: embed-worker",
+   "kind": "service",
+   "team": "Research",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: embed-worker\n\nVersion 2, effective 2026-06-01. Owner: Research team.\n\nThe embed-worker service turns passages of text into vectors.\n\n## Ownership\n\nThe Research team owns embed-worker. It is a Tier 2 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: none. Storage: no storage of its own.\n\n## Targets\n\n95 of 100 requests should finish within 900 ms.\n\n## Depends on\n\nIf tide-ingest is down, embed-worker stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-inference-router",
+   "title": "Service card: inference-router",
+   "kind": "service",
+   "team": "Research",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: inference-router\n\nVersion 2, effective 2026-06-01. Owner: Research team.\n\nThe inference-router service sends each model request to a machine that can answer it soonest.\n\n## Ownership\n\nThe Research team owns inference-router. It is a Tier 1 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: Nagoya. Storage: in-memory cache.\n\n## Targets\n\n95 of 100 requests should finish within 50 ms.\n\n## Depends on\n\nIf auth-gate is down, inference-router stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-tide-ingest",
+   "title": "Service card: tide-ingest",
+   "kind": "service",
+   "team": "Data",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: tide-ingest\n\nVersion 2, effective 2026-06-01. Owner: Data team.\n\nThe tide-ingest service receives uploads, checks them and cuts them into blocks.\n\n## Ownership\n\nThe Data team owns tide-ingest. It is a Tier 2 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Porto. Standby region: none. Storage: staging disk.\n\n## Targets\n\n95 of 100 requests should finish within 500 ms.\n\n## Depends on\n\nIf auth-gate is down, tide-ingest stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-search-index",
+   "title": "Service card: search-index",
+   "kind": "service",
+   "team": "Data",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: search-index\n\nVersion 2, effective 2026-06-01. Owner: Data team.\n\nThe search-index service finds passages by words and by meaning.\n\n## Ownership\n\nThe Data team owns search-index. It is a Tier 2 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: Porto. Storage: vector and word indexes.\n\n## Targets\n\n95 of 100 requests should finish within 120 ms.\n\n## Depends on\n\nIf embed-worker is down, search-index stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-notify-relay",
+   "title": "Service card: notify-relay",
+   "kind": "service",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: notify-relay\n\nVersion 2, effective 2026-06-01. Owner: Platform team.\n\nThe notify-relay service sends email and mobile messages to customers and staff.\n\n## Ownership\n\nThe Platform team owns notify-relay. It is a Tier 3 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Porto. Standby region: none. Storage: message queue.\n\n## Targets\n\n95 of 100 requests should finish within 2 seconds.\n\n## Depends on\n\nIf config-store is down, notify-relay stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-config-store",
+   "title": "Service card: config-store",
+   "kind": "service",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: config-store\n\nVersion 2, effective 2026-06-01. Owner: Platform team.\n\nThe config-store service holds the settings that every other service reads.\n\n## Ownership\n\nThe Platform team owns config-store. It is a Tier 1 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: Porto and Nagoya. Storage: five replicated copies.\n\n## Targets\n\n95 of 100 requests should finish within 20 ms.\n\n## Depends on\n\nThe config-store service depends on nothing else, and must stay that way.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-media-resizer",
+   "title": "Service card: media-resizer",
+   "kind": "service",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: media-resizer\n\nVersion 2, effective 2026-06-01. Owner: Product team.\n\nThe media-resizer service makes small versions of uploaded pictures.\n\n## Ownership\n\nThe Product team owns media-resizer. It is a Tier 3 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Porto. Standby region: none. Storage: object store.\n\n## Targets\n\n95 of 100 requests should finish within 3 seconds.\n\n## Depends on\n\nIf tide-ingest is down, media-resizer stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-job-scheduler",
+   "title": "Service card: job-scheduler",
+   "kind": "service",
+   "team": "Platform",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: job-scheduler\n\nVersion 2, effective 2026-06-01. Owner: Platform team.\n\nThe job-scheduler service starts jobs at set times and retries the ones that fail.\n\n## Ownership\n\nThe Platform team owns job-scheduler. It is a Tier 2 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Oslo. Standby region: Nagoya. Storage: relational database.\n\n## Targets\n\n95 of 100 requests should finish within 1 second.\n\n## Depends on\n\nIf config-store is down, job-scheduler stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-audit-log",
+   "title": "Service card: audit-log",
+   "kind": "service",
+   "team": "Security",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: audit-log\n\nVersion 2, effective 2026-06-01. Owner: Security team.\n\nThe audit-log service records who did what, and when, in a form that cannot be edited.\n\n## Ownership\n\nThe Security team owns audit-log. It is a Tier 1 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Porto. Standby region: Oslo. Storage: append-only files.\n\n## Targets\n\n95 of 100 requests should finish within 300 ms.\n\n## Depends on\n\nIf auth-gate is down, audit-log stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "svc-edge-sync",
+   "title": "Service card: edge-sync",
+   "kind": "service",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-01",
+   "status": "current",
+   "body": "# Service card: edge-sync\n\nVersion 2, effective 2026-06-01. Owner: Product team.\n\nThe edge-sync service collects results from handheld devices when they come back online.\n\n## Ownership\n\nThe Product team owns edge-sync. It is a Tier 2 service, so the on-call policy for that tier applies.\n\n## Where it runs\n\nMain region: Nagoya. Standby region: Oslo. Storage: device mailboxes.\n\n## Targets\n\n95 of 100 requests should finish within 700 ms.\n\n## Depends on\n\nIf auth-gate is down, edge-sync stops working too. Check it first.\n\n## Keeping this card up to date\n\nThe owner reads this card after every incident and at each access review. If something here is wrong, change it the same day and tell the on-call channel. Runbooks are listed under the service name in the handbook.\n"
+  },
+  {
+   "id": "plan-glowpad",
+   "title": "Glowpad plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Glowpad plans and limits\n\nVersion 1, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 20 credits | 3 devices |\n| Team | 95 credits | 25 devices |\n| Enterprise | 480 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Glowpad plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-tidepool",
+   "title": "Tidepool plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Tidepool plans and limits\n\nVersion 2, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 15 credits | 200 GB stored |\n| Team | 120 credits | 5,000 GB stored |\n| Enterprise | 700 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Tidepool plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-tidepool-v1",
+   "title": "Tidepool plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2025-02-01",
+   "status": "superseded",
+   "supersededBy": "plan-tidepool",
+   "body": "# Tidepool plans and limits\n\nVersion 1, effective 2025-02-01. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 15 credits | 100 GB stored |\n| Team | 120 credits | 2,000 GB stored |\n| Enterprise | 700 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Tidepool plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-emberline",
+   "title": "Emberline plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Emberline plans and limits\n\nVersion 2, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 30 credits | 60 requests a minute |\n| Team | 240 credits | 900 requests a minute |\n| Enterprise | 1500 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Emberline plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-emberline-v1",
+   "title": "Emberline plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2025-02-01",
+   "status": "superseded",
+   "supersededBy": "plan-emberline",
+   "body": "# Emberline plans and limits\n\nVersion 1, effective 2025-02-01. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 30 credits | 40 requests a minute |\n| Team | 240 credits | 600 requests a minute |\n| Enterprise | 1500 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Emberline plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-quillcast",
+   "title": "Quillcast plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Quillcast plans and limits\n\nVersion 1, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 12 credits | 10 live prompts |\n| Team | 80 credits | 150 live prompts |\n| Enterprise | 390 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Quillcast plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-lanternwatch",
+   "title": "Lanternwatch plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Lanternwatch plans and limits\n\nVersion 2, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 18 credits | 2 watched models |\n| Team | 110 credits | 30 watched models |\n| Enterprise | 620 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Lanternwatch plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-lanternwatch-v1",
+   "title": "Lanternwatch plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2025-02-01",
+   "status": "superseded",
+   "supersededBy": "plan-lanternwatch",
+   "body": "# Lanternwatch plans and limits\n\nVersion 1, effective 2025-02-01. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 18 credits | 1 watched models |\n| Team | 110 credits | 20 watched models |\n| Enterprise | 620 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Lanternwatch plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-mossgraph",
+   "title": "Mossgraph plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 2,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Mossgraph plans and limits\n\nVersion 2, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 25 credits | 10,000 documents |\n| Team | 180 credits | 400,000 documents |\n| Enterprise | 990 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Mossgraph plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-mossgraph-v1",
+   "title": "Mossgraph plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2025-02-01",
+   "status": "superseded",
+   "supersededBy": "plan-mossgraph",
+   "body": "# Mossgraph plans and limits\n\nVersion 1, effective 2025-02-01. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 25 credits | 5,000 documents |\n| Team | 180 credits | 250,000 documents |\n| Enterprise | 990 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Mossgraph plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-fernloom",
+   "title": "Fernloom plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Fernloom plans and limits\n\nVersion 1, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 16 credits | 5 raters |\n| Team | 105 credits | 60 raters |\n| Enterprise | 560 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Fernloom plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "plan-copperkite",
+   "title": "Copperkite plans and limits",
+   "kind": "plans",
+   "team": "Product",
+   "version": 1,
+   "effective": "2026-06-15",
+   "status": "current",
+   "body": "# Copperkite plans and limits\n\nVersion 1, effective 2026-06-15. Owner: Product team.\n\nPrices are in credits per month and are charged per workspace.\n\n## Plans\n\n| Plan | Price | Included |\n| --- | --- | --- |\n| Starter | 22 credits | 20 packing runs a month |\n| Team | 140 credits | 350 packing runs a month |\n| Enterprise | 760 credits | Agreed in the contract |\n\n## Going over the limit\n\nWe warn the workspace owner at 80% and again at 100%. Nothing is switched off without a person at Lumen Labs speaking to the customer first.\n\n## Changing plan\n\nThe workspace owner changes Copperkite plans under Settings, then Billing. Uptime promises for each plan are in the Service credits policy.\n"
+  },
+  {
+   "id": "office-oslo",
+   "title": "Oslo office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Oslo office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Oslo office is beside the tram stop at the old rope factory. Reception is on the fourth floor.\n\n## Opening hours\n\nDoors open from 07:00 to 20:00 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-fjord network. The quiet room is called Birch and cannot be booked. Lunch is served at 11:30.\n\n## Visitors\n\nRegister visitors at least one day ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the square by the fountain. Do not use the lifts.\n"
+  },
+  {
+   "id": "office-porto",
+   "title": "Porto office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Porto office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Porto office is in the yellow warehouse above the river. Reception is on the second floor.\n\n## Opening hours\n\nDoors open from 08:00 to 21:00 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-douro network. The quiet room is called Cork and cannot be booked. Lunch is served at 13:00.\n\n## Visitors\n\nRegister visitors at least two days ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the upper car park. Do not use the lifts.\n"
+  },
+  {
+   "id": "office-nagoya",
+   "title": "Nagoya office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Nagoya office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Nagoya office is opposite the science museum gardens. Reception is on the ninth floor.\n\n## Opening hours\n\nDoors open from 08:30 to 19:30 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-crane network. The quiet room is called Cedar and cannot be booked. Lunch is served at 12:00.\n\n## Visitors\n\nRegister visitors at least three days ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the east garden gate. Do not use the lifts.\n"
+  },
+  {
+   "id": "office-leeds",
+   "title": "Leeds office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Leeds office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Leeds office is in the canal building with the green doors. Reception is on the first floor.\n\n## Opening hours\n\nDoors open from 07:30 to 19:00 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-canal network. The quiet room is called Heather and cannot be booked. Lunch is served at 12:30.\n\n## Visitors\n\nRegister visitors at least one day ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the towpath by the bridge. Do not use the lifts.\n"
+  },
+  {
+   "id": "office-montevideo",
+   "title": "Montevideo office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Montevideo office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Montevideo office is one street back from the seafront. Reception is on the third floor.\n\n## Opening hours\n\nDoors open from 09:00 to 20:30 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-plata network. The quiet room is called Ceibo and cannot be booked. Lunch is served at 13:30.\n\n## Visitors\n\nRegister visitors at least two days ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the corner of the plaza. Do not use the lifts.\n"
+  },
+  {
+   "id": "office-accra",
+   "title": "Accra office guide",
+   "kind": "office",
+   "team": "Facilities",
+   "version": 1,
+   "effective": "2026-02-01",
+   "status": "current",
+   "body": "# Accra office guide\n\nVersion 1, effective 2026-02-01. Owner: Facilities team.\n\nThe Accra office is next to the teaching hospital library. Reception is on the fifth floor.\n\n## Opening hours\n\nDoors open from 07:00 to 18:30 on working days. Outside those hours your security key opens the side entrance.\n\n## Wifi and rooms\n\nStaff use the lumen-kente network. The quiet room is called Shea and cannot be booked. Lunch is served at 12:15.\n\n## Visitors\n\nRegister visitors at least four days ahead. Visitors stay with their host and use the guest network.\n\n## Emergencies\n\nLeave by the nearest stairs and meet at the lawn behind the library. Do not use the lifts.\n"
+  }
+ ]
+}
