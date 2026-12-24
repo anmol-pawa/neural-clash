@@ -40,6 +40,7 @@ export default function Home() {
         <Link href="/guardian/pretrain" className="px-btn px-4 py-2 text-center">Routhorn (guardian)</Link>
         <Link href="/guardian/terraces" className="px-btn px-4 py-2 text-center">Graftox (guardian)</Link>
         <Link href="/guardian/interchange" className="px-btn px-4 py-2 text-center">Cachelon (guardian)</Link>
+        <Link href="/guardian/plaza" className="px-btn px-4 py-2 text-center">Mandibrace (guardian)</Link>
         <AudioControls />
         <p className="text-xs text-white/50">The Python Port opens soon. Work in progress.</p>
       </div>

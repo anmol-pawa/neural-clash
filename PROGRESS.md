@@ -1544,3 +1544,21 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots of `/battle/?theme=plaza` and `/dev/sprites` at desktop 1280x900 and iPhone 14: board, proofs and both trainers are legible, no overflow, no console errors. Mandibrace was also drawn on the backdrop in a scratch page and stands out clearly.
 - Known gaps: the trainers have no overworld placement or dialogue yet. The backdrop, like the others, has no reduced-motion variant.
 - Next: F1e (Prompt Plaza guardian fight: deck + Lab 24, badge, Readiness evidence).
+
+## 2026-12-24: F1e Mandibrace guardian fight `/guardian/plaza`
+
+- New `PLAZA_GUARDIAN`: the 55-card `prompting` deck, Lab 24 `forge-structured-output`, the plaza backdrop and the Strict Parse Badge. The title page links to it. This finishes F1 (Prompt Plaza).
+- The guardian is now evidence for the `prompt-engineering` Readiness skill, so the deck, the Lab and the guardian count for a third each. A player who had only passed the Lab sees that skill go from 50% to 33%. The Readiness test was updated for this and now also checks the guardian's share.
+- Each guardian now names its deck (`deckId`, resolved in `lib/guardian/decks.ts`). Before, a nested conditional in `components/Guardian.tsx` picked the deck and gave the Python deck to any guardian it did not list. A missing deck is now a compile error, and a test pins the deck of all 17 guardians.
+- The Write trial now says how many functions the Lab asks for ("all 8 functions" here), instead of always "the function".
+- `docs/CURRICULUM.md` A1 names the guardian.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. The next box (F2) starts RAG, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (76 files, 1270 pass), content:verify (all ok), build, build:pages (329 files precached).
+- `scripts/smoke-guardian-nest.mjs` with `BOSS=plaza` and `BOSS=interchange` passes at desktop 1280x900 and iPhone 14: the reference solution passes the Write trial in Pyodide, the badge is awarded and persists, no overflow, no console errors. The smoke skips the card duel; a unit test plays it through on the prompting deck.
+- Screenshots: Mandibrace stands clear of the backdrop, and its slot and form are legible. Cards, Lab and victory panel read well at both sizes.
+- Known gaps, none new:
+  - on iPhone the guardian's code editor is not capped in height, so Run and Submit sit several screens below the starter code;
+  - cards show raw topic ids ("PP-FEWSHOT") instead of topic names;
+  - nameplate text on the battle canvas is blurry and touches the top border;
+  - Prompt Plaza's map and trainers are still not placed in the playable overworld.
+- Next: F2 (Lumen Labs Handbook corpus and golden set). It needs splitting first.

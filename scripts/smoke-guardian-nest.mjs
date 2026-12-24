@@ -36,6 +36,7 @@ const BOSSES = [
   { slug: "pretrain", name: "Routhorn", lab: "forge-moe", badge: "Router Badge" },
   { slug: "terraces", name: "Graftox", lab: "forge-lora", badge: "Graft Badge" },
   { slug: "interchange", name: "Cachelon", lab: "forge-kv-cache", badge: "Locker Badge" },
+  { slug: "plaza", name: "Mandibrace", lab: "forge-structured-output", badge: "Strict Parse Badge" },
 ];
 
 const browser = await chromium.launch();

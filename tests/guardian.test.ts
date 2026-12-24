@@ -202,7 +202,7 @@ describe("Warden Split sprite", () => {
 });
 
 describe("Metric Market boss sprites", () => {
-  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon", "routhorn", "graftox", "cachelon"]) {
+  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon", "routhorn", "graftox", "cachelon", "mandibrace"]) {
     it(`${id} is a registered 96×96 sprite with distinct animation frames`, () => {
       const s = spriteById(id);
       expect(s).toBeDefined();
@@ -414,6 +414,53 @@ describe("Metric Market bosses", () => {
     g = guardianLabResult(guardianAdvanceFromCards(g), true);
     g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
     expect(summarizeGuardian(g, INTERCHANGE_GUARDIAN.badge).badge).toBe(INTERCHANGE_GUARDIAN.badge);
+  });
+  it("Mandibrace runs on the prompting deck with the structured-output Lab and awards its badge", async () => {
+    const { PLAZA_GUARDIAN, GUARDIANS, guardianHref } = await import("@/lib/guardian/defs");
+    const { PROMPTING_DECK } = await import("@/lib/cards/samples");
+    const { SKILLS } = await import("@/lib/readiness/readiness");
+    expect(spriteById(PLAZA_GUARDIAN.spriteId)?.w).toBe(96);
+    expect(labById(PLAZA_GUARDIAN.labId)).toBeTruthy();
+    expect(PLAZA_GUARDIAN.theme).toBe("plaza");
+    expect(guardianHref(PLAZA_GUARDIAN)).toBe("/guardian/plaza");
+    expect(GUARDIANS.filter((d) => d.badge === PLAZA_GUARDIAN.badge)).toHaveLength(1);
+    expect(GUARDIANS.filter((d) => d.slug === PLAZA_GUARDIAN.slug)).toHaveLength(1);
+    const skill = SKILLS.find((k) => k.id === "prompt-engineering");
+    expect(skill?.evidence).toContainEqual({ kind: "guardian", id: PLAZA_GUARDIAN.id });
+    expect(skill?.evidence).toContainEqual({ kind: "lab", id: PLAZA_GUARDIAN.labId });
+    let g = startGuardian(PROMPTING_DECK.cards, PLAZA_GUARDIAN.labId);
+    for (let i = 0; i < 100 && g.phase === "cards" && g.cards.current; i++) {
+      g = guardianAnswer(g, correctResponse(g.cards.current));
+      if (g.phase === "cards") g = guardianNext(g);
+    }
+    expect(g.cards.phase).toBe("won");
+    g = guardianLabResult(guardianAdvanceFromCards(g), true);
+    g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
+    expect(summarizeGuardian(g, PLAZA_GUARDIAN.badge).badge).toBe(PLAZA_GUARDIAN.badge);
+  });
+  it("every guardian fights with its own region's deck", async () => {
+    const { GUARDIANS } = await import("@/lib/guardian/defs");
+    const { deckFor } = await import("@/lib/guardian/decks");
+    for (const d of GUARDIANS) expect(deckFor(d).id, d.id).toBe(d.deckId);
+    expect(Object.fromEntries(GUARDIANS.map((d) => [d.id.replace("guardian:", ""), d.deckId]))).toEqual({
+      "python-port": "python-port",
+      "vector-vale": "linalg",
+      "gradient-gorge": "calculus",
+      "probability-peaks": "probability",
+      "classic-grove": "classic",
+      "leakage": "metrics",
+      "imbalance-swarm": "metrics",
+      "neuron-nest": "nn",
+      "conv-caverns": "cnn",
+      "recurrent-rapids": "seq",
+      "drift": "drift",
+      "attention-atoll": "attention",
+      "token-tundra": "tokens",
+      "pretrain-peaks": "pretrain",
+      "tuning-terraces": "tuning",
+      "inference-interchange": "serving",
+      "prompt-plaza": "prompting",
+    });
   });
   it("guardian ids are unique", async () => {
     const { GUARDIANS } = await import("@/lib/guardian/defs");

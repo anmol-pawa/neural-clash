@@ -146,12 +146,14 @@ describe("prompt-engineering Readiness skill", () => {
     const loop = LOOPS.find((l) => l.id === "applied-ai")!;
     for (const id of ["screen", "takehome"]) expect(loop.rounds.find((x) => x.id === id)!.skills.some((s) => s.skill === skill.id), id).toBe(true);
   });
-  it("gives credit for the Lab, with all evidence available", () => {
-    const res = scoreSkill(skill, {
+  it("credits the Lab and the guardian a third each, with all evidence available", () => {
+    const score = (cleared: string[]) => scoreSkill(skill, {
       labIds: new Set(LABS.map((l) => l.id)), labs: { "forge-structured-output": { passed: true, assisted: false } },
-      decks: { prompting: PROMPTING_DECK.cards.map((c) => c.id) }, srs: {}, cleared: [], journalRuns: 0, now: 0,
+      decks: { prompting: PROMPTING_DECK.cards.map((c) => c.id) }, srs: {}, cleared, journalRuns: 0, now: 0,
     });
-    expect(res.score).toBeCloseTo(0.5, 6);
-    expect(res.coverage).toBeCloseTo(1, 6);
+    expect(skill.evidence).toHaveLength(3);
+    expect(score([]).score).toBeCloseTo(1 / 3, 6);
+    expect(score([]).coverage).toBeCloseTo(1, 6);
+    expect(score(["guardian:prompt-plaza"]).score).toBeCloseTo(2 / 3, 6);
   });
 });
