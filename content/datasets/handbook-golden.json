@@ -1,0 +1,2531 @@
+{
+ "name": "Lumen Labs golden set",
+ "version": 1,
+ "process": "Original questions about the fictional Lumen Labs Handbook, labelled by fact id (scripts/data/gen-golden.mjs). Answers are read from the handbook's answer key.",
+ "questions": [
+  {
+   "id": "direct-01",
+   "type": "direct",
+   "split": "test",
+   "question": "By what time on the first day must I message my lead that I am sick?",
+   "facts": [
+    "sick.report"
+   ],
+   "answer": [
+    "10:00"
+   ]
+  },
+  {
+   "id": "direct-02",
+   "type": "direct",
+   "split": "dev",
+   "question": "For how long is sick leave paid in full in a rolling year?",
+   "facts": [
+    "sick.paid"
+   ],
+   "answer": [
+    "twelve weeks"
+   ]
+  },
+  {
+   "id": "direct-03",
+   "type": "direct",
+   "split": "dev",
+   "question": "How many stages does an interview loop have?",
+   "facts": [
+    "hiring.stages"
+   ],
+   "answer": [
+    "four stages"
+   ]
+  },
+  {
+   "id": "direct-04",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how many working days of the last interview does the hiring lead decide?",
+   "facts": [
+    "hiring.decision"
+   ],
+   "answer": [
+    "three working days"
+   ]
+  },
+  {
+   "id": "direct-05",
+   "type": "direct",
+   "split": "test",
+   "question": "How many credits do staff receive when they refer a successful candidate?",
+   "facts": [
+    "hiring.referral"
+   ],
+   "answer": [
+    "1,200 credits"
+   ]
+  },
+  {
+   "id": "direct-06",
+   "type": "direct",
+   "split": "dev",
+   "question": "How many months does probation last?",
+   "facts": [
+    "probation.length"
+   ],
+   "answer": [
+    "four months"
+   ]
+  },
+  {
+   "id": "direct-07",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how many days must leavers return their laptop and security key?",
+   "facts": [
+    "leaving.equipment"
+   ],
+   "answer": [
+    "ten days"
+   ]
+  },
+  {
+   "id": "direct-08",
+   "type": "direct",
+   "split": "test",
+   "question": "Up to how many credits is one conference a year covered?",
+   "facts": [
+    "learning.conference"
+   ],
+   "answer": [
+    "1,800 credits"
+   ]
+  },
+  {
+   "id": "direct-09",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how many working days does Legal answer about copyleft licences?",
+   "facts": [
+    "oss.legal"
+   ],
+   "answer": [
+    "five working days"
+   ]
+  },
+  {
+   "id": "direct-10",
+   "type": "direct",
+   "split": "dev",
+   "question": "Within how many days of the end of the affected month must a customer ask for service credits?",
+   "facts": [
+    "sla.claim"
+   ],
+   "answer": [
+    "30 days"
+   ]
+  },
+  {
+   "id": "direct-11",
+   "type": "direct",
+   "split": "test",
+   "question": "Gifts from suppliers worth more than how many credits should I decline?",
+   "facts": [
+    "conduct.gift"
+   ],
+   "answer": [
+    "50 credits"
+   ]
+  },
+  {
+   "id": "direct-12",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how many hours must the regulator be told about a personal data breach?",
+   "facts": [
+    "privacy.breach"
+   ],
+   "answer": [
+    "72 hours"
+   ]
+  },
+  {
+   "id": "direct-13",
+   "type": "direct",
+   "split": "dev",
+   "question": "Which day has no internal meetings?",
+   "facts": [
+    "meeting.quiet"
+   ],
+   "answer": [
+    "Wednesday"
+   ]
+  },
+  {
+   "id": "direct-14",
+   "type": "direct",
+   "split": "test",
+   "question": "How should I treat data without a label until its owner decides?",
+   "facts": [
+    "data.default"
+   ],
+   "answer": [
+    "Confidential"
+   ]
+  },
+  {
+   "id": "direct-15",
+   "type": "direct",
+   "split": "dev",
+   "question": "What are the dates of the freeze, when no releases go out except approved fixes?",
+   "facts": [
+    "change.freeze"
+   ],
+   "answer": [
+    "20 December to 3 January"
+   ]
+  },
+  {
+   "id": "direct-16",
+   "type": "direct",
+   "split": "test",
+   "question": "At what time does the buddy from another team meet me on day one?",
+   "facts": [
+    "join.buddy"
+   ],
+   "answer": [
+    "09:30"
+   ]
+  },
+  {
+   "id": "direct-17",
+   "type": "direct",
+   "split": "dev",
+   "question": "How often are laptops replaced with a new one?",
+   "facts": [
+    "laptop.cycle"
+   ],
+   "answer": [
+    "four years"
+   ]
+  },
+  {
+   "id": "direct-18",
+   "type": "direct",
+   "split": "dev",
+   "question": "How long do sessions on the private network last?",
+   "facts": [
+    "vpn.session"
+   ],
+   "answer": [
+    "12 hours"
+   ]
+  },
+  {
+   "id": "direct-19",
+   "type": "direct",
+   "split": "test",
+   "question": "How many security keys should I have?",
+   "facts": [
+    "key.count"
+   ],
+   "answer": [
+    "Two"
+   ]
+  },
+  {
+   "id": "direct-20",
+   "type": "direct",
+   "split": "test",
+   "question": "For how many days do we retry a failed payment before the workspace becomes read-only?",
+   "facts": [
+    "billing.grace"
+   ],
+   "answer": [
+    "ten days"
+   ]
+  },
+  {
+   "id": "direct-21",
+   "type": "direct",
+   "split": "test",
+   "question": "How many working days do card refunds take to arrive?",
+   "facts": [
+    "refund.card"
+   ],
+   "answer": [
+    "five to seven working days"
+   ]
+  },
+  {
+   "id": "direct-22",
+   "type": "direct",
+   "split": "dev",
+   "question": "When are my interview notes due?",
+   "facts": [
+    "interview.notes"
+   ],
+   "answer": [
+    "24 hours"
+   ]
+  },
+  {
+   "id": "direct-23",
+   "type": "direct",
+   "split": "test",
+   "question": "On which day are the synthetic sets for a test system rebuilt?",
+   "facts": [
+    "dataset.synthetic"
+   ],
+   "answer": [
+    "Monday"
+   ]
+  },
+  {
+   "id": "direct-24",
+   "type": "direct",
+   "split": "dev",
+   "question": "On which day of each month is salary paid?",
+   "facts": [
+    "payroll.day"
+   ],
+   "answer": [
+    "27th"
+   ]
+  },
+  {
+   "id": "direct-25",
+   "type": "direct",
+   "split": "dev",
+   "question": "Before which day must I write to payroll if my payslip looks wrong?",
+   "facts": [
+    "payroll.cutoff"
+   ],
+   "answer": [
+    "15th"
+   ]
+  },
+  {
+   "id": "direct-26",
+   "type": "direct",
+   "split": "test",
+   "question": "How long before the event must I send my slides for a talk to Legal?",
+   "facts": [
+    "press.slides"
+   ],
+   "answer": [
+    "one week"
+   ]
+  },
+  {
+   "id": "direct-27",
+   "type": "direct",
+   "split": "dev",
+   "question": "Under how many lines should I keep a change for code review?",
+   "facts": [
+    "review.size"
+   ],
+   "answer": [
+    "400 lines"
+   ]
+  },
+  {
+   "id": "direct-28",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how many working days must a flaky test be fixed?",
+   "facts": [
+    "test.flaky"
+   ],
+   "answer": [
+    "three working days"
+   ]
+  },
+  {
+   "id": "direct-29",
+   "type": "direct",
+   "split": "test",
+   "question": "How long ahead must we announce that we are retiring an endpoint?",
+   "facts": [
+    "api.deprecate"
+   ],
+   "answer": [
+    "six months"
+   ]
+  },
+  {
+   "id": "direct-30",
+   "type": "direct",
+   "split": "dev",
+   "question": "After how many days are untagged resources switched off?",
+   "facts": [
+    "cost.untagged"
+   ],
+   "answer": [
+    "seven days"
+   ]
+  },
+  {
+   "id": "direct-31",
+   "type": "direct",
+   "split": "test",
+   "question": "Within how long of noticing a lost or stolen device must I call the Security desk?",
+   "facts": [
+    "device.report"
+   ],
+   "answer": [
+    "one hour"
+   ]
+  },
+  {
+   "id": "direct-32",
+   "type": "direct",
+   "split": "test",
+   "question": "For how many hours of steady use does the Glowpad battery last?",
+   "facts": [
+    "glowpad.battery"
+   ],
+   "answer": [
+    "11 hours"
+   ]
+  },
+  {
+   "id": "direct-33",
+   "type": "direct",
+   "split": "test",
+   "question": "How big may one file in Tidepool be?",
+   "facts": [
+    "tidepool.file"
+   ],
+   "answer": [
+    "50 GB"
+   ]
+  },
+  {
+   "id": "direct-34",
+   "type": "direct",
+   "split": "test",
+   "question": "How many versions of a prompt are kept in Quillcast?",
+   "facts": [
+    "quillcast.versions"
+   ],
+   "answer": [
+    "50 versions"
+   ]
+  },
+  {
+   "id": "direct-35",
+   "type": "direct",
+   "split": "dev",
+   "question": "How many raters does each item in Fernloom go to?",
+   "facts": [
+    "fernloom.raters"
+   ],
+   "answer": [
+    "three raters"
+   ]
+  },
+  {
+   "id": "direct-36",
+   "type": "direct",
+   "split": "test",
+   "question": "How long does a typical Copperkite run take?",
+   "facts": [
+    "copperkite.run"
+   ],
+   "answer": [
+    "40 minutes"
+   ]
+  },
+  {
+   "id": "paraphrased-01",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "I woke up ill today. What is the latest I can message my manager?",
+   "facts": [
+    "sick.report"
+   ],
+   "answer": [
+    "10:00"
+   ]
+  },
+  {
+   "id": "paraphrased-02",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "If I am sick for months, when does my salary drop?",
+   "facts": [
+    "sick.paid"
+   ],
+   "answer": [
+    "twelve weeks"
+   ]
+  },
+  {
+   "id": "paraphrased-03",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "How many rounds does an interview with us have?",
+   "facts": [
+    "hiring.stages"
+   ],
+   "answer": [
+    "four stages"
+   ]
+  },
+  {
+   "id": "paraphrased-04",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "After the last interview, how soon do applicants hear from us?",
+   "facts": [
+    "hiring.decision"
+   ],
+   "answer": [
+    "three working days"
+   ]
+  },
+  {
+   "id": "paraphrased-05",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "What bonus do I get when a colleague I suggested joins?",
+   "facts": [
+    "hiring.referral"
+   ],
+   "answer": [
+    "1,200 credits"
+   ]
+  },
+  {
+   "id": "paraphrased-06",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "How many months is the trial period for a new starter?",
+   "facts": [
+    "probation.length"
+   ],
+   "answer": [
+    "four months"
+   ]
+  },
+  {
+   "id": "paraphrased-07",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "I quit. What is the deadline for sending my laptop back?",
+   "facts": [
+    "leaving.equipment"
+   ],
+   "answer": [
+    "ten days"
+   ]
+  },
+  {
+   "id": "paraphrased-08",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How much will the company spend on sending me to a conference?",
+   "facts": [
+    "learning.conference"
+   ],
+   "answer": [
+    "1,800 credits"
+   ]
+  },
+  {
+   "id": "paraphrased-09",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "I want to add a library with a GPL licence. How fast will the lawyers reply?",
+   "facts": [
+    "oss.legal"
+   ],
+   "answer": [
+    "five working days"
+   ]
+  },
+  {
+   "id": "paraphrased-10",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "Our client had downtime in spring. When is it too late to claim compensation?",
+   "facts": [
+    "sla.claim"
+   ],
+   "answer": [
+    "30 days"
+   ]
+  },
+  {
+   "id": "paraphrased-11",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "A vendor sent me expensive wine. Above what price must I refuse a gift?",
+   "facts": [
+    "conduct.gift"
+   ],
+   "answer": [
+    "50 credits"
+   ]
+  },
+  {
+   "id": "paraphrased-12",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "Personal records may have leaked. How quickly must the authorities hear from us?",
+   "facts": [
+    "privacy.breach"
+   ],
+   "answer": [
+    "72 hours"
+   ]
+  },
+  {
+   "id": "paraphrased-13",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "When can I count on nobody inviting me to meetings?",
+   "facts": [
+    "meeting.quiet"
+   ],
+   "answer": [
+    "Wednesday"
+   ]
+  },
+  {
+   "id": "paraphrased-14",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "This spreadsheet carries no label. How secret should I assume it is?",
+   "facts": [
+    "data.default"
+   ],
+   "answer": [
+    "Confidential"
+   ]
+  },
+  {
+   "id": "paraphrased-15",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "Which weeks around New Year are off limits for releases?",
+   "facts": [
+    "change.freeze"
+   ],
+   "answer": [
+    "20 December to 3 January"
+   ]
+  },
+  {
+   "id": "paraphrased-16",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "When do I meet the colleague who will help me settle in?",
+   "facts": [
+    "join.buddy"
+   ],
+   "answer": [
+    "09:30"
+   ]
+  },
+  {
+   "id": "paraphrased-17",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "My laptop is ageing. After how long am I due another?",
+   "facts": [
+    "laptop.cycle"
+   ],
+   "answer": [
+    "four years"
+   ]
+  },
+  {
+   "id": "paraphrased-18",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "After how long does the network log me out?",
+   "facts": [
+    "vpn.session"
+   ],
+   "answer": [
+    "12 hours"
+   ]
+  },
+  {
+   "id": "paraphrased-19",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "Is a single key enough, or do I need spares?",
+   "facts": [
+    "key.count"
+   ],
+   "answer": [
+    "Two"
+   ]
+  },
+  {
+   "id": "paraphrased-20",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "A client's payment was declined. How long until they can no longer edit anything?",
+   "facts": [
+    "billing.grace"
+   ],
+   "answer": [
+    "ten days"
+   ]
+  },
+  {
+   "id": "paraphrased-21",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How soon will a shopper see a refund on their statement?",
+   "facts": [
+    "refund.card"
+   ],
+   "answer": [
+    "five to seven working days"
+   ]
+  },
+  {
+   "id": "paraphrased-22",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "I just spoke with an applicant. How quickly must I hand in my notes?",
+   "facts": [
+    "interview.notes"
+   ],
+   "answer": [
+    "24 hours"
+   ]
+  },
+  {
+   "id": "paraphrased-23",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "When does the fake data for trying things out get refreshed?",
+   "facts": [
+    "dataset.synthetic"
+   ],
+   "answer": [
+    "Monday"
+   ]
+  },
+  {
+   "id": "paraphrased-24",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "When does my salary reach my bank account?",
+   "facts": [
+    "payroll.day"
+   ],
+   "answer": [
+    "27th"
+   ]
+  },
+  {
+   "id": "paraphrased-25",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "I was underpaid. What is the latest date to tell payroll and have it fixed without waiting?",
+   "facts": [
+    "payroll.cutoff"
+   ],
+   "answer": [
+    "15th"
+   ]
+  },
+  {
+   "id": "paraphrased-26",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "I was invited to speak at an event. When do the lawyers need my deck?",
+   "facts": [
+    "press.slides"
+   ],
+   "answer": [
+    "one week"
+   ]
+  },
+  {
+   "id": "paraphrased-27",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "How big can a change be before people stop reading it carefully?",
+   "facts": [
+    "review.size"
+   ],
+   "answer": [
+    "400 lines"
+   ]
+  },
+  {
+   "id": "paraphrased-28",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "A test passes on one attempt and breaks on the next. How long may it stay like that?",
+   "facts": [
+    "test.flaky"
+   ],
+   "answer": [
+    "three working days"
+   ]
+  },
+  {
+   "id": "paraphrased-29",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How much notice do integrators get before we switch off an old endpoint?",
+   "facts": [
+    "api.deprecate"
+   ],
+   "answer": [
+    "six months"
+   ]
+  },
+  {
+   "id": "paraphrased-30",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "I forgot to say which team owns my virtual machine. When does it get shut down?",
+   "facts": [
+    "cost.untagged"
+   ],
+   "answer": [
+    "seven days"
+   ]
+  },
+  {
+   "id": "paraphrased-31",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "I left my computer on a train. How fast must I call someone?",
+   "facts": [
+    "device.report"
+   ],
+   "answer": [
+    "one hour"
+   ]
+  },
+  {
+   "id": "paraphrased-32",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How long will a Glowpad run away from a charger?",
+   "facts": [
+    "glowpad.battery"
+   ],
+   "answer": [
+    "11 hours"
+   ]
+  },
+  {
+   "id": "paraphrased-33",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How many gigabytes can a single archive in Tidepool be?",
+   "facts": [
+    "tidepool.file"
+   ],
+   "answer": [
+    "50 GB"
+   ]
+  },
+  {
+   "id": "paraphrased-34",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How far back can I undo edits to my prompt?",
+   "facts": [
+    "quillcast.versions"
+   ],
+   "answer": [
+    "50 versions"
+   ]
+  },
+  {
+   "id": "paraphrased-35",
+   "type": "paraphrased",
+   "split": "dev",
+   "question": "How many people independently judge the same item?",
+   "facts": [
+    "fernloom.raters"
+   ],
+   "answer": [
+    "three raters"
+   ]
+  },
+  {
+   "id": "paraphrased-36",
+   "type": "paraphrased",
+   "split": "test",
+   "question": "How long should I wait for Copperkite to shrink a model?",
+   "facts": [
+    "copperkite.run"
+   ],
+   "answer": [
+    "40 minutes"
+   ]
+  },
+  {
+   "id": "exact-01",
+   "type": "exact",
+   "split": "test",
+   "question": "Over what period does the limit behind error 429 count requests?",
+   "facts": [
+    "emberline.window"
+   ],
+   "answer": [
+    "minute"
+   ],
+   "code": "error 429"
+  },
+  {
+   "id": "exact-02",
+   "type": "exact",
+   "split": "test",
+   "question": "Above what level of cache memory use do we get error 504?",
+   "facts": [
+    "rb.router.memory"
+   ],
+   "answer": [
+    "92%"
+   ],
+   "code": "error 504"
+  },
+  {
+   "id": "exact-03",
+   "type": "exact",
+   "split": "dev",
+   "question": "After fixing \"dimension mismatch\", how long do I keep the old index?",
+   "facts": [
+    "rb.embed.keep"
+   ],
+   "answer": [
+    "seven days"
+   ],
+   "code": "dimension mismatch"
+  },
+  {
+   "id": "exact-04",
+   "type": "exact",
+   "split": "test",
+   "question": "How long does `keys refresh` take?",
+   "facts": [
+    "rb.auth.refresh"
+   ],
+   "answer": [
+    "90 seconds"
+   ],
+   "code": "keys refresh"
+  },
+  {
+   "id": "exact-05",
+   "type": "exact",
+   "split": "test",
+   "question": "After how many \"checksum mismatch\" failures in a day do we replace a machine?",
+   "facts": [
+    "rb.ingest.fail"
+   ],
+   "answer": [
+    "three failures"
+   ],
+   "code": "checksum mismatch"
+  },
+  {
+   "id": "exact-06",
+   "type": "exact",
+   "split": "test",
+   "question": "Which acceptable loss should I start with after \"no candidate passed\"?",
+   "facts": [
+    "copperkite.loss"
+   ],
+   "answer": [
+    "one point"
+   ],
+   "code": "no candidate passed"
+  },
+  {
+   "id": "exact-07",
+   "type": "exact",
+   "split": "dev",
+   "question": "A project is stuck at 99%. After how long is its owner reminded?",
+   "facts": [
+    "fernloom.stale"
+   ],
+   "answer": [
+    "four days"
+   ],
+   "code": "99%"
+  },
+  {
+   "id": "exact-08",
+   "type": "exact",
+   "split": "dev",
+   "question": "How many devices a second does admission control let in?",
+   "facts": [
+    "rb.edge.admit"
+   ],
+   "answer": [
+    "400 devices a second"
+   ],
+   "code": "admission control"
+  },
+  {
+   "id": "exact-09",
+   "type": "exact",
+   "split": "test",
+   "question": "If per-channel scaling is not enough, how should the last layer be stored?",
+   "facts": [
+    "copperkite.lastlayer"
+   ],
+   "answer": [
+    "16-bit"
+   ],
+   "code": "per-channel"
+  },
+  {
+   "id": "exact-10",
+   "type": "exact",
+   "split": "dev",
+   "question": "For how long do we remember an idempotency key?",
+   "facts": [
+    "api.idempotency"
+   ],
+   "answer": [
+    "24 hours"
+   ],
+   "code": "idempotency key"
+  },
+  {
+   "id": "exact-11",
+   "type": "exact",
+   "split": "dev",
+   "question": "How many rows of CSV can I import at a time?",
+   "facts": [
+    "fernloom.import"
+   ],
+   "answer": [
+    "100,000 rows"
+   ],
+   "code": "CSV"
+  },
+  {
+   "id": "exact-12",
+   "type": "exact",
+   "split": "test",
+   "question": "For how long does the duplicate filter remember a message id?",
+   "facts": [
+    "rb.notify.dedupe"
+   ],
+   "answer": [
+    "36 hours"
+   ],
+   "code": "duplicate filter"
+  },
+  {
+   "id": "exact-13",
+   "type": "exact",
+   "split": "test",
+   "question": "What does the pixel limit reject?",
+   "facts": [
+    "rb.media.pixels"
+   ],
+   "answer": [
+    "80 megapixels"
+   ],
+   "code": "pixel limit"
+  },
+  {
+   "id": "exact-14",
+   "type": "exact",
+   "split": "test",
+   "question": "At what replica lag should a backfill pause?",
+   "facts": [
+    "migration.lag"
+   ],
+   "answer": [
+    "10 seconds"
+   ],
+   "code": "replica lag"
+  },
+  {
+   "id": "exact-15",
+   "type": "exact",
+   "split": "dev",
+   "question": "I am in Settings, then Sync. For how long does the device keep these results?",
+   "facts": [
+    "glowpad.queue"
+   ],
+   "answer": [
+    "21 days"
+   ],
+   "code": "Settings, then Sync"
+  },
+  {
+   "id": "exact-16",
+   "type": "exact",
+   "split": "dev",
+   "question": "After how long should a job move to the large-image lane?",
+   "facts": [
+    "rb.media.job"
+   ],
+   "answer": [
+    "45 seconds"
+   ],
+   "code": "large-image lane"
+  },
+  {
+   "id": "exact-17",
+   "type": "exact",
+   "split": "test",
+   "question": "Before I write a gap record: how long do senders keep events locally?",
+   "facts": [
+    "rb.audit.buffer"
+   ],
+   "answer": [
+    "four days"
+   ],
+   "code": "gap record"
+  },
+  {
+   "id": "exact-18",
+   "type": "exact",
+   "split": "dev",
+   "question": "Which events have not moved to cold storage yet?",
+   "facts": [
+    "rb.audit.hot"
+   ],
+   "answer": [
+    "60 days"
+   ],
+   "code": "cold storage"
+  },
+  {
+   "id": "exact-19",
+   "type": "exact",
+   "split": "test",
+   "question": "How many items at most does an endpoint with cursors return?",
+   "facts": [
+    "api.page"
+   ],
+   "answer": [
+    "100 items"
+   ],
+   "code": "cursors"
+  },
+  {
+   "id": "exact-20",
+   "type": "exact",
+   "split": "test",
+   "question": "Uploads stay at 0%. At what staging disk use do they pause?",
+   "facts": [
+    "rb.ingest.disk"
+   ],
+   "answer": [
+    "90%"
+   ],
+   "code": "0%"
+  },
+  {
+   "id": "family-01",
+   "type": "family",
+   "split": "test",
+   "question": "Within what time should auth-gate finish 95 of 100 requests?",
+   "facts": [
+    "svc.auth-gate.latency"
+   ],
+   "answer": [
+    "80 ms"
+   ]
+  },
+  {
+   "id": "family-02",
+   "type": "family",
+   "split": "test",
+   "question": "What is the standby region of search-index?",
+   "facts": [
+    "svc.search-index.standby"
+   ],
+   "answer": [
+    "Porto"
+   ]
+  },
+  {
+   "id": "family-03",
+   "type": "family",
+   "split": "test",
+   "question": "Which team owns media-resizer?",
+   "facts": [
+    "svc.media-resizer.owner"
+   ],
+   "answer": [
+    "Product team"
+   ]
+  },
+  {
+   "id": "family-04",
+   "type": "family",
+   "split": "test",
+   "question": "Which tier is job-scheduler?",
+   "facts": [
+    "svc.job-scheduler.tier"
+   ],
+   "answer": [
+    "Tier 2"
+   ]
+  },
+  {
+   "id": "family-05",
+   "type": "family",
+   "split": "test",
+   "question": "What is the main region of audit-log?",
+   "facts": [
+    "svc.audit-log.region"
+   ],
+   "answer": [
+    "Porto"
+   ]
+  },
+  {
+   "id": "family-06",
+   "type": "family",
+   "split": "test",
+   "question": "Where does edge-sync mainly run?",
+   "facts": [
+    "svc.edge-sync.region"
+   ],
+   "answer": [
+    "Nagoya"
+   ]
+  },
+  {
+   "id": "family-07",
+   "type": "family",
+   "split": "test",
+   "question": "What is the response time target of notify-relay?",
+   "facts": [
+    "svc.notify-relay.latency"
+   ],
+   "answer": [
+    "2 seconds"
+   ]
+  },
+  {
+   "id": "family-08",
+   "type": "family",
+   "split": "dev",
+   "question": "Which regions are on standby for config-store?",
+   "facts": [
+    "svc.config-store.standby"
+   ],
+   "answer": [
+    "Porto and Nagoya"
+   ]
+  },
+  {
+   "id": "family-09",
+   "type": "family",
+   "split": "dev",
+   "question": "Who owns the ledger service?",
+   "facts": [
+    "svc.ledger.owner"
+   ],
+   "answer": [
+    "Finance team"
+   ]
+  },
+  {
+   "id": "family-10",
+   "type": "family",
+   "split": "dev",
+   "question": "What is the standby region of inference-router?",
+   "facts": [
+    "svc.inference-router.standby"
+   ],
+   "answer": [
+    "Nagoya"
+   ]
+  },
+  {
+   "id": "family-11",
+   "type": "family",
+   "split": "dev",
+   "question": "How quickly should tide-ingest finish 95 of 100 requests?",
+   "facts": [
+    "svc.tide-ingest.latency"
+   ],
+   "answer": [
+    "500 ms"
+   ]
+  },
+  {
+   "id": "family-12",
+   "type": "family",
+   "split": "test",
+   "question": "Which tier is the embed-worker service?",
+   "facts": [
+    "svc.embed-worker.tier"
+   ],
+   "answer": [
+    "Tier 2"
+   ]
+  },
+  {
+   "id": "family-13",
+   "type": "family",
+   "split": "test",
+   "question": "What does the Glowpad Team plan cost a month?",
+   "facts": [
+    "plan.glowpad.team.price"
+   ],
+   "answer": [
+    "95 credits"
+   ]
+  },
+  {
+   "id": "family-14",
+   "type": "family",
+   "split": "test",
+   "question": "How many devices are included in the Starter plan of Glowpad?",
+   "facts": [
+    "plan.glowpad.starter.limit"
+   ],
+   "answer": [
+    "3 devices"
+   ]
+  },
+  {
+   "id": "family-15",
+   "type": "family",
+   "split": "test",
+   "question": "What is the price of Quillcast Enterprise?",
+   "facts": [
+    "plan.quillcast.ent.price"
+   ],
+   "answer": [
+    "390 credits"
+   ]
+  },
+  {
+   "id": "family-16",
+   "type": "family",
+   "split": "test",
+   "question": "How many live prompts does the Quillcast Team plan include?",
+   "facts": [
+    "plan.quillcast.team.limit"
+   ],
+   "answer": [
+    "150 live prompts"
+   ]
+  },
+  {
+   "id": "family-17",
+   "type": "family",
+   "split": "test",
+   "question": "How many credits a month is Fernloom Starter?",
+   "facts": [
+    "plan.fernloom.starter.price"
+   ],
+   "answer": [
+    "16 credits"
+   ]
+  },
+  {
+   "id": "family-18",
+   "type": "family",
+   "split": "dev",
+   "question": "How many raters are included with Fernloom Team?",
+   "facts": [
+    "plan.fernloom.team.limit"
+   ],
+   "answer": [
+    "60 raters"
+   ]
+  },
+  {
+   "id": "family-19",
+   "type": "family",
+   "split": "dev",
+   "question": "What is the monthly price of the Copperkite Team plan?",
+   "facts": [
+    "plan.copperkite.team.price"
+   ],
+   "answer": [
+    "140 credits"
+   ]
+  },
+  {
+   "id": "family-20",
+   "type": "family",
+   "split": "test",
+   "question": "How many packing runs come with Copperkite Starter?",
+   "facts": [
+    "plan.copperkite.starter.limit"
+   ],
+   "answer": [
+    "20 packing runs a month"
+   ]
+  },
+  {
+   "id": "family-21",
+   "type": "family",
+   "split": "dev",
+   "question": "What does Copperkite Enterprise cost?",
+   "facts": [
+    "plan.copperkite.ent.price"
+   ],
+   "answer": [
+    "760 credits"
+   ]
+  },
+  {
+   "id": "family-22",
+   "type": "family",
+   "split": "dev",
+   "question": "On which floor is reception in Oslo?",
+   "facts": [
+    "office.oslo.floor"
+   ],
+   "answer": [
+    "fourth floor"
+   ]
+  },
+  {
+   "id": "family-23",
+   "type": "family",
+   "split": "dev",
+   "question": "When do the doors open and close in Porto?",
+   "facts": [
+    "office.porto.hours"
+   ],
+   "answer": [
+    "08:00 to 21:00"
+   ]
+  },
+  {
+   "id": "family-24",
+   "type": "family",
+   "split": "dev",
+   "question": "Which wifi network do staff use in Nagoya?",
+   "facts": [
+    "office.nagoya.wifi"
+   ],
+   "answer": [
+    "lumen-crane"
+   ]
+  },
+  {
+   "id": "family-25",
+   "type": "family",
+   "split": "test",
+   "question": "What is the quiet room in the Leeds office called?",
+   "facts": [
+    "office.leeds.quiet"
+   ],
+   "answer": [
+    "Heather"
+   ]
+  },
+  {
+   "id": "family-26",
+   "type": "family",
+   "split": "test",
+   "question": "How far ahead do I register visitors in Montevideo?",
+   "facts": [
+    "office.montevideo.visitors"
+   ],
+   "answer": [
+    "two days"
+   ]
+  },
+  {
+   "id": "family-27",
+   "type": "family",
+   "split": "test",
+   "question": "When is lunch served in the Accra office?",
+   "facts": [
+    "office.accra.lunch"
+   ],
+   "answer": [
+    "12:15"
+   ]
+  },
+  {
+   "id": "family-28",
+   "type": "family",
+   "split": "dev",
+   "question": "Where do we meet after leaving the Nagoya office in an emergency?",
+   "facts": [
+    "office.nagoya.meeting"
+   ],
+   "answer": [
+    "the east garden gate"
+   ]
+  },
+  {
+   "id": "family-29",
+   "type": "family",
+   "split": "dev",
+   "question": "Which floor is the Montevideo reception on?",
+   "facts": [
+    "office.montevideo.floor"
+   ],
+   "answer": [
+    "third floor"
+   ]
+  },
+  {
+   "id": "family-30",
+   "type": "family",
+   "split": "test",
+   "question": "What is the staff wifi called in Accra?",
+   "facts": [
+    "office.accra.wifi"
+   ],
+   "answer": [
+    "lumen-kente"
+   ]
+  },
+  {
+   "id": "outdated-01",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How many days of paid leave do full-time staff receive each calendar year?",
+   "facts": [
+    "leave.days"
+   ],
+   "answer": [
+    "28 days"
+   ]
+  },
+  {
+   "id": "outdated-02",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How many days of unused leave move into the next year?",
+   "facts": [
+    "leave.carryover"
+   ],
+   "answer": [
+    "8 days"
+   ]
+  },
+  {
+   "id": "outdated-03",
+   "type": "outdated",
+   "split": "test",
+   "question": "How many weeks may each parent take at full pay?",
+   "facts": [
+    "parental.weeks"
+   ],
+   "answer": [
+    "20 weeks"
+   ]
+  },
+  {
+   "id": "outdated-04",
+   "type": "outdated",
+   "split": "test",
+   "question": "How many credits do new remote staff receive for a desk, chair and screen?",
+   "facts": [
+    "remote.stipend"
+   ],
+   "answer": [
+    "900 credits"
+   ]
+  },
+  {
+   "id": "outdated-05",
+   "type": "outdated",
+   "split": "dev",
+   "question": "Within how many days of a purchase must I submit receipts?",
+   "facts": [
+    "expense.deadline"
+   ],
+   "answer": [
+    "45 days"
+   ]
+  },
+  {
+   "id": "outdated-06",
+   "type": "outdated",
+   "split": "test",
+   "question": "What is the cap on hotel rooms per night?",
+   "facts": [
+    "travel.hotel"
+   ],
+   "answer": [
+    "180 credits a night"
+   ]
+  },
+  {
+   "id": "outdated-07",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How many days before departure should I book through the travel desk?",
+   "facts": [
+    "travel.advance"
+   ],
+   "answer": [
+    "21 days"
+   ]
+  },
+  {
+   "id": "outdated-08",
+   "type": "outdated",
+   "split": "test",
+   "question": "Up to what yearly cost can a director approve a purchase?",
+   "facts": [
+    "purchase.director"
+   ],
+   "answer": [
+    "25,000 credits"
+   ]
+  },
+  {
+   "id": "outdated-09",
+   "type": "outdated",
+   "split": "dev",
+   "question": "After how many hours does production access expire?",
+   "facts": [
+    "access.prod"
+   ],
+   "answer": [
+    "8 hours"
+   ]
+  },
+  {
+   "id": "outdated-10",
+   "type": "outdated",
+   "split": "test",
+   "question": "How often do service keys rotate?",
+   "facts": [
+    "secrets.rotate"
+   ],
+   "answer": [
+    "60 days"
+   ]
+  },
+  {
+   "id": "outdated-11",
+   "type": "outdated",
+   "split": "test",
+   "question": "For how many days are request logs kept?",
+   "facts": [
+    "retention.logs"
+   ],
+   "answer": [
+    "30 days"
+   ]
+  },
+  {
+   "id": "outdated-12",
+   "type": "outdated",
+   "split": "test",
+   "question": "How many labelled cases does the evaluation set of a new model feature need?",
+   "facts": [
+    "ai.evalset"
+   ],
+   "answer": [
+    "200 labelled cases"
+   ]
+  },
+  {
+   "id": "outdated-13",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How soon after a SEV1 is the first public update due?",
+   "facts": [
+    "incident.sev1.update"
+   ],
+   "answer": [
+    "20 minutes"
+   ]
+  },
+  {
+   "id": "outdated-14",
+   "type": "outdated",
+   "split": "test",
+   "question": "How much does a week on call pay?",
+   "facts": [
+    "oncall.pay"
+   ],
+   "answer": [
+    "350 credits"
+   ]
+  },
+  {
+   "id": "outdated-15",
+   "type": "outdated",
+   "split": "test",
+   "question": "Within what time must a critical vulnerability be fixed?",
+   "facts": [
+    "vuln.critical"
+   ],
+   "answer": [
+    "48 hours"
+   ]
+  },
+  {
+   "id": "outdated-16",
+   "type": "outdated",
+   "split": "test",
+   "question": "What is the first reply target for an urgent Enterprise ticket?",
+   "facts": [
+    "support.ent.urgent"
+   ],
+   "answer": [
+    "30 minutes"
+   ]
+  },
+  {
+   "id": "outdated-17",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How much storage does the Tidepool Starter plan include?",
+   "facts": [
+    "plan.tidepool.starter.limit"
+   ],
+   "answer": [
+    "200 GB stored"
+   ]
+  },
+  {
+   "id": "outdated-18",
+   "type": "outdated",
+   "split": "dev",
+   "question": "How many documents does the Mossgraph Team plan include?",
+   "facts": [
+    "plan.mossgraph.team.limit"
+   ],
+   "answer": [
+    "400,000 documents"
+   ]
+  },
+  {
+   "id": "outdated-19",
+   "type": "outdated",
+   "split": "test",
+   "question": "In June 2025, what did sign-in need besides single sign-on?",
+   "facts": [
+    "access.mfa"
+   ],
+   "answer": [
+    "code from an authenticator app"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "outdated-20",
+   "type": "outdated",
+   "split": "test",
+   "question": "On which day of the month were approved claims paid in June 2025?",
+   "facts": [
+    "expense.payday"
+   ],
+   "answer": [
+    "last working day"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "outdated-21",
+   "type": "outdated",
+   "split": "test",
+   "question": "How long did we keep support tickets under the rules of June 2025?",
+   "facts": [
+    "retention.tickets"
+   ],
+   "answer": [
+    "36 months"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "outdated-22",
+   "type": "outdated",
+   "split": "dev",
+   "question": "In June 2025, nobody was on call more than one week in how many?",
+   "facts": [
+    "oncall.frequency"
+   ],
+   "answer": [
+    "four"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "outdated-23",
+   "type": "outdated",
+   "split": "dev",
+   "question": "A High vulnerability was confirmed in June 2025. Within what time did it have to be fixed?",
+   "facts": [
+    "vuln.high"
+   ],
+   "answer": [
+    "30 days"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "outdated-24",
+   "type": "outdated",
+   "split": "test",
+   "question": "How many requests a minute did the Emberline Team plan include in June 2025?",
+   "facts": [
+    "plan.emberline.team.limit"
+   ],
+   "answer": [
+    "600 requests a minute"
+   ],
+   "asOf": "2025-06-30"
+  },
+  {
+   "id": "conflict-01",
+   "type": "conflict",
+   "split": "test",
+   "question": "For how many days a year may I work from another country?",
+   "facts": [
+    "remote.abroad"
+   ],
+   "answer": [
+    "30 days"
+   ]
+  },
+  {
+   "id": "conflict-02",
+   "type": "conflict",
+   "split": "test",
+   "question": "I would like to work from abroad this winter. How many days are allowed?",
+   "facts": [
+    "remote.abroad"
+   ],
+   "answer": [
+    "30 days"
+   ]
+  },
+  {
+   "id": "conflict-03",
+   "type": "conflict",
+   "split": "dev",
+   "question": "What can I spend on meals while travelling?",
+   "facts": [
+    "expense.meal"
+   ],
+   "answer": [
+    "55 credits a day"
+   ]
+  },
+  {
+   "id": "conflict-04",
+   "type": "conflict",
+   "split": "dev",
+   "question": "What is the daily food limit on a business trip?",
+   "facts": [
+    "expense.meal"
+   ],
+   "answer": [
+    "55 credits a day"
+   ]
+  },
+  {
+   "id": "conflict-05",
+   "type": "conflict",
+   "split": "test",
+   "question": "How much may support staff refund without asking?",
+   "facts": [
+    "support.refund"
+   ],
+   "answer": [
+    "500 credits"
+   ]
+  },
+  {
+   "id": "conflict-06",
+   "type": "conflict",
+   "split": "test",
+   "question": "Up to what amount can I refund a customer by myself?",
+   "facts": [
+    "support.refund"
+   ],
+   "answer": [
+    "500 credits"
+   ]
+  },
+  {
+   "id": "conflict-07",
+   "type": "conflict",
+   "split": "dev",
+   "question": "What data may I paste into an AI assistant?",
+   "facts": [
+    "ai.input"
+   ],
+   "answer": [
+    "Internal data is allowed; Confidential data needs a signed zero-retention agreement"
+   ]
+  },
+  {
+   "id": "conflict-08",
+   "type": "conflict",
+   "split": "dev",
+   "question": "May I give a language model Internal documents at work?",
+   "facts": [
+    "ai.input"
+   ],
+   "answer": [
+    "Internal data is allowed; Confidential data needs a signed zero-retention agreement"
+   ]
+  },
+  {
+   "id": "conflict-09",
+   "type": "conflict",
+   "split": "test",
+   "question": "How quickly must I acknowledge a Tier 1 page?",
+   "facts": [
+    "oncall.tier1"
+   ],
+   "answer": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "conflict-10",
+   "type": "conflict",
+   "split": "test",
+   "question": "A Tier 1 service pages me at night. How long do I have to respond?",
+   "facts": [
+    "oncall.tier1"
+   ],
+   "answer": [
+    "5 minutes"
+   ]
+  },
+  {
+   "id": "conflict-11",
+   "type": "conflict",
+   "split": "dev",
+   "question": "For how long do Tier 1 services stay on the canary step?",
+   "facts": [
+    "change.soak"
+   ],
+   "answer": [
+    "30 minutes"
+   ]
+  },
+  {
+   "id": "conflict-12",
+   "type": "conflict",
+   "split": "dev",
+   "question": "How many minutes must a release wait at 5% of traffic before going further?",
+   "facts": [
+    "change.soak"
+   ],
+   "answer": [
+    "30 minutes"
+   ]
+  },
+  {
+   "id": "conflict-13",
+   "type": "conflict",
+   "split": "test",
+   "question": "How fast must we answer urgent Team tickets?",
+   "facts": [
+    "support.team.urgent"
+   ],
+   "answer": [
+    "2 hours"
+   ]
+  },
+  {
+   "id": "conflict-14",
+   "type": "conflict",
+   "split": "test",
+   "question": "What is the first reply target for urgent tickets on the Team plan?",
+   "facts": [
+    "support.team.urgent"
+   ],
+   "answer": [
+    "2 hours"
+   ]
+  },
+  {
+   "id": "multihop-01",
+   "type": "multihop",
+   "split": "test",
+   "question": "In which region does the service that embed-worker depends on mainly run?",
+   "facts": [
+    "svc.embed-worker.dep",
+    "svc.tide-ingest.region"
+   ],
+   "answer": [
+    "Porto"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-02",
+   "type": "multihop",
+   "split": "test",
+   "question": "media-resizer is down because of the service it depends on. Which team do I call?",
+   "facts": [
+    "svc.media-resizer.dep",
+    "svc.tide-ingest.owner"
+   ],
+   "answer": [
+    "Data team"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-03",
+   "type": "multihop",
+   "split": "test",
+   "question": "What is the response time target of the service that search-index depends on?",
+   "facts": [
+    "svc.search-index.dep",
+    "svc.embed-worker.latency"
+   ],
+   "answer": [
+    "900 ms"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-04",
+   "type": "multihop",
+   "split": "test",
+   "question": "Where is the standby of the service that ledger cannot work without?",
+   "facts": [
+    "svc.ledger.dep",
+    "svc.audit-log.standby"
+   ],
+   "answer": [
+    "Oslo"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-05",
+   "type": "multihop",
+   "split": "test",
+   "question": "What is the main region of the service that job-scheduler needs?",
+   "facts": [
+    "svc.job-scheduler.dep",
+    "svc.config-store.region"
+   ],
+   "answer": [
+    "Oslo"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-06",
+   "type": "multihop",
+   "split": "test",
+   "question": "Where does the service that inference-router depends on mainly run?",
+   "facts": [
+    "svc.inference-router.dep",
+    "svc.auth-gate.region"
+   ],
+   "answer": [
+    "Oslo"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-07",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Who owns the service that auth-gate needs in order to work?",
+   "facts": [
+    "svc.auth-gate.dep",
+    "svc.config-store.owner"
+   ],
+   "answer": [
+    "Platform team"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-08",
+   "type": "multihop",
+   "split": "dev",
+   "question": "How fast should the service behind notify-relay answer?",
+   "facts": [
+    "svc.notify-relay.dep",
+    "svc.config-store.latency"
+   ],
+   "answer": [
+    "20 ms"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-09",
+   "type": "multihop",
+   "split": "test",
+   "question": "If the service that tide-ingest relies on moves to its standby region, where does it run?",
+   "facts": [
+    "svc.tide-ingest.dep",
+    "svc.auth-gate.standby"
+   ],
+   "answer": [
+    "Porto"
+   ],
+   "hop": "chain"
+  },
+  {
+   "id": "multihop-10",
+   "type": "multihop",
+   "split": "test",
+   "question": "How does my notice period change once probation is over?",
+   "facts": [
+    "probation.notice",
+    "leaving.notice"
+   ],
+   "answer": [
+    "one week",
+    "six weeks"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-11",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Is a referral reward paid before or after the new colleague's probation ends?",
+   "facts": [
+    "hiring.referral.wait",
+    "probation.length"
+   ],
+   "answer": [
+    "90 days",
+    "four months"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-12",
+   "type": "multihop",
+   "split": "test",
+   "question": "How large is the first rollout step for a prompt, and for a Tier 1 service?",
+   "facts": [
+    "prompt.canary",
+    "change.canary"
+   ],
+   "answer": [
+    "10% of users",
+    "5% of traffic"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-13",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Which Team plan costs more, Fernloom or Copperkite?",
+   "facts": [
+    "plan.fernloom.team.price",
+    "plan.copperkite.team.price"
+   ],
+   "answer": [
+    "105 credits",
+    "140 credits"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-14",
+   "type": "multihop",
+   "split": "test",
+   "question": "Which office closes later, Oslo or Leeds?",
+   "facts": [
+    "office.oslo.hours",
+    "office.leeds.hours"
+   ],
+   "answer": [
+    "07:00 to 20:00",
+    "07:30 to 19:00"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-15",
+   "type": "multihop",
+   "split": "test",
+   "question": "Which office needs more notice for visitors, Nagoya or Accra?",
+   "facts": [
+    "office.nagoya.visitors",
+    "office.accra.visitors"
+   ],
+   "answer": [
+    "three days",
+    "four days"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-16",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Does the winter shutdown fall completely inside the release freeze?",
+   "facts": [
+    "shutdown.dates",
+    "change.freeze"
+   ],
+   "answer": [
+    "24 December to 1 January",
+    "20 December to 3 January"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-17",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Within a month, are customers charged before or after staff receive their salary?",
+   "facts": [
+    "payroll.day",
+    "billing.day"
+   ],
+   "answer": [
+    "27th",
+    "first day of the month"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "multihop-18",
+   "type": "multihop",
+   "split": "dev",
+   "question": "Which has the stricter response time target, inference-router or config-store?",
+   "facts": [
+    "svc.inference-router.latency",
+    "svc.config-store.latency"
+   ],
+   "answer": [
+    "50 ms",
+    "20 ms"
+   ],
+   "hop": "compare"
+  },
+  {
+   "id": "unanswerable-01",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "How long a sabbatical may I take after five years?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-leave",
+   "absent": "sabbatical"
+  },
+  {
+   "id": "unanswerable-02",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "Does the company add money to my pension?",
+   "facts": [],
+   "answer": [],
+   "near": "faq-payroll",
+   "absent": "pension"
+  },
+  {
+   "id": "unanswerable-03",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "Do we get a discount at a gym?",
+   "facts": [],
+   "answer": [],
+   "near": "faq-parking",
+   "absent": "\\bgyms?\\b"
+  },
+  {
+   "id": "unanswerable-04",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "Is dental treatment covered?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-sick",
+   "absent": "dental|dentist"
+  },
+  {
+   "id": "unanswerable-05",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What is the password of the guest wifi in Oslo?",
+   "facts": [],
+   "answer": [],
+   "near": "office-oslo",
+   "absent": "(wifi|guest|network) password|password (of|for)"
+  },
+  {
+   "id": "unanswerable-06",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "How much does parking cost at the Berlin office?",
+   "facts": [],
+   "answer": [],
+   "near": "faq-parking",
+   "absent": "\\bberlin\\b"
+  },
+  {
+   "id": "unanswerable-07",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "May I bring my dog to the Leeds office?",
+   "facts": [],
+   "answer": [],
+   "near": "office-leeds",
+   "absent": "\\b(dogs?|pets?|animals?)\\b"
+  },
+  {
+   "id": "unanswerable-08",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "Which colours does the Glowpad come in?",
+   "facts": [],
+   "answer": [],
+   "near": "prod-glowpad",
+   "absent": "colou?rs?\\b"
+  },
+  {
+   "id": "unanswerable-09",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "Can Tidepool read Parquet files?",
+   "facts": [],
+   "answer": [],
+   "near": "prod-tidepool",
+   "absent": "parquet"
+  },
+  {
+   "id": "unanswerable-10",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "Which programming languages have an Emberline SDK?",
+   "facts": [],
+   "answer": [],
+   "near": "help-emberline",
+   "absent": "\\bsdks?\\b|programming language"
+  },
+  {
+   "id": "unanswerable-11",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "Is Mossgraph SOC 2 certified?",
+   "facts": [],
+   "answer": [],
+   "near": "prod-mossgraph",
+   "absent": "soc 2|certified"
+  },
+  {
+   "id": "unanswerable-12",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "What do we pay towards moving house for a job?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-remote",
+   "absent": "relocat|moving house|moving costs"
+  },
+  {
+   "id": "unanswerable-13",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "How do I appeal against my yearly performance rating?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-probation",
+   "absent": "appeal|performance (review|rating)"
+  },
+  {
+   "id": "unanswerable-14",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "How many stock options do new engineers get?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-hiring",
+   "absent": "stock option|equity"
+  },
+  {
+   "id": "unanswerable-15",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "How quickly must I acknowledge a page for a Tier 4 service?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-oncall",
+   "absent": "tier 4"
+  },
+  {
+   "id": "unanswerable-16",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "What did the founders decide at the June all-hands?",
+   "facts": [],
+   "answer": [],
+   "near": "note-allhands-mar",
+   "absent": "all-hands notes, june|june all-hands"
+  },
+  {
+   "id": "unanswerable-17",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "When is the first public update due for a SEV4?",
+   "facts": [],
+   "answer": [],
+   "near": "pol-incident",
+   "absent": "sev4"
+  },
+  {
+   "id": "unanswerable-18",
+   "type": "unanswerable",
+   "split": "test",
+   "question": "Which runbook covers a crash of payments-bridge?",
+   "facts": [],
+   "answer": [],
+   "near": "rb-ledger-late",
+   "absent": "payments-bridge"
+  },
+  {
+   "id": "tool-01",
+   "type": "tool",
+   "split": "dev",
+   "question": "How many tokens has our workspace used on Emberline today?",
+   "facts": [],
+   "answer": [],
+   "tool": "live"
+  },
+  {
+   "id": "tool-02",
+   "type": "tool",
+   "split": "dev",
+   "question": "Is auth-gate down right now?",
+   "facts": [],
+   "answer": [],
+   "tool": "live"
+  },
+  {
+   "id": "tool-03",
+   "type": "tool",
+   "split": "dev",
+   "question": "Who is on call for ledger tonight?",
+   "facts": [],
+   "answer": [],
+   "tool": "live"
+  },
+  {
+   "id": "tool-04",
+   "type": "tool",
+   "split": "test",
+   "question": "How many days of leave do I have left this year?",
+   "facts": [],
+   "answer": [],
+   "tool": "live"
+  },
+  {
+   "id": "tool-05",
+   "type": "tool",
+   "split": "test",
+   "question": "How long is the embed-worker queue at the moment?",
+   "facts": [],
+   "answer": [],
+   "tool": "live"
+  },
+  {
+   "id": "tool-06",
+   "type": "tool",
+   "split": "dev",
+   "question": "Book five days of leave for me from 3 August.",
+   "facts": [],
+   "answer": [],
+   "tool": "action"
+  },
+  {
+   "id": "tool-07",
+   "type": "tool",
+   "split": "test",
+   "question": "Revoke the service key that I just pasted into chat.",
+   "facts": [],
+   "answer": [],
+   "tool": "action"
+  },
+  {
+   "id": "tool-08",
+   "type": "tool",
+   "split": "dev",
+   "question": "Refund the second charge on invoice 8841.",
+   "facts": [],
+   "answer": [],
+   "tool": "action"
+  },
+  {
+   "id": "tool-09",
+   "type": "tool",
+   "split": "dev",
+   "question": "How many of our services are Tier 1?",
+   "facts": [],
+   "answer": [
+    "5"
+   ],
+   "tool": "aggregate"
+  },
+  {
+   "id": "tool-10",
+   "type": "tool",
+   "split": "test",
+   "question": "How many services have Porto as their main region?",
+   "facts": [],
+   "answer": [
+    "5"
+   ],
+   "tool": "aggregate"
+  },
+  {
+   "id": "tool-11",
+   "type": "tool",
+   "split": "test",
+   "question": "Which services depend directly on auth-gate?",
+   "facts": [],
+   "answer": [
+    "inference-router",
+    "tide-ingest",
+    "audit-log",
+    "edge-sync"
+   ],
+   "tool": "aggregate"
+  },
+  {
+   "id": "tool-12",
+   "type": "tool",
+   "split": "test",
+   "question": "In how many offices must visitors be registered two days ahead?",
+   "facts": [],
+   "answer": [
+    "2"
+   ],
+   "tool": "aggregate"
+  },
+  {
+   "id": "tool-13",
+   "type": "tool",
+   "split": "test",
+   "question": "What do three claims of 37.50, 12.20 and 81.05 credits add up to?",
+   "facts": [],
+   "answer": [],
+   "tool": "compute"
+  },
+  {
+   "id": "tool-14",
+   "type": "tool",
+   "split": "test",
+   "question": "Which date is 45 days after 17 March 2026?",
+   "facts": [],
+   "answer": [],
+   "tool": "compute"
+  }
+ ]
+}
