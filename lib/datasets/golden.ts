@@ -1,6 +1,7 @@
 import golden from "@/content/datasets/handbook-golden.json";
 import { HANDBOOK_DOCS, handbookDoc, handbookSections, type HandbookDoc } from "@/lib/datasets/handbook";
 import { HANDBOOK_FACTS, HANDBOOK_FAMILIES, type FactPlace } from "@/lib/datasets/handbookLabels";
+import { contentTokens, textUnits, type Span } from "@/lib/solvers/retrieval";
 
 /**
  * The golden set for the Retrieval Reef: original questions about the Lumen Labs Handbook, labelled by fact id
@@ -42,17 +43,34 @@ export type SectionKey = string;
 export const sectionKey = (doc: string, heading: string): SectionKey => `${doc}#${heading}`;
 const keys = (places: readonly FactPlace[]) => [...new Set(places.map((p) => sectionKey(p.doc, p.section)))];
 
-/** For each fact the question needs, the sections that state it. One section of each group is enough. */
-export function relevantSections(q: Pick<GoldenQuestion, "facts" | "asOf">): SectionKey[][] {
+/** For each fact the question needs, the places that state it: today's, or those in force on the date asked about. */
+function relevantPlaces(q: Pick<GoldenQuestion, "facts" | "asOf">): FactPlace[][] {
   return q.facts.map((id) => {
     const f = HANDBOOK_FACTS[id];
-    if (!q.asOf) return keys(f.stated);
+    if (!q.asOf) return f.stated;
     const date = q.asOf;
-    return keys(f.outdated.filter((o) => {
+    return f.outdated.filter((o) => {
       const d = handbookDoc(o.doc);
       return d.effective <= date && date < handbookDoc(d.supersededBy!).effective;
-    }));
+    });
   });
+}
+
+/** For each fact the question needs, the sections that state it. One section of each group is enough. */
+export const relevantSections = (q: Pick<GoldenQuestion, "facts" | "asOf">): SectionKey[][] => relevantPlaces(q).map(keys);
+
+const UNITS = new Map<string, Span[]>();
+/**
+ * For each fact the question needs, the sentences, list items or table rows that state it. A chunk of any size can be scored
+ * against these. The whole unit is required, not just the value: a chunk that holds only "10:00" answers nothing.
+ */
+export function relevantUnits(q: Pick<GoldenQuestion, "facts" | "asOf">): (Span & { doc: string })[][] {
+  return relevantPlaces(q).map((places) => places.map((p) => {
+    if (!UNITS.has(p.doc)) UNITS.set(p.doc, textUnits(handbookDoc(p.doc).body));
+    const unit = UNITS.get(p.doc)!.find((u) => u.start <= p.start && p.end <= u.end);
+    if (!unit) throw new Error(`the value at ${p.doc}:${p.start} is not inside one unit`);
+    return { doc: p.doc, ...unit };
+  }));
 }
 
 /**
@@ -74,16 +92,8 @@ export function trapSections(q: Pick<GoldenQuestion, "facts" | "asOf" | "type">)
   return [...new Set(out)].filter((k) => !good.has(k));
 }
 
-const STOP = new Set(("a about after all am an and any are as at be because been before by can could did do does during each every for from " +
-  "get gets had has have here how i if in into is it its just like may me more most much many must my need no nobody not of off on once one " +
-  "or our out over own s same should so some someone still such t than that the their them then there these they this those to too under " +
-  "until up us was we were what when where whether which while who will with within without would you your").split(" "));
-
-/** Lowercase content words with common endings removed ("releases" and "release" match). Deliberately crude. */
-export function contentWords(text: string): Set<string> {
-  const words = text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-  return new Set(words.filter((w) => !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/(?:ies|es|s|ed|ing|e|y)$/, "") : w.replace(/s$/, ""))));
-}
+/** The set of a text's content words (see `contentTokens`). */
+export const contentWords = (text: string): Set<string> => new Set(contentTokens(text));
 
 export type IndexedSection = { key: SectionKey; words: Set<string> };
 

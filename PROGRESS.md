@@ -1611,3 +1611,32 @@ Append a dated entry after every run: what changed, how it was verified (command
   - exact and family are not hard for word search. They are there to catch pipelines that rely on vectors alone or drop titles;
   - in a throwaway trial, LSA did not clearly beat BM25 on paraphrases (recall@5 up to 0.47 against 0.44). F3 must measure this properly before a lesson claims that LSA embeddings handle synonyms.
 - Next: F3 (Retrieval Reef). It needs splitting first.
+
+## 2026-12-25: F3a Lexical retrieval solvers
+
+- Split F3 (Retrieval Reef) into nine boxes, F3a to F3i.
+- `lib/solvers/retrieval.ts`: fixed, sentence, recursive and structure-aware chunkers that keep exact character offsets (a split table keeps its header row as context), the shared tokenizer, BM25 with a per-term explanation, and metrics that count facts instead of chunks. A lost fact is reported as "cut" (no chunk holds the whole statement) or "missed" (ranked too low).
+- `lib/datasets/goldenEval.ts` scores any pipeline on the golden set, at a fixed k or at a word budget. A chunk counts only if it holds the whole sentence, list item or table row that states the fact.
+- Recall on the dev split with BM25 and titles (pinned in `tests/retrieval-solvers.test.ts`):
+
+| Chunker | Facts cut per question | Recall, 5 chunks | Recall, 150 words |
+| --- | --- | --- | --- |
+| fixed 30 words | 0.37 | 0.58 | 0.56 |
+| fixed 30, overlap 15 | 0 | 0.77 | 0.73 |
+| sentences, up to 30 | 0 | 0.78 | 0.80 |
+| recursive, up to 30 | 0 | 0.79 | 0.79 |
+| sections | 0 | 0.82 | 0.82 |
+| whole documents | 0 | 0.92 | 0.69 |
+
+- What this means for the lessons (also written into CURRICULUM A2):
+  - whole documents look best at five chunks, but five documents are far more text than five sections. At 150 words the order flips on dev;
+  - that flip is **not confirmed** on the held-out split. Sections answer 78% of questions and whole documents 71%, with paired p = 0.19. No lesson may claim that sections win on this corpus;
+  - k1 and b hardly matter here (within 0.05 recall for every setting tried);
+  - BM25 over sections barely improves on the word-overlap baseline: paraphrased recall@5 0.44 against 0.39, conflict 0.71 against 0.64, the other types unchanged.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. F3 is the RAG region, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (79 files, 1324 pass, including BM25 against an independent Python implementation), content:verify (all ok), build, build:pages (329 files precached). No screenshots: nothing on screen changed, and no page imports the solvers yet.
+- Known gaps:
+  - no semantic chunker (it needs embeddings, so F3b at the earliest);
+  - the sentence splitter does not know abbreviations. Every fact in the golden set lies inside one unit, which a test checks;
+  - the handbook's documents are short (up to 138 words), so results about chunk size will not carry over to long documents.
+- Next: F3b (LSA, hybrid fusion and reranking solvers).
