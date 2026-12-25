@@ -17,3 +17,4 @@ export * as pretrain from "./pretrain";
 export * as tuning from "./tuning";
 export * as serving from "./serving";
 export * as prompting from "./prompting";
+export * as retrieval from "./retrieval";

@@ -225,7 +225,16 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
 - [x] F2. Lumen Labs Handbook corpus + golden set, split into:
   - [x] F2a. (done 2026-12-24) The corpus: 142 original documents (18 superseded versions, 7 planted conflicts, 3 near-duplicate families) from marked-up sources (`scripts/data/gen-handbook.mjs`), with a separate, computed answer key of 343 facts and their exact character ranges (`lib/datasets/handbook.ts`, `handbookLabels.ts`).
   - [x] F2b. (done 2026-12-25) The golden set: 210 original questions in 9 types (direct, paraphrased, exact, family, outdated, conflict, multi-hop, unanswerable, tool), labelled by fact id (`scripts/data/gen-golden.mjs`, `lib/datasets/golden.ts`), with computed answers, relevant and misleading sections, a dev/test split that shares no fact, and a word-overlap baseline per type.
-- [ ] F3. Retrieval Reef (A2): chunkers, BM25, LSA embeddings, hybrid + RRF, reranker, metrics, scenarios (split across runs)
+- [ ] F3. Retrieval Reef (A2), split into:
+  - [x] F3a. (done 2026-12-25) Lexical retrieval solvers (`lib/solvers/retrieval.ts`): fixed, sentence, recursive and structure-aware chunkers with exact offsets, BM25 with a per-term explanation, fact-level metrics (recall, complete, MRR, nDCG, "cut" vs "missed") and a word-budget cutoff; the golden-set harness (`lib/datasets/goldenEval.ts`) and measurements per chunker and question type.
+  - [ ] F3b. Dense, hybrid and reranking solvers: TF-IDF + truncated SVD (LSA) with query fold-in, cosine ranking, RRF, a feature-based reranker, a metadata filter for the version in force on a date. Measure each on the golden set with the F3a harness (tune on dev, report on test, paired tests), including whether LSA helps paraphrases at all. Native numpy cross-checks.
+  - [ ] F3c. Lab module 25 `forge-bm25` (Python: chunker with offsets, inverted index, BM25, recall@k and MRR; hidden tests, known-wrong versions).
+  - [ ] F3d. Lab module 26 `forge-hybrid` (numpy: LSA embeddings, cosine top-k, RRF; hidden tests, known-wrong versions).
+  - [ ] F3e. `retrieval` lessons + deck (`scripts/gen-retrieval.mjs`, computed natively, solver-checked; ANN indexes and pgvector facts web-checked and dated), `rag-retrieval` Readiness skill.
+  - [ ] F3f. The `/reef` pipeline bench: pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type and inspect each miss.
+  - [ ] F3g. Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
+  - [ ] F3h. Region art: tileset + preview map, guardian sprite, two trainers + battle backdrop (one sub-box each).
+  - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
 - [ ] F5. Agent Arcology (A3): the scripted fake LLM, the agent-loop lab, trace-debugging puzzles, guardrails, MCP lessons (web-checked)
 - [ ] F6. Safety Sanctum (A6): the attack suite and defence pipeline
