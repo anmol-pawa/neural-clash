@@ -1579,3 +1579,35 @@ Append a dated entry after every run: what changed, how it was verified (command
   - only marked facts are checked for contradictions; the unmarked prose was written with care but is not machine-checked;
   - the documents are short (62 to 138 words, median 96), so chunk size will matter less here than in a real knowledge base. F3 should measure this before a lesson makes claims about chunking.
 - Next: F2b (the golden set).
+
+## 2026-12-25: F2b Handbook golden set
+
+- 210 original questions about the Lumen Labs Handbook in 9 types (`scripts/data/golden/questions.txt`, `scripts/data/gen-golden.mjs`, `lib/datasets/golden.ts`). This finishes F2.
+- Questions are labelled with fact ids. Answers, relevant sections and misleading sections are looked up in the handbook's answer key, so no answer is typed by hand. Six questions ask about a past date and expect the rule in force then.
+- Each type isolates one difficulty. The 36 direct and 36 paraphrased questions ask for the same facts, so the gap between them comes from wording alone.
+- The dev/test split (84/126) shares no fact.
+- Word-overlap baseline over all sections and versions, with document titles (pinned in `tests/golden.test.ts`):
+
+| Type | Fact recall@5 | All facts in the top 5 | A misleading section ranks above the right one |
+| --- | --- | --- | --- |
+| direct | 1.00 | 1.00 | 0.00 |
+| exact | 0.95 | 0.95 | 0.00 |
+| family | 1.00 | 1.00 | 0.00 |
+| outdated | 0.96 | 0.96 | 0.25 |
+| conflict | 0.64 | 0.64 | 0.71 |
+| multi-hop | 0.61 | 0.33 | 0.00 |
+| paraphrased | 0.39 | 0.39 | 0.00 |
+
+- Two results for F3 lessons, both tested:
+  - family questions are easy only while each section carries its document's title; without it, the right section comes first less than half the time;
+  - removing superseded versions fixes the questions about today's rules, makes the dated ones impossible, and does nothing for conflicts.
+- Two problems found and fixed on the way:
+  - the first paraphrases shared no word with their source, and BM25 and LSA also scored 0 on them, so they could not separate a good retriever from a bad one. Each now keeps at least one content word;
+  - "Which services stop working if auth-gate is down?" listed only direct dependants, although failures cascade. It now asks about direct dependencies.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. F3 starts the RAG region, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH` for the tests and content:verify): lint (0 errors), typecheck, test (78 files, 1300 pass), content:verify (all 60 packages ok), build, build:pages (329 files precached). No screenshots: nothing on screen changed, and no page imports the golden set yet. On a fresh clone, run `npm run stage:pyodide` and `stage:clang` (or `build`) before `npm test`.
+- Known gaps:
+  - "unanswerable" is checked with a word pattern per question, not by a full reading of the corpus;
+  - exact and family are not hard for word search. They are there to catch pipelines that rely on vectors alone or drop titles;
+  - in a throwaway trial, LSA did not clearly beat BM25 on paraphrases (recall@5 up to 0.47 against 0.44). F3 must measure this properly before a lesson claims that LSA embeddings handle synonyms.
+- Next: F3 (Retrieval Reef). It needs splitting first.

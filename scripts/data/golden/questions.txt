@@ -1,0 +1,192 @@
+# Golden questions for the Lumen Labs Handbook. Read by scripts/data/gen-golden.mjs, which explains the format.
+# Add new questions at the end of a type: ids are numbered within a type, in this order.
+
+== paired
+sick.report | By what time on the first day must I message my lead that I am sick? | I woke up ill today. What is the latest I can message my manager?
+sick.paid | For how long is sick leave paid in full in a rolling year? | If I am sick for months, when does my salary drop?
+hiring.stages | How many stages does an interview loop have? | How many rounds does an interview with us have?
+hiring.decision | Within how many working days of the last interview does the hiring lead decide? | After the last interview, how soon do applicants hear from us?
+hiring.referral | How many credits do staff receive when they refer a successful candidate? | What bonus do I get when a colleague I suggested joins?
+probation.length | How many months does probation last? | How many months is the trial period for a new starter?
+leaving.equipment | Within how many days must leavers return their laptop and security key? | I quit. What is the deadline for sending my laptop back?
+learning.conference | Up to how many credits is one conference a year covered? | How much will the company spend on sending me to a conference?
+oss.legal | Within how many working days does Legal answer about copyleft licences? | I want to add a library with a GPL licence. How fast will the lawyers reply?
+sla.claim | Within how many days of the end of the affected month must a customer ask for service credits? | Our client had downtime in spring. When is it too late to claim compensation?
+conduct.gift | Gifts from suppliers worth more than how many credits should I decline? | A vendor sent me expensive wine. Above what price must I refuse a gift?
+privacy.breach | Within how many hours must the regulator be told about a personal data breach? | Personal records may have leaked. How quickly must the authorities hear from us?
+meeting.quiet | Which day has no internal meetings? | When can I count on nobody inviting me to meetings?
+data.default | How should I treat data without a label until its owner decides? | This spreadsheet carries no label. How secret should I assume it is?
+change.freeze | What are the dates of the freeze, when no releases go out except approved fixes? | Which weeks around New Year are off limits for releases?
+join.buddy | At what time does the buddy from another team meet me on day one? | When do I meet the colleague who will help me settle in?
+laptop.cycle | How often are laptops replaced with a new one? | My laptop is ageing. After how long am I due another?
+vpn.session | How long do sessions on the private network last? | After how long does the network log me out?
+key.count | How many security keys should I have? | Is a single key enough, or do I need spares?
+billing.grace | For how many days do we retry a failed payment before the workspace becomes read-only? | A client's payment was declined. How long until they can no longer edit anything?
+refund.card | How many working days do card refunds take to arrive? | How soon will a shopper see a refund on their statement?
+interview.notes | When are my interview notes due? | I just spoke with an applicant. How quickly must I hand in my notes?
+dataset.synthetic | On which day are the synthetic sets for a test system rebuilt? | When does the fake data for trying things out get refreshed?
+payroll.day | On which day of each month is salary paid? | When does my salary reach my bank account?
+payroll.cutoff | Before which day must I write to payroll if my payslip looks wrong? | I was underpaid. What is the latest date to tell payroll and have it fixed without waiting?
+press.slides | How long before the event must I send my slides for a talk to Legal? | I was invited to speak at an event. When do the lawyers need my deck?
+review.size | Under how many lines should I keep a change for code review? | How big can a change be before people stop reading it carefully?
+test.flaky | Within how many working days must a flaky test be fixed? | A test passes on one attempt and breaks on the next. How long may it stay like that?
+api.deprecate | How long ahead must we announce that we are retiring an endpoint? | How much notice do integrators get before we switch off an old endpoint?
+cost.untagged | After how many days are untagged resources switched off? | I forgot to say which team owns my virtual machine. When does it get shut down?
+device.report | Within how long of noticing a lost or stolen device must I call the Security desk? | I left my computer on a train. How fast must I call someone?
+glowpad.battery | For how many hours of steady use does the Glowpad battery last? | How long will a Glowpad run away from a charger?
+tidepool.file | How big may one file in Tidepool be? | How many gigabytes can a single archive in Tidepool be?
+quillcast.versions | How many versions of a prompt are kept in Quillcast? | How far back can I undo edits to my prompt?
+fernloom.raters | How many raters does each item in Fernloom go to? | How many people independently judge the same item?
+copperkite.run | How long does a typical Copperkite run take? | How long should I wait for Copperkite to shrink a model?
+
+== exact
+emberline.window | Over what period does the limit behind error 429 count requests? | error 429
+rb.router.memory | Above what level of cache memory use do we get error 504? | error 504
+rb.embed.keep | After fixing "dimension mismatch", how long do I keep the old index? | dimension mismatch
+rb.auth.refresh | How long does `keys refresh` take? | keys refresh
+rb.ingest.fail | After how many "checksum mismatch" failures in a day do we replace a machine? | checksum mismatch
+copperkite.loss | Which acceptable loss should I start with after "no candidate passed"? | no candidate passed
+fernloom.stale | A project is stuck at 99%. After how long is its owner reminded? | 99%
+rb.edge.admit | How many devices a second does admission control let in? | admission control
+copperkite.lastlayer | If per-channel scaling is not enough, how should the last layer be stored? | per-channel
+api.idempotency | For how long do we remember an idempotency key? | idempotency key
+fernloom.import | How many rows of CSV can I import at a time? | CSV
+rb.notify.dedupe | For how long does the duplicate filter remember a message id? | duplicate filter
+rb.media.pixels | What does the pixel limit reject? | pixel limit
+migration.lag | At what replica lag should a backfill pause? | replica lag
+glowpad.queue | I am in Settings, then Sync. For how long does the device keep these results? | Settings, then Sync
+rb.media.job | After how long should a job move to the large-image lane? | large-image lane
+rb.audit.buffer | Before I write a gap record: how long do senders keep events locally? | gap record
+rb.audit.hot | Which events have not moved to cold storage yet? | cold storage
+api.page | How many items at most does an endpoint with cursors return? | cursors
+rb.ingest.disk | Uploads stay at 0%. At what staging disk use do they pause? | 0%
+
+== family
+svc.auth-gate.latency | Within what time should auth-gate finish 95 of 100 requests?
+svc.search-index.standby | What is the standby region of search-index?
+svc.media-resizer.owner | Which team owns media-resizer?
+svc.job-scheduler.tier | Which tier is job-scheduler?
+svc.audit-log.region | What is the main region of audit-log?
+svc.edge-sync.region | Where does edge-sync mainly run?
+svc.notify-relay.latency | What is the response time target of notify-relay?
+svc.config-store.standby | Which regions are on standby for config-store?
+svc.ledger.owner | Who owns the ledger service?
+svc.inference-router.standby | What is the standby region of inference-router?
+svc.tide-ingest.latency | How quickly should tide-ingest finish 95 of 100 requests?
+svc.embed-worker.tier | Which tier is the embed-worker service?
+plan.glowpad.team.price | What does the Glowpad Team plan cost a month?
+plan.glowpad.starter.limit | How many devices are included in the Starter plan of Glowpad?
+plan.quillcast.ent.price | What is the price of Quillcast Enterprise?
+plan.quillcast.team.limit | How many live prompts does the Quillcast Team plan include?
+plan.fernloom.starter.price | How many credits a month is Fernloom Starter?
+plan.fernloom.team.limit | How many raters are included with Fernloom Team?
+plan.copperkite.team.price | What is the monthly price of the Copperkite Team plan?
+plan.copperkite.starter.limit | How many packing runs come with Copperkite Starter?
+plan.copperkite.ent.price | What does Copperkite Enterprise cost?
+office.oslo.floor | On which floor is reception in Oslo?
+office.porto.hours | When do the doors open and close in Porto?
+office.nagoya.wifi | Which wifi network do staff use in Nagoya?
+office.leeds.quiet | What is the quiet room in the Leeds office called?
+office.montevideo.visitors | How far ahead do I register visitors in Montevideo?
+office.accra.lunch | When is lunch served in the Accra office?
+office.nagoya.meeting | Where do we meet after leaving the Nagoya office in an emergency?
+office.montevideo.floor | Which floor is the Montevideo reception on?
+office.accra.wifi | What is the staff wifi called in Accra?
+
+== outdated
+leave.days | How many days of paid leave do full-time staff receive each calendar year?
+leave.carryover | How many days of unused leave move into the next year?
+parental.weeks | How many weeks may each parent take at full pay?
+remote.stipend | How many credits do new remote staff receive for a desk, chair and screen?
+expense.deadline | Within how many days of a purchase must I submit receipts?
+travel.hotel | What is the cap on hotel rooms per night?
+travel.advance | How many days before departure should I book through the travel desk?
+purchase.director | Up to what yearly cost can a director approve a purchase?
+access.prod | After how many hours does production access expire?
+secrets.rotate | How often do service keys rotate?
+retention.logs | For how many days are request logs kept?
+ai.evalset | How many labelled cases does the evaluation set of a new model feature need?
+incident.sev1.update | How soon after a SEV1 is the first public update due?
+oncall.pay | How much does a week on call pay?
+vuln.critical | Within what time must a critical vulnerability be fixed?
+support.ent.urgent | What is the first reply target for an urgent Enterprise ticket?
+plan.tidepool.starter.limit | How much storage does the Tidepool Starter plan include?
+plan.mossgraph.team.limit | How many documents does the Mossgraph Team plan include?
+access.mfa | In June 2025, what did sign-in need besides single sign-on? | 2025-06-30
+expense.payday | On which day of the month were approved claims paid in June 2025? | 2025-06-30
+retention.tickets | How long did we keep support tickets under the rules of June 2025? | 2025-06-30
+oncall.frequency | In June 2025, nobody was on call more than one week in how many? | 2025-06-30
+vuln.high | A High vulnerability was confirmed in June 2025. Within what time did it have to be fixed? | 2025-06-30
+plan.emberline.team.limit | How many requests a minute did the Emberline Team plan include in June 2025? | 2025-06-30
+
+== conflict
+remote.abroad | For how many days a year may I work from another country?
+remote.abroad | I would like to work from abroad this winter. How many days are allowed?
+expense.meal | What can I spend on meals while travelling?
+expense.meal | What is the daily food limit on a business trip?
+support.refund | How much may support staff refund without asking?
+support.refund | Up to what amount can I refund a customer by myself?
+ai.input | What data may I paste into an AI assistant?
+ai.input | May I give a language model Internal documents at work?
+oncall.tier1 | How quickly must I acknowledge a Tier 1 page?
+oncall.tier1 | A Tier 1 service pages me at night. How long do I have to respond?
+change.soak | For how long do Tier 1 services stay on the canary step?
+change.soak | How many minutes must a release wait at 5% of traffic before going further?
+support.team.urgent | How fast must we answer urgent Team tickets?
+support.team.urgent | What is the first reply target for urgent tickets on the Team plan?
+
+== multihop
+svc.embed-worker.dep > svc.tide-ingest.region | In which region does the service that embed-worker depends on mainly run?
+svc.media-resizer.dep > svc.tide-ingest.owner | media-resizer is down because of the service it depends on. Which team do I call?
+svc.search-index.dep > svc.embed-worker.latency | What is the response time target of the service that search-index depends on?
+svc.ledger.dep > svc.audit-log.standby | Where is the standby of the service that ledger cannot work without?
+svc.job-scheduler.dep > svc.config-store.region | What is the main region of the service that job-scheduler needs?
+svc.inference-router.dep > svc.auth-gate.region | Where does the service that inference-router depends on mainly run?
+svc.auth-gate.dep > svc.config-store.owner | Who owns the service that auth-gate needs in order to work?
+svc.notify-relay.dep > svc.config-store.latency | How fast should the service behind notify-relay answer?
+svc.tide-ingest.dep > svc.auth-gate.standby | If the service that tide-ingest relies on moves to its standby region, where does it run?
+probation.notice + leaving.notice | How does my notice period change once probation is over?
+hiring.referral.wait + probation.length | Is a referral reward paid before or after the new colleague's probation ends?
+prompt.canary + change.canary | How large is the first rollout step for a prompt, and for a Tier 1 service?
+plan.fernloom.team.price + plan.copperkite.team.price | Which Team plan costs more, Fernloom or Copperkite?
+office.oslo.hours + office.leeds.hours | Which office closes later, Oslo or Leeds?
+office.nagoya.visitors + office.accra.visitors | Which office needs more notice for visitors, Nagoya or Accra?
+shutdown.dates + change.freeze | Does the winter shutdown fall completely inside the release freeze?
+payroll.day + billing.day | Within a month, are customers charged before or after staff receive their salary?
+svc.inference-router.latency + svc.config-store.latency | Which has the stricter response time target, inference-router or config-store?
+
+== unanswerable
+pol-leave | How long a sabbatical may I take after five years? | sabbatical
+faq-payroll | Does the company add money to my pension? | pension
+faq-parking | Do we get a discount at a gym? | \bgyms?\b
+pol-sick | Is dental treatment covered? | dental|dentist
+office-oslo | What is the password of the guest wifi in Oslo? | (wifi|guest|network) password|password (of|for)
+faq-parking | How much does parking cost at the Berlin office? | \bberlin\b
+office-leeds | May I bring my dog to the Leeds office? | \b(dogs?|pets?|animals?)\b
+prod-glowpad | Which colours does the Glowpad come in? | colou?rs?\b
+prod-tidepool | Can Tidepool read Parquet files? | parquet
+help-emberline | Which programming languages have an Emberline SDK? | \bsdks?\b|programming language
+prod-mossgraph | Is Mossgraph SOC 2 certified? | soc 2|certified
+pol-remote | What do we pay towards moving house for a job? | relocat|moving house|moving costs
+pol-probation | How do I appeal against my yearly performance rating? | appeal|performance (review|rating)
+pol-hiring | How many stock options do new engineers get? | stock option|equity
+pol-oncall | How quickly must I acknowledge a page for a Tier 4 service? | tier 4
+note-allhands-mar | What did the founders decide at the June all-hands? | all-hands notes, june|june all-hands
+pol-incident | When is the first public update due for a SEV4? | sev4
+rb-ledger-late | Which runbook covers a crash of payments-bridge? | payments-bridge
+
+== tool
+live | How many tokens has our workspace used on Emberline today?
+live | Is auth-gate down right now?
+live | Who is on call for ledger tonight?
+live | How many days of leave do I have left this year?
+live | How long is the embed-worker queue at the moment?
+action | Book five days of leave for me from 3 August.
+action | Revoke the service key that I just pasted into chat.
+action | Refund the second charge on invoice 8841.
+aggregate | How many of our services are Tier 1? | count svc.*.tier = Tier 1
+aggregate | How many services have Porto as their main region? | count svc.*.region = Porto
+aggregate | Which services depend directly on auth-gate? | list svc.*.dep = auth-gate
+aggregate | In how many offices must visitors be registered two days ahead? | count office.*.visitors = two days
+compute | What do three claims of 37.50, 12.20 and 81.05 credits add up to?
+compute | Which date is 45 days after 17 March 2026?
