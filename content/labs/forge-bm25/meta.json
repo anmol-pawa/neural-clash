@@ -1,0 +1,50 @@
+{
+  "id": "forge-bm25",
+  "title": "Forge 25: BM25 search (chunks with offsets, an inverted index, recall@k and MRR)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "chunk_fixed",
+    "pack_units",
+    "build_index",
+    "idf",
+    "bm25_scores",
+    "search",
+    "stated_facts",
+    "recall_at_k",
+    "mean_reciprocal_rank"
+  ],
+  "wrong": {
+    "average_over_vocabulary.py": "divides the token count by the number of distinct terms instead of the number of documents",
+    "chunk_drops_short_tail.py": "emits only full windows, so the last words of most documents are never indexed",
+    "chunk_no_validation.py": "accepts overlap >= size, which stops the window from moving forward",
+    "chunk_offsets_from_joined_words.py": "adds up word lengths plus one space each, so offsets drift as soon as the text has a line break or a double space",
+    "chunk_overlap_ignored.py": "advances by the full size, so a fact on a boundary is still cut in two",
+    "chunk_redundant_tail.py": "keeps going after a chunk has reached the last word, so overlap leaves a final chunk that only repeats the end of the one before it",
+    "fact_first_place_only.py": "looks only at the first place a fact is stated, so a correct chunk from a second document counts as a miss",
+    "fact_ignores_document.py": "compares offsets but not documents, so a chunk at the same position in another document gets the credit",
+    "fact_partial_overlap.py": "counts any overlap, so a chunk that holds half of the sentence gets credit for a fact the model cannot read",
+    "idf_can_go_negative.py": "leaves out the 1 + inside the logarithm, so a term found in more than half of the documents lowers the score of every document that contains it",
+    "length_ratio_inverted.py": "divides the average by the length, which rewards long documents instead of holding them back",
+    "mrr_adds_every_hit.py": "adds 1/rank for every relevant result instead of stopping at the first",
+    "mrr_skips_failures.py": "averages only the questions where something was found, so a retriever that fails on half of them can still score 1",
+    "no_length_normalisation.py": "drops the length factor, so long documents win simply by containing more words",
+    "pack_drops_long_unit.py": "skips a sentence that is longer than the budget, silently losing its facts",
+    "pack_never_resets.py": "does not restart the word count for a new chunk, so every unit after the first full chunk ends up alone",
+    "pack_strict_budget.py": "uses < instead of <=, so a chunk that would fit the budget exactly is split",
+    "postings_one_per_occurrence.py": "adds a posting for every occurrence, so document frequency counts repeats and a word used often in one document looks common everywhere",
+    "query_repeats_dropped.py": "turns the query into a set, so a token repeated in the query counts once",
+    "recall_counts_repeats.py": "adds up facts per chunk, so two chunks with the same fact count twice and recall can pass 1",
+    "recall_is_precision.py": "divides by k instead of by the number of needed facts, which is closer to precision",
+    "search_returns_non_matches.py": "fills up to k with documents that score 0, so a question about nothing in the corpus still gets confident-looking results",
+    "search_ties_reversed.py": "sorts (score, index) pairs in reverse, so ties go to the higher index",
+    "tf_not_saturated.py": "multiplies by the raw count, so a document that repeats one query word beats a document that matches several",
+    "unknown_term_crashes.py": "looks the term up without a default, so one word that is not in the index makes the whole search fail"
+  },
+  "hints": [
+    "chunk_fixed: get every word's offsets with [m.span() for m in re.finditer(r\"\\S+\", text)], then step i over range(0, len(words), size - overlap). A chunk is (start of words[i], end of the last word in the window). Break once the window reaches the last word. pack_units: keep a running word count for the open chunk; extend its end while the count fits, otherwise open a new chunk and restart the count.",
+    "build_index: count one document at a time in a small dict, then append one (doc, count) pair per distinct term to its postings list. Document frequency is then simply len(postings[term]). Take lengths from the token lists, repeats included.",
+    "bm25_scores: start from a list of zeros. For each query token (do not deduplicate) fetch index[\"postings\"].get(t, []), compute idf once from the list's length, then add one contribution per (doc, tf) pair. search: keep the docs with score > 0 and sort by the key (-score, doc).",
+    "stated_facts: a place (d, s, e) is inside a chunk (doc, start, end) when doc == d and start <= s and e <= end; any place of the fact will do. recall_at_k: take the union of the sets of the first k results, then divide its size by n_facts. mean_reciprocal_rank: enumerate(ranked, start=1), add 1 / rank at the first chunk whose set is not empty, break, and divide by the number of questions, failures included."
+  ]
+}

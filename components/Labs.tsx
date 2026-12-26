@@ -7,6 +7,7 @@ import KvBenchPanel from "@/components/KvBenchPanel";
 import { buyHint, hintCost, MODES, MODE_INFO, reward } from "@/lib/economy/economy";
 import { LABS, labById, labTask, labsByPhase } from "@/lib/labs/catalog";
 import { getSaveManager, useSave } from "@/lib/save/react";
+import { lessonBlocks } from "@/lib/labs/lessonBlocks";
 import { review } from "@/lib/srs/srs";
 import { useNow } from "@/lib/sync/useNow";
 import { staleLabIds } from "@/lib/sync/sync";
@@ -15,24 +16,40 @@ function Rich({ text }: { text: string }) {
   return <>{text.split("`").map((part, i) => (i % 2 ? <code key={i} className="rounded bg-black/50 px-1 text-indigo-200">{part}</code> : part.replace(/\*+/g, "")))}</>;
 }
 
-/** Lesson markdown-lite: `# ` title is dropped, blank-line separated paragraphs, `inline code` and **bold** kept simple. */
+/** Lesson markdown-lite: headings, paragraphs, bullet and numbered lists, tables and `inline code`; **bold** kept simple. */
 function Lesson({ text }: { text: string }) {
-  const paras = text.replace(/^# .*\n/, "").trim().split(/\n\s*\n/);
   return (
     <div className="grid gap-2 text-sm leading-relaxed text-slate-300">
-      {paras.map((p, i) =>
-        p.startsWith("## ") ? (
-          <h2 key={i} className="font-display text-lg text-white">{p.slice(3).split("\n")[0]}</h2>
-        ) : /^- /.test(p) ? (
-          <ul key={i} className="ml-5 grid list-disc gap-1">
-            {p.split(/\n(?=- )/).map((item, j) => (
-              <li key={j}><Rich text={item.slice(2).replace(/\n\s*/g, " ")} /></li>
-            ))}
-          </ul>
-        ) : (
-          <p key={i}><Rich text={p.replace(/\n/g, " ")} /></p>
-        ),
-      )}
+      {lessonBlocks(text).map((b, i) => {
+        switch (b.kind) {
+          case "heading":
+            return <h2 key={i} className="font-display text-lg text-white">{b.text}</h2>;
+          case "paragraph":
+            return <p key={i}><Rich text={b.text} /></p>;
+          case "bullets":
+          case "steps": {
+            const List = b.kind === "bullets" ? "ul" : "ol";
+            return (
+              <List key={i} className={`ml-5 grid gap-1 ${b.kind === "bullets" ? "list-disc" : "list-decimal"}`}>
+                {b.items.map((item, j) => <li key={j}><Rich text={item} /></li>)}
+              </List>
+            );
+          }
+          case "table":
+            return (
+              <div key={i} className="overflow-x-auto">
+                <table className="border-collapse text-left" data-testid="lesson-table">
+                  <thead>
+                    <tr>{b.head.map((c, j) => <th key={j} scope="col" className="border border-white/15 bg-white/5 px-3 py-1.5 text-white"><Rich text={c} /></th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} className="border border-white/15 px-3 py-1.5"><Rich text={c} /></td>)}</tr>)}
+                  </tbody>
+                </table>
+              </div>
+            );
+        }
+      })}
     </div>
   );
 }
