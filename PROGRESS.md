@@ -1674,3 +1674,16 @@ Append a dated entry after every run: what changed, how it was verified (command
   - no semantic chunker yet (added to F3f);
   - building the engine takes about 1.2 s here, so the bench must do it in a worker.
 - Next: F3c (Lab 25 `forge-bm25`).
+
+## 2026-12-26: F3c Lab 25 `forge-bm25`
+
+- New Lab `content/labs/forge-bm25` (plain Python, nine functions): fixed chunks and sentence packing with exact character offsets, an inverted index, idf, BM25, top-k search, fact labelling, recall@k and MRR. The tokenizer and the sentence splitter are given.
+- 6 visible and 15 hidden tests, including BM25 against a slow scan of every document. 25 documented wrong versions; each fails at least one hidden test.
+- `tests/forge-bm25.test.ts` runs the Lab's reference on the whole handbook with three chunkers. Chunks, scores, rankings, recall@5 and MRR match `lib/solvers/retrieval.ts`. It also checks the numbers quoted in the lesson (the chunker table, idf, saturation, the three-document example).
+- Fixed on the way: the Lab lesson page did not support tables or numbered lists and ran them together on one line. This already affected the numbered steps in `forge-activations-loss`. The parser is now `lib/labs/lessonBlocks.ts`, with a test that no lesson loses a word.
+- Coverage check: RAG now has its first Lab. RAG lessons, agents and LLM evals still have none. F3 continues the RAG region, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (82 files, 1353 pass), content:verify (all 61 packages ok), build, build:pages (329 files precached), `LAB=forge-bm25 npm run smoke:labs` and the same for `forge-activations-loss` (all 16 checks pass for each: the reference is accepted in the browser, no overflow, no console errors). Screenshots at desktop and iPhone 14: the table fits the phone's width and numbered steps show as a list.
+- Known gaps:
+  - lessons still drop **bold** markers instead of showing bold text;
+  - the Lab does not count towards a Readiness skill until F3e adds `rag-retrieval`.
+- Next: F3d (Lab 26 `forge-hybrid`).
