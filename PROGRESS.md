@@ -1640,3 +1640,37 @@ Append a dated entry after every run: what changed, how it was verified (command
   - the sentence splitter does not know abbreviations. Every fact in the golden set lies inside one unit, which a test checks;
   - the handbook's documents are short (up to 138 words), so results about chunk size will not carry over to long documents.
 - Next: F3b (LSA, hybrid fusion and reranking solvers).
+
+## 2026-12-26: F3b Dense, hybrid and reranking solvers
+
+- `lib/solvers/denseRetrieval.ts`: TF-IDF, a symmetric eigensolver, LSA embeddings with query fold-in, cosine ranking, reciprocal rank fusion, a six-feature linear reranker trained on pairs, and a filter for the document version in force on a date (read from the question, or today).
+- `lib/datasets/handbookPipeline.ts` assembles them into configurable pipelines for the F3f bench. Only the reranker's training reads labels, and it refuses held-out questions.
+- Held-out questions (107), chunks = sections. LSA's dimensions were picked on dev (200 alone, 100 in the hybrid):
+
+| Pipeline | Recall@5 | MRR | First result is enough |
+| --- | --- | --- | --- |
+| BM25 | 0.81 | 0.76 | 0.63 |
+| TF-IDF cosine | 0.81 | 0.69 | 0.49 |
+| LSA | 0.79 | 0.70 | 0.55 |
+| hybrid (BM25 + LSA) | 0.77 | 0.70 | 0.55 |
+| hybrid, reranked | 0.82 | 0.74 | 0.58 |
+| BM25, version filter | 0.82 | 0.77 | 0.64 |
+| hybrid, version filter | 0.83 | 0.72 | 0.57 |
+| hybrid, version filter, reranked | 0.84 | 0.79 | 0.67 |
+
+- What this means for the lessons (also written into CURRICULUM A2):
+  - LSA does not clearly help paraphrases: over all 36, it alone answers 4 and BM25 alone answers 2 (p = 0.69);
+  - plain hybrid fusion does not beat BM25. At first place it wins 3 questions and loses 11 (p = 0.057);
+  - with the version filter on, reranking repairs the first place that fusion spoils: 11 questions gained, none lost (p = 0.001);
+  - the full pipeline has the best numbers, but its lead over BM25 with the same filter is not significant (first place 4 against 1, p = 0.38);
+  - the version filter puts the answer to all 24 version questions in the top five. Without it, 5 of them show a rule that was not in force first. It does nothing for conflicts.
+- Coverage check: RAG, agents and LLM evals still have no lessons or Labs. F3 is the RAG region, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (80 files, 1344 pass, including numpy's SVD on the whole handbook), content:verify (all ok), build, build:pages (329 files precached). No screenshots: nothing on screen changed, and no page imports the solvers yet.
+- Known gaps:
+  - LSA learns only from 608 short sections, so this says nothing about embeddings pretrained on large corpora;
+  - the held-out questions have now been read for several comparisons. Do not tune on them; a new idea needs new questions;
+  - RRF's k and the reranker's settings were left at their defaults, not tuned;
+  - the date reader only knows ISO dates and "June 2025". It misses "last summer";
+  - no semantic chunker yet (added to F3f);
+  - building the engine takes about 1.2 s here, so the bench must do it in a worker.
+- Next: F3c (Lab 25 `forge-bm25`).
