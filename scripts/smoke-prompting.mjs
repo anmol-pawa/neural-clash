@@ -1,5 +1,5 @@
-// Playwright smoke test for the Prompt Plaza content against the static export (run `npm run build:pages` first): opens
-// the three lessons, plays one card of each kind through /sync and finds the Readiness skill, at desktop and iPhone 14.
+// Playwright smoke test for a region's lessons and deck (Prompt Plaza, or Retrieval Reef with REGION=retrieval) against the static export (run `npm run build:pages` first): opens
+// the lessons, plays one card of each kind through /sync and finds the Readiness skill, at desktop and iPhone 14.
 import { createRequire } from "node:module";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
@@ -8,6 +8,8 @@ import { extname, join, normalize } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require("playwright");
 const BASE = "/neural-clash";
+const REGION = process.env.REGION ?? "prompting";
+const SKILL = { prompting: /Prompt engineering \(/, retrieval: /Retrieval for RAG \(/ }[REGION];
 const out = join(process.cwd(), "out");
 const shots = process.argv[2] ?? join(process.cwd(), ".cache", "shots");
 mkdirSync(shots, { recursive: true });
@@ -28,9 +30,11 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 let failed = false;
 const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"} ${msg}`); if (!ok) failed = true; };
 
-const lessons = JSON.parse(readFileSync(join(process.cwd(), "content/lessons/prompting.json"), "utf8")).lessons;
+const lessons = JSON.parse(readFileSync(join(process.cwd(), `content/lessons/${REGION}.json`), "utf8")).lessons;
 // One card of each kind, plus the longest predict cards.
-const CARDS = ["pp-plurality", "pp-mmr", "pp-ship", "pp-slice", "pp-cosine", "pp-roles", "pp-multi-structured", "pp-bug-pack", "pp-shape-votes", "pp-derive-mcnemar"];
+const CARDS = REGION === "retrieval"
+  ? ["rr-overlap", "rr-metrics", "rr-lsa", "rr-score-sum", "rr-rrf", "rr-when", "rr-multi-missed", "rr-bug-rrf", "rr-shape-pq", "rr-derive-overlap"]
+  : ["pp-plurality", "pp-mmr", "pp-ship", "pp-slice", "pp-cosine", "pp-roles", "pp-multi-structured", "pp-bug-pack", "pp-shape-votes", "pp-derive-mcnemar"];
 const browser = await chromium.launch();
 const run = async ([name, ctxOpts]) => {
   const ctx = await browser.newContext(ctxOpts);
@@ -67,7 +71,7 @@ const run = async ([name, ctxOpts]) => {
     const card = page.getByRole("region", { name: "Card" });
     await card.waitFor();
     await overflow(`question ${i + 1}`);
-    await page.screenshot({ path: join(shots, `prompting-question-${i + 1}-${name}.png`), fullPage: true });
+    await page.screenshot({ path: join(shots, `${REGION}-question-${i + 1}-${name}.png`), fullPage: true });
     const choices = card.getByRole("group", { name: "Choices" });
     if (await choices.count()) await choices.getByRole("button").first().click();
     else if (await card.getByRole("checkbox").count()) { await card.getByRole("checkbox").first().check(); await card.getByRole("button", { name: "Attack" }).click(); }
@@ -75,15 +79,15 @@ const run = async ([name, ctxOpts]) => {
     else { const inputs = card.locator("input"); for (let k = 0; k < (await inputs.count()); k++) await inputs.nth(k).fill("1"); await card.getByRole("button", { name: "Attack" }).click(); }
     await page.getByTestId("sync-next").waitFor();
     await overflow(`card ${i + 1}`);
-    await page.screenshot({ path: join(shots, `prompting-card-${i + 1}-${name}.png`), fullPage: true });
+    await page.screenshot({ path: join(shots, `${REGION}-card-${i + 1}-${name}.png`), fullPage: true });
     await page.getByTestId("sync-next").click();
   }
 
   await page.goto(`${origin}${BASE}/readiness/`);
   await page.getByTestId("readiness").waitFor();
-  check((await page.getByText(/Prompt engineering \(/).count()) >= 1, `${name}: prompt-engineering skill listed on /readiness`);
+  check((await page.getByText(SKILL).count()) >= 1, `${name}: Readiness skill listed on /readiness`);
   await overflow("readiness");
-  await page.screenshot({ path: join(shots, `prompting-readiness-${name}.png`), fullPage: true });
+  await page.screenshot({ path: join(shots, `${REGION}-readiness-${name}.png`), fullPage: true });
   check(errors.length === 0, `${name}: no console errors${errors.length ? ` (${errors[0]})` : ""}`);
   await ctx.close();
 };

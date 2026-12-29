@@ -1700,3 +1700,20 @@ Append a dated entry after every run: what changed, how it was verified (command
   - lessons and hints still drop `**`, so write powers another way until bold is supported;
   - the Lab does not count towards a Readiness skill until F3e adds `rag-retrieval`.
 - Next: F3e (`retrieval` lessons + deck, Readiness skill).
+
+## 2026-12-29: F3e Retrieval Reef lessons, deck and Readiness skill
+
+- Four lessons (`content/lessons/retrieval.json`): when to retrieve and how to chunk; BM25 and embeddings; vector indexes (IVF, HNSW, PQ, pgvector, filters); fusion, reranking, filtering and measuring.
+- A 62-card `retrieval` deck over seven topics, playable in Daily Sync. `scripts/gen-retrieval.mjs` generates both and runs Python for every computed answer and output.
+- New `lib/solvers/ann.ts`: IVF search, PQ codes and distances, index memory, rows left after a late filter.
+- `tests/retrieval-deck.test.ts` checks the computed answers against the solvers, repeats the IVF experiment on the same vectors, and recomputes the handbook results that the lessons quote.
+- Readiness: the planned `retrieval-evals` skill is split into `rag-retrieval` (deck, Labs 25 and 26) and `llm-evals` (still planned, for F4). In the applied-AI loop, the screen weighs them 1 and 1 and the take-home 2 and 2; the design round uses `rag-retrieval`.
+- Checked in December 2026 against pgvector's README and changelog: 1.0.0 (2026-12-08) scans HNSW iteratively by default and probes sqrt(lists) IVFFlat lists. Both are stamped with the month in the content.
+- `scripts/smoke-prompting.mjs` now takes `REGION=retrieval` (`npm run smoke:retrieval`).
+- Coverage check: RAG now has lessons, cards and two Labs. Agents (F5) and LLM evals (F4) still have none. The order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (84 files, 1377 pass), content:verify (all 62 packages ok), build, build:pages (329 files precached), the smoke test for both regions (no overflow, no console errors). Screenshots at desktop and iPhone 14 showed raw backticks in a lesson intro and two outputs clipped on the phone. Both were fixed, then the lesson, deck and Readiness tests, both builds and the smoke test were run again.
+- Known gaps:
+  - long code lines in lessons scroll sideways on a phone;
+  - `rag-retrieval` has no guardian evidence until F3i;
+  - the deck is not used in a guardian fight yet.
+- Next: F3f (the `/reef` pipeline bench, starting with the semantic chunker). It is probably more than one run, so split it first.
