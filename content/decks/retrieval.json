@@ -1,0 +1,1034 @@
+{
+  "id": "retrieval",
+  "title": "Retrieval Reef: when to retrieve, chunking, BM25, embeddings, vector indexes, hybrid search and retrieval metrics",
+  "cards": [
+    {
+      "id": "rr-overlap",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "size, overlap, words = 30, 10, 100",
+        "print([s for s in range(0, words, size - overlap) if s == 0 or s + overlap < words])"
+      ],
+      "topic": "rr-chunk",
+      "prompt": "What does this print? (Start positions of 30-word windows over a 100-word document, with 10 words of overlap.)",
+      "choices": [
+        "[0, 30, 60, 90]",
+        "[0, 20, 40, 60, 80]",
+        "[0, 10, 20, 30, 40, 50, 60, 70, 80]",
+        "[0, 20, 40, 60, 80, 100]"
+      ],
+      "answer": 1,
+      "explanation": "Each window advances by size - overlap = 20 words. Overlap is not free: five windows instead of four, and the same sentence can come back twice in the results. The condition drops a last window that would only repeat words already covered."
+    },
+    {
+      "id": "rr-cut-fact",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "words = 'Refunds are paid within ten working days of approval'.split()",
+        "def found(overlap):",
+        "    windows = [' '.join(words[i:i + 5]) for i in range(0, len(words), 5 - overlap)]",
+        "    return any('within ten working days' in w for w in windows)",
+        "print(found(0), found(3))"
+      ],
+      "topic": "rr-chunk",
+      "prompt": "What does this print? (Does any 5-word window hold the whole phrase, first without overlap, then with 3 words of overlap?)",
+      "choices": [
+        "False True",
+        "True True",
+        "False False",
+        "True False"
+      ],
+      "answer": 0,
+      "explanation": "Without overlap, the first window ends after `within ten`, so no window holds the phrase. No ranking can recover a fact that chunking cut in two. Overlap, or cutting only between sentences, fixes it."
+    },
+    {
+      "id": "rr-structure",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "header, row = 'Plan | Seats | Monthly price', 'Team | 25 | 90'",
+        "ok = lambda text: 'Team' in text and 'price' in text",
+        "print(ok(row), ok(header + '\\n' + row))"
+      ],
+      "topic": "rr-chunk",
+      "prompt": "What does this print? (A table row is indexed alone, then with its header in front. Does the text mention both the plan and what the number means?)",
+      "choices": [
+        "True True",
+        "False False",
+        "True False",
+        "False True"
+      ],
+      "answer": 3,
+      "explanation": "`Team | 25 | 90` alone does not say what 90 is. When a table is split, repeat its header with every piece, and add the document title and section heading as context."
+    },
+    {
+      "id": "rr-idf",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "from math import log",
+        "def idf(n, df):",
+        "    return log(1 + (n - df + 0.5) / (df + 0.5))",
+        "print([round(idf(1000, df), 2) for df in (1, 100, 1000)])"
+      ],
+      "topic": "rr-lexical",
+      "prompt": "What does this print? (BM25 idf in a collection of 1,000 documents, for a word in 1, 100 and all 1,000 of them.)",
+      "choices": [
+        "[6.5, 0.65, 0.07]",
+        "[6.5, 2.3, -7.6]",
+        "[6.5, 2.3, 0.0]",
+        "[0.0, 2.3, 6.5]"
+      ],
+      "answer": 2,
+      "explanation": "Rare words carry the signal. The `1 +` inside the log keeps the weight above zero even for a word in every document (0.0005 here, which rounds to 0.0); the older form without it goes negative for words in more than half of the documents."
+    },
+    {
+      "id": "rr-saturation",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "def tf_part(tf, length, avg, k1=1.2, b=0.75):",
+        "    return tf * (k1 + 1) / (tf + k1 * (1 - b + b * length / avg))",
+        "print([round(tf_part(tf, 100, 100), 2) for tf in (1, 2, 10, 100)])"
+      ],
+      "topic": "rr-lexical",
+      "prompt": "What does this print? (BM25's term-frequency factor in a document of average length, for 1, 2, 10 and 100 mentions.)",
+      "choices": [
+        "[1.0, 2.0, 10.0, 100.0]",
+        "[1.0, 1.38, 1.96, 2.17]",
+        "[1.0, 0.5, 0.1, 0.01]",
+        "[1.0, 1.69, 3.3, 5.61]"
+      ],
+      "answer": 1,
+      "explanation": "The factor climbs towards k1 + 1 = 2.2 and never gets there. The second mention adds a lot and the hundredth adds almost nothing, so stuffing a page with one word does not help."
+    },
+    {
+      "id": "rr-length",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "def tf_part(tf, length, avg, k1=1.2, b=0.75):",
+        "    return tf * (k1 + 1) / (tf + k1 * (1 - b + b * length / avg))",
+        "print([round(tf_part(2, n, 100), 2) for n in (50, 100, 200)])"
+      ],
+      "topic": "rr-lexical",
+      "prompt": "What does this print? (The same factor for 2 mentions, in documents of half, equal and double the average length.)",
+      "choices": [
+        "[1.6, 1.38, 1.07]",
+        "[1.38, 1.38, 1.38]",
+        "[1.07, 1.38, 1.6]",
+        "[2.75, 1.38, 0.69]"
+      ],
+      "answer": 0,
+      "explanation": "Two mentions in a short page say more about its subject than two in a long one. `b` sets how strongly length counts: 0 turns it off and 1 applies it in full."
+    },
+    {
+      "id": "rr-tokens",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "import re",
+        "print(re.findall('[a-z0-9]+', 'Error E-4012'.lower()))"
+      ],
+      "topic": "rr-lexical",
+      "prompt": "What does this print? (A simple tokenizer meets an error code.)",
+      "choices": [
+        "['error', 'e-4012']",
+        "['Error', 'E', '4012']",
+        "['error', 'e4012']",
+        "['error', 'e', '4012']"
+      ],
+      "answer": 3,
+      "explanation": "The code becomes `e` and `4012`. That still matches as long as questions go through the same tokenizer, but `E4012` typed without the hyphen would miss. If users search for codes and part numbers, index them as whole tokens too."
+    },
+    {
+      "id": "rr-dot-cos",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "q, D = np.array([1.0, 0.0]), np.array([[3.0, 4.0], [2.0, 0.0]])",
+        "dot = D @ q",
+        "cos = dot / np.linalg.norm(D, axis=1)",
+        "print(dot.argmax(), cos.argmax())"
+      ],
+      "topic": "rr-dense",
+      "prompt": "What does this print? (Which of two documents wins by dot product, and which by cosine?)",
+      "choices": [
+        "0 0",
+        "1 1",
+        "0 1",
+        "1 0"
+      ],
+      "answer": 2,
+      "explanation": "The dot product rewards length: 3 beats 2, although the second document points exactly the same way as the query. Use the similarity the embedding model was trained for. If all vectors have length 1, the two agree."
+    },
+    {
+      "id": "rr-l2-cos",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "a, b = np.array([1.0, 0.0]), np.array([0.6, 0.8])",
+        "print(round(float(((a - b) ** 2).sum()), 2), round(float(2 - 2 * a @ b), 2))"
+      ],
+      "topic": "rr-dense",
+      "prompt": "What does this print? (For two unit vectors: the squared distance, and 2 - 2 x cosine.)",
+      "choices": [
+        "0.8 1.2",
+        "0.8 0.8",
+        "0.89 0.8",
+        "0.4 0.8"
+      ],
+      "answer": 1,
+      "explanation": "They are the same number: |a - b|^2 = 1 + 1 - 2ab. On normalised vectors, L2 distance, cosine and dot product all give the same ranking, so choose whichever your index computes fastest."
+    },
+    {
+      "id": "rr-nan",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "q = np.zeros(3)",
+        "with np.errstate(invalid='ignore'):",
+        "    s = float((q / np.linalg.norm(q)) @ np.ones(3))",
+        "print(s, s > 0.2, s <= 0.2)"
+      ],
+      "topic": "rr-dense",
+      "prompt": "What does this print? (A question with no known word gives a zero vector, which is then normalised.)",
+      "choices": [
+        "nan False False",
+        "0.0 False True",
+        "nan False True",
+        "inf True False"
+      ],
+      "answer": 0,
+      "explanation": "0 / 0 is nan, and every comparison with nan is False, so sorting and thresholds quietly misbehave. Give a zero vector a similarity of 0 and return no results."
+    },
+    {
+      "id": "rr-flat-size",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "n, dims = 1_000_000, 1536",
+        "print([round(n * dims * b / 1e9, 2) for b in (4, 2)])"
+      ],
+      "topic": "rr-ann",
+      "prompt": "What does this print? (Gigabytes for 1 million vectors of 1,536 numbers, as 4-byte floats and as 2-byte floats, before any index overhead.)",
+      "choices": [
+        "[1.54, 0.77]",
+        "[6.14, 1.54]",
+        "[61.44, 30.72]",
+        "[6.14, 3.07]"
+      ],
+      "answer": 3,
+      "explanation": "About 6 GB, or 3 GB in half precision. Work this out before choosing a store: it tells you whether the vectors fit in memory on one machine. Half precision usually costs little recall, but measure that on your own data."
+    },
+    {
+      "id": "rr-pq-size",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "full, code = 1536 * 4, 96 * 8 // 8",
+        "print(full, code, full // code)"
+      ],
+      "topic": "rr-ann",
+      "prompt": "What does this print? (Bytes for one 1,536-number vector as 4-byte floats, as a PQ code of 96 parts with 8 bits each, and the ratio.)",
+      "choices": [
+        "6144 768 8",
+        "1536 96 16",
+        "6144 96 64",
+        "6144 12 512"
+      ],
+      "answer": 2,
+      "explanation": "Each part of 16 numbers is replaced by the number of its nearest codeword out of 256, which takes 1 byte. Distances become approximate, so systems often fetch extra candidates and re-score them with the full vectors."
+    },
+    {
+      "id": "rr-ivf-edge",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "centres, points, q = [0, 10], [1.0, 4.0, 5.1, 9.0], 4.9",
+        "group = lambda x: min((0, 1), key=lambda c: abs(x - centres[c]))",
+        "one = [p for p in points if group(p) == group(q)]",
+        "nearest = lambda ps: min(ps, key=lambda p: abs(p - q))",
+        "print(nearest(one), nearest(points))"
+      ],
+      "topic": "rr-ann",
+      "prompt": "What does this print? (Points are grouped by the nearer of two centres. The query searches one group, then both.)",
+      "choices": [
+        "5.1 5.1",
+        "4.0 5.1",
+        "4.0 4.0",
+        "5.1 4.0"
+      ],
+      "answer": 1,
+      "explanation": "The query sits just left of the border and its true neighbour just right of it. Searching one list misses it. This is why IVF has a `probes` setting: more lists cost more time and bring recall back."
+    },
+    {
+      "id": "rr-pg-lists",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "rows = 400_000",
+        "lists = rows // 1000",
+        "probes = round(lists ** 0.5)",
+        "print(lists, probes, rows * probes // lists)"
+      ],
+      "topic": "rr-ann",
+      "prompt": "As of December 2026, pgvector's README suggests starting an IVFFlat index with rows / 1000 lists (up to 1M rows) and sqrt(lists) probes. What does this print for 400,000 rows?",
+      "choices": [
+        "400 20 20000",
+        "400 20 1000",
+        "632 25 15822",
+        "400 1 1000"
+      ],
+      "answer": 0,
+      "explanation": "20 of 400 lists means about 20,000 of 400,000 rows are compared, if the lists are even. These are starting points. Compare the results with an exact search on real queries, then tune."
+    },
+    {
+      "id": "rr-filter-late",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "ranked = [7, 3, 8, 5, 2, 9, 4, 6]",
+        "allowed = {2, 4, 6, 8}",
+        "print([d for d in ranked[:4] if d in allowed], [d for d in ranked if d in allowed][:4])"
+      ],
+      "topic": "rr-hybrid",
+      "prompt": "What does this print? (Documents ranked best first; the user may only see the even ones. Filter after taking the top 4, then before.)",
+      "choices": [
+        "[8, 2, 4, 6] [8, 2, 4, 6]",
+        "[8] [8]",
+        "[8, 2, 4, 6] [8]",
+        "[8] [8, 2, 4, 6]"
+      ],
+      "answer": 3,
+      "explanation": "Blocked documents used up three of the four places. Filter before the cut, or keep fetching until k allowed results are found. For permissions, the filter also has to run on the server and never in the prompt."
+    },
+    {
+      "id": "rr-rrf",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "def rrf(lists, k=60):",
+        "    score = {}",
+        "    for ranked in lists:",
+        "        for rank, doc in enumerate(ranked, start=1):",
+        "            score[doc] = score.get(doc, 0) + 1 / (k + rank)",
+        "    return score",
+        "s = rrf([['a', 'b', 'c'], ['d', 'b', 'a']])",
+        "print(sorted(s, key=s.get, reverse=True))"
+      ],
+      "topic": "rr-hybrid",
+      "prompt": "What does this print? (Reciprocal rank fusion of a BM25 list and a dense list.)",
+      "choices": [
+        "['b', 'a', 'd', 'c']",
+        "['a', 'd', 'b', 'c']",
+        "['a', 'b', 'd', 'c']",
+        "['d', 'a', 'b', 'c']"
+      ],
+      "answer": 2,
+      "explanation": "`a` is 1st and 3rd: 1/61 + 1/63 = 0.03227. `b` is 2nd twice: 2/62 = 0.03226, a hair behind. `d` is first in one list only and gets 1/61 = 0.0164. Being in both lists is worth far more than one first place."
+    },
+    {
+      "id": "rr-version",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "versions = [('2024-01-01', '10 days'), ('2025-06-01', '14 days'), ('2026-09-01', '30 days')]",
+        "def rule_on(date):",
+        "    return max(v for v in versions if v[0] <= date)[1]",
+        "print(rule_on('2025-12-31'), rule_on('2026-09-01'))"
+      ],
+      "topic": "rr-hybrid",
+      "prompt": "What does this print? (Pick the policy version that was in force on a date.)",
+      "choices": [
+        "30 days 30 days",
+        "14 days 30 days",
+        "14 days 14 days",
+        "10 days 14 days"
+      ],
+      "answer": 1,
+      "explanation": "ISO dates sort correctly as text, so `max` finds the latest version that had started. All three versions look alike to a retriever; only the metadata says which one applies."
+    },
+    {
+      "id": "rr-batches",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "import math",
+        "print([math.ceil(pairs / 16) * 25 for pairs in (50, 200)])"
+      ],
+      "topic": "rr-hybrid",
+      "prompt": "What does this print? (A cross-encoder scores 50 or 200 question-document pairs in batches of 16, at an illustrative 25 ms per batch, one batch at a time.)",
+      "choices": [
+        "[100, 325]",
+        "[78, 312]",
+        "[25, 25]",
+        "[1250, 5000]"
+      ],
+      "answer": 0,
+      "explanation": "4 batches and 13 batches: 100 ms and 325 ms. Reranking time grows with the number of candidates because the model reads each pair in full. That is why it runs on a short list and not on the whole collection."
+    },
+    {
+      "id": "rr-metrics",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "ranked, needed = [2, 9, 7, 1, 5, 4], {4, 9}",
+        "recall = len(needed & set(ranked[:5])) / len(needed)",
+        "rr = next(1 / r for r, d in enumerate(ranked, 1) if d in needed)",
+        "print(recall, rr)"
+      ],
+      "topic": "rr-eval",
+      "prompt": "What does this print? (Recall@5 and reciprocal rank for one question whose answer needs documents 4 and 9.)",
+      "choices": [
+        "1.0 0.5",
+        "0.5 0.167",
+        "0.2 0.5",
+        "0.5 0.5"
+      ],
+      "answer": 3,
+      "explanation": "Document 9 is at rank 2, so the reciprocal rank is 1/2. Document 4 is at rank 6, just outside the cut, so half of the evidence is missing. A good MRR can hide that a two-part question cannot be answered."
+    },
+    {
+      "id": "rr-mrr",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "ranks = [1, 4, None, 2]",
+        "print(sum(1 / r for r in ranks if r) / len(ranks))"
+      ],
+      "topic": "rr-eval",
+      "prompt": "What does this print? (MRR over four questions: first relevant result at rank 1, at rank 4, never found, at rank 2.)",
+      "choices": [
+        "0.5833333333333334",
+        "0.42857142857142855",
+        "0.4375",
+        "0.25"
+      ],
+      "answer": 2,
+      "explanation": "(1 + 0.25 + 0 + 0.5) / 4 = 0.4375. A question with no relevant result counts as 0 and stays in the average. Dropping it would report 0.583 and reward a system for failing completely."
+    },
+    {
+      "id": "rr-budget",
+      "kind": "mcq",
+      "variant": "predict",
+      "code": [
+        "def fits(sizes, budget=600):",
+        "    total = list(np.cumsum(sizes))",
+        "    return sum(t <= budget for t in total)",
+        "print(fits([450, 400, 380]), fits([120, 90, 150, 110, 80, 130]))"
+      ],
+      "topic": "rr-eval",
+      "prompt": "What does this print? (How many results fit in a 600-word budget, for a ranking of long chunks and a ranking of short ones?)",
+      "choices": [
+        "2 6",
+        "1 5",
+        "1 6",
+        "3 6"
+      ],
+      "answer": 1,
+      "explanation": "One long chunk or five short ones. Comparing the two chunkers at the same k would give the long one several times more text to work with. Compare at equal budget as well."
+    },
+    {
+      "id": "rr-bm25-rank",
+      "kind": "mcq",
+      "topic": "rr-lexical",
+      "prompt": "Three documents: A `refund refund refund policy`, B `refund within ten days`, C `parcel lost in transit`. BM25 (k1 = 1.2, b = 0.75) scores the query `refund days`. In what order do they come, leaving out documents that score 0?",
+      "choices": [
+        "A then B",
+        "B then A then C",
+        "B then A",
+        "A only"
+      ],
+      "answer": 2,
+      "explanation": "B matches both words, and `days` is the rarer one. Repeating `refund` three times helps A less than a second matching word helps B, because repeats saturate. C shares no word and is not a result at all."
+    },
+    {
+      "id": "rr-lsa",
+      "kind": "mcq",
+      "topic": "rr-dense",
+      "prompt": "Six documents: `car engine wheel`, `auto engine wheel`, `car engine`, `auto wheel`, `soup spoon bowl`, `soup bowl`. With LSA on TF-IDF rows, how similar is the query `car` to `auto wheel` with 2 dimensions kept, and with all 6?",
+      "choices": [
+        "0.0 and 1.0",
+        "1.0 and 0.0",
+        "1.0 and 1.0",
+        "0.0 and 0.0"
+      ],
+      "answer": 1,
+      "explanation": "`car` and `auto` never appear together, but both keep company with `engine` and `wheel`. Two dimensions merge them into one vehicle direction. With every dimension kept nothing is merged, and LSA gives plain TF-IDF cosine again."
+    },
+    {
+      "id": "rr-score-sum",
+      "kind": "mcq",
+      "topic": "rr-hybrid",
+      "prompt": "BM25 gives A 14.2, B 9.1 and C 3.0. Dense cosine gives A 0.31, B 0.78 and C 0.80. Which document comes first if you add the raw scores, and which if you fuse the ranks with RRF (k = 60)?",
+      "choices": [
+        "A by sum; A and C by RRF",
+        "B by sum; B by RRF",
+        "A by sum; B by RRF",
+        "C by sum; A by RRF"
+      ],
+      "answer": 0,
+      "explanation": "The sum follows BM25, whose scores are far larger. With RRF, A and C each hold ranks 1 and 3 (1/61 + 1/63) and tie, a hair above B's two second places (2/62). RRF removes the scale problem, but such close calls carry little information: a reranker or a tuned weight has to settle them."
+    },
+    {
+      "id": "rr-mcnemar",
+      "kind": "mcq",
+      "topic": "rr-eval",
+      "prompt": "On the same held-out questions, a new hybrid pipeline puts a sufficient result first for 3 questions that BM25 failed, and loses 11 that BM25 had right. What is the exact two-sided McNemar p-value?",
+      "choices": [
+        "0.029",
+        "0.5",
+        "0.214",
+        "0.057"
+      ],
+      "answer": 3,
+      "explanation": "0.057: not below 0.05, but certainly no evidence that the hybrid is better. These are the real counts from this game's handbook. Fusion trusts both lists equally, so a weaker list can push a correct first result down."
+    },
+    {
+      "id": "rr-shape-scores",
+      "kind": "shape",
+      "topic": "rr-dense",
+      "prompt": "With `Q = np.zeros((8, 384))` and `D = np.zeros((5000, 384))`, what is the shape of `np.argsort(-(Q @ D.T), axis=1)[:, :10]`? Type \"error\" if it raises.",
+      "answer": [
+        8,
+        10
+      ],
+      "explanation": "Result shape (8, 10). Q @ D.T holds one score per question and document, (8, 5000). Sorting along the documents and keeping ten leaves ten document numbers per question."
+    },
+    {
+      "id": "rr-shape-pq",
+      "kind": "shape",
+      "topic": "rr-ann",
+      "prompt": "With `X = np.zeros((1000, 128))` and `books = np.zeros((8, 256, 16))`, what is the shape of `X.reshape(1000, 8, 1, 16) - books`? Type \"error\" if it raises.",
+      "answer": [
+        1000,
+        8,
+        256,
+        16
+      ],
+      "explanation": "Result shape (1000, 8, 256, 16). Each vector is cut into 8 parts of 16 numbers. Broadcasting compares every part with the 256 codewords of its own codebook. Square, sum over the last axis and take the argmin to get 8 one-byte codes per vector."
+    },
+    {
+      "id": "rr-derive-overlap",
+      "kind": "derive",
+      "topic": "rr-chunk",
+      "prompt": "A long text is cut into 200-word windows with 50 words of overlap. By what factor does the number of stored words grow, and how many windows does a 1,500,050-word text need?",
+      "fields": [
+        "growth factor",
+        "windows"
+      ],
+      "answers": [
+        1.333333,
+        10000
+      ],
+      "tol": 0.005,
+      "explanation": "Each window adds 150 new words and stores 200, a factor of 4/3. After the first window, 1,499,850 words remain at 150 per window, so 9,999 more: 10,000 in all. Embedding cost and index size grow by the same factor."
+    },
+    {
+      "id": "rr-derive-ndcg",
+      "kind": "derive",
+      "topic": "rr-eval",
+      "prompt": "One relevant document sits at rank 1 and the only other one at rank 3. Enter DCG and nDCG (gain 1 each, discount 1 / log2(rank + 1)).",
+      "fields": [
+        "DCG",
+        "nDCG"
+      ],
+      "answers": [
+        1.5,
+        0.919721
+      ],
+      "tol": 0.005,
+      "explanation": "DCG = 1 + 1/2 = 1.5. The ideal order puts them at ranks 1 and 2: 1 + 1/log2(3) = 1.631. The ratio is 0.920."
+    },
+    {
+      "id": "rr-derive-ceiling",
+      "kind": "derive",
+      "topic": "rr-eval",
+      "prompt": "Retrieval brings all the needed evidence for 80% of questions. The model answers correctly 95% of the time when it has the evidence and 10% when it does not. Enter the overall accuracy, and the accuracy if you raise retrieval to 90%.",
+      "fields": [
+        "accuracy now",
+        "accuracy at 90%"
+      ],
+      "answers": [
+        0.78,
+        0.865
+      ],
+      "tol": 0.002,
+      "explanation": "0.8 x 0.95 + 0.2 x 0.10 = 0.78, then 0.865. Even a perfect generator would be limited by the missing evidence, so measure retrieval on its own before you touch the prompt."
+    },
+    {
+      "id": "rr-derive-context-cost",
+      "kind": "derive",
+      "topic": "rr-rag",
+      "prompt": "You raise top-k from 5 to 20 chunks of 300 tokens each, at 40,000 questions a day and an illustrative 2 per million input tokens. Enter the extra tokens per question and the extra cost per day.",
+      "fields": [
+        "extra tokens",
+        "extra cost per day"
+      ],
+      "answers": [
+        4500,
+        360
+      ],
+      "tol": 0.001,
+      "explanation": "4,500 more tokens per question and 360 more per day, before counting the slower first token. More context also means more irrelevant text, so check that answers get better."
+    },
+    {
+      "id": "rr-derive-filter",
+      "kind": "derive",
+      "topic": "rr-ann",
+      "prompt": "An HNSW search looks at 40 candidates and only then applies a filter that 10% of rows pass. If the filter has nothing to do with distance, how many rows are left on average? How many candidates are needed for 10 rows on average?",
+      "fields": [
+        "rows left",
+        "candidates needed"
+      ],
+      "answers": [
+        4,
+        100
+      ],
+      "tol": 0.001,
+      "explanation": "4 rows, although the user asked for 10. As of December 2026, pgvector 1.0 turns on iterative scans for HNSW by default, which keep searching until enough rows pass or a limit is reached. A partial index or partitions suit filters you use all the time."
+    },
+    {
+      "id": "rr-when",
+      "kind": "mcq",
+      "topic": "rr-rag",
+      "prompt": "Which problem is retrieval-augmented generation the best first tool for?",
+      "choices": [
+        "Making replies follow the company's tone and a fixed reply layout every time",
+        "Reporting how many orders were refunded last month, broken down by region",
+        "Answering from 3,000 policy pages that change every week, with links to the source",
+        "Teaching a small model to use a rare output language that you have examples of"
+      ],
+      "answer": 2,
+      "explanation": "RAG supplies facts at question time and lets you cite them. Tone and layout are behaviour, a job for prompting or fine-tuning. A count is a database query. Retrieved passages cannot be added up reliably."
+    },
+    {
+      "id": "rr-tool",
+      "kind": "mcq",
+      "topic": "rr-rag",
+      "prompt": "A user asks your handbook assistant, \"How many days of leave do I have left?\" What should the system do?",
+      "choices": [
+        "Retrieve more handbook pages, because the balance must be written in one of them",
+        "Call the HR system for this user's balance, and use the handbook only for the rules",
+        "Raise top-k until the model sees enough of the leave policy to work out the number",
+        "Fine-tune the model on the leave policy so that it remembers the right balance"
+      ],
+      "answer": 1,
+      "explanation": "The number is live, personal data, and it is in no document. Routing between search, a tool call and \"I can't answer that\" is part of the design, and your eval set needs questions of every kind."
+    },
+    {
+      "id": "rr-abstain",
+      "kind": "mcq",
+      "topic": "rr-rag",
+      "prompt": "Nothing in the retrieved passages answers the question. What is the best behaviour?",
+      "choices": [
+        "Say that the documents do not cover it, and offer a next step such as a contact",
+        "Answer from the model's general knowledge without mentioning the missing source",
+        "Give the closest passage as the answer, since it had the highest similarity score",
+        "Search again with the same query until one of the passages contains the answer"
+      ],
+      "answer": 0,
+      "explanation": "A top-k search always returns k results, however bad they are. Tell the model what to do when the evidence is missing, and put unanswerable questions in the eval set so that you can measure it."
+    },
+    {
+      "id": "rr-citations",
+      "kind": "mcq",
+      "topic": "rr-rag",
+      "prompt": "Your assistant cites a source after each sentence. What do the citations prove on their own?",
+      "choices": [
+        "That the sentence is true, because the model has to copy its text from the source",
+        "That retrieval was perfect, because every cited passage must have been relevant",
+        "That the answer is complete, because each needed source must have been cited",
+        "Only that a source was named: you still have to check that it supports the sentence"
+      ],
+      "answer": 3,
+      "explanation": "Models can cite a real passage that does not say what they claim. Check that the cited id was among the passages you sent (easy, in code) and that the passage supports the claim (a judge or a person)."
+    },
+    {
+      "id": "rr-conflict",
+      "kind": "mcq",
+      "topic": "rr-rag",
+      "prompt": "Two current documents disagree: one says 25 days, the other 30. Both are retrieved. What should the answer do?",
+      "choices": [
+        "Give the value from the passage with the higher similarity score and leave out the other",
+        "Give the average of the two values, because this makes the expected error the smallest",
+        "Show both values with their sources and say that they conflict, then flag it to the owners",
+        "Give the higher value, because later documents usually make the rules more generous"
+      ],
+      "answer": 2,
+      "explanation": "Similarity says what a text is about, not whether it is right. A version filter helps when one document replaced the other, but here both are current, so a person has to fix the source."
+    },
+    {
+      "id": "rr-parsing",
+      "kind": "mcq",
+      "topic": "rr-chunk",
+      "prompt": "Answers about a set of PDFs are often wrong, and always for the tables. What do you check first?",
+      "choices": [
+        "The embedding model: replace it with one that has more dimensions",
+        "The extracted text: look at what the parser made of a few of those tables",
+        "The prompt: tell the model to read all tables slowly and carefully",
+        "The index: raise the search settings until recall is close to exact"
+      ],
+      "answer": 1,
+      "explanation": "If the parser mixed up the columns, everything after it works on nonsense. Read the text as it was indexed. It is the cheapest check in the pipeline and the one people skip."
+    },
+    {
+      "id": "rr-chunk-size",
+      "kind": "mcq",
+      "topic": "rr-chunk",
+      "prompt": "What do you usually trade when you make chunks much smaller?",
+      "choices": [
+        "More precise matches, but a chunk may lose the context needed to understand it",
+        "Better context for each match, but the index holds fewer vectors than before",
+        "Faster indexing, but identical facts are now found for every kind of question",
+        "Lower storage costs, but the retriever can no longer rank results by relevance"
+      ],
+      "answer": 0,
+      "explanation": "Small chunks match narrowly and may say `It is 30 days` without saying what `it` is. Common remedies are adding the title and heading, or searching small chunks and passing their parent section to the model."
+    },
+    {
+      "id": "rr-lexical-wins",
+      "kind": "mcq",
+      "topic": "rr-lexical",
+      "prompt": "For which query would you expect BM25 to do better than a general-purpose embedding model?",
+      "choices": [
+        "`my package never showed up`, where the page is titled `Lost deliveries`",
+        "`can I bring my dog to work`, where the page only talks about `animals`",
+        "`holiday allowance`, where the page is titled `Annual leave entitlement`",
+        "`ERR_7731 on model KX-220`, where the exact code decides which page is right"
+      ],
+      "answer": 3,
+      "explanation": "Codes, names and part numbers are rare exact strings, which is where idf shines and embeddings tend to blur. The other three are paraphrases with no shared word, where BM25 finds nothing. This is the usual argument for trying both."
+    },
+    {
+      "id": "rr-same-model",
+      "kind": "mcq",
+      "topic": "rr-dense",
+      "prompt": "You switch to a newer embedding model. What has to happen to the index?",
+      "choices": [
+        "Nothing, provided the new model returns vectors of the same dimension",
+        "Only documents added from now on need vectors from the new model",
+        "Re-embed every document: vectors from two models do not share a space",
+        "Rescale the old vectors to length 1 so that both sets are comparable"
+      ],
+      "answer": 2,
+      "explanation": "Each model has its own coordinates, even when the dimensions match. Build the new index beside the old one, compare both on your eval set, and then switch. Store the model's name and version with the index."
+    },
+    {
+      "id": "rr-lsa-claim",
+      "kind": "mcq",
+      "topic": "rr-dense",
+      "prompt": "In this game, LSA embeddings learned from 608 handbook sections did not clearly beat BM25. What may you conclude?",
+      "choices": [
+        "Embeddings do not work for search, so production systems should stay with BM25 only",
+        "This LSA on this corpus shows no clear gain; pretrained embeddings are untested here",
+        "LSA would beat BM25 on this corpus if it kept every one of its possible dimensions",
+        "BM25 and embeddings always return the same documents when the corpus is this small"
+      ],
+      "answer": 1,
+      "explanation": "Keep the claim as wide as the experiment. LSA only knows the words of those sections, while pretrained models bring language knowledge from elsewhere. With all dimensions kept, LSA is just TF-IDF cosine again."
+    },
+    {
+      "id": "rr-hnsw",
+      "kind": "mcq",
+      "topic": "rr-ann",
+      "prompt": "How does an HNSW index find neighbours without comparing every vector?",
+      "choices": [
+        "It walks a layered graph, moving from node to node towards the query",
+        "It opens only the lists whose centres are closest to the query vector",
+        "It compares short codes in place of the vectors, for the whole table",
+        "It sorts all vectors by their first coordinate and runs a binary search"
+      ],
+      "answer": 0,
+      "explanation": "Sparse upper layers make long jumps and the full bottom layer refines the result. A wider candidate list (`ef_search`) costs time and raises recall. The second choice describes IVF and the third PQ."
+    },
+    {
+      "id": "rr-exact-first",
+      "kind": "mcq",
+      "topic": "rr-ann",
+      "prompt": "You have 20,000 vectors and 5 searches a second. Which index should you start with?",
+      "choices": [
+        "HNSW with the largest settings, since a graph index is needed for any search",
+        "IVF with one list per vector, so that each search opens exactly one of them",
+        "PQ with very short codes, because memory is the main limit at this size",
+        "None: exact search is quick at this size and gives perfect neighbour recall"
+      ],
+      "answer": 3,
+      "explanation": "20,000 dot products are a few milliseconds of work or less. Exact search has nothing to tune and no missed neighbours. It also gives you the ground truth for judging an approximate index later."
+    },
+    {
+      "id": "rr-ivf-hnsw",
+      "kind": "mcq",
+      "topic": "rr-ann",
+      "prompt": "As of December 2026, how does pgvector's documentation compare HNSW with IVFFlat?",
+      "choices": [
+        "IVFFlat has the better speed-recall trade-off, but builds slower and uses more memory",
+        "HNSW must be built after the table has data, while IVFFlat can start on an empty one",
+        "HNSW has the better speed-recall trade-off, but builds slower and uses more memory",
+        "They return identical rows, and differ only in which distance functions they support"
+      ],
+      "answer": 2,
+      "explanation": "HNSW needs no training step, so it can be created on an empty table. IVFFlat learns its list centres from the rows that are there, so build it after loading data and rebuild if the data changes a lot."
+    },
+    {
+      "id": "rr-ann-recall",
+      "kind": "mcq",
+      "topic": "rr-ann",
+      "prompt": "An index reports \"98% recall\" for its approximate search. What was measured?",
+      "choices": [
+        "The share of user questions for which the right document was in the results",
+        "The share of the exact search's nearest vectors that the index also returned",
+        "The share of generated answers that were supported by the retrieved passages",
+        "The share of all relevant documents that are stored somewhere in the index"
+      ],
+      "answer": 1,
+      "explanation": "Neighbour recall compares the index with exact search over the same embeddings. If the embeddings put the wrong pages nearby, 98% of the wrong pages is still wrong. Answer quality needs labelled questions."
+    },
+    {
+      "id": "rr-rerank",
+      "kind": "mcq",
+      "topic": "rr-hybrid",
+      "prompt": "Why not use a cross-encoder to search the whole collection?",
+      "choices": [
+        "It reads the question with each document, so nothing can be computed in advance",
+        "It gives a worse ranking than comparing two separately computed embeddings",
+        "It can only be trained on one question at a time, so it does not know the corpus",
+        "It needs all the documents to be the same length, so the collection must be padded"
+      ],
+      "answer": 0,
+      "explanation": "An embedding model encodes documents once, ahead of time. A cross-encoder needs a full model pass per question-document pair. It is usually more accurate, so it is used to reorder a short list."
+    },
+    {
+      "id": "rr-rerank-limit",
+      "kind": "mcq",
+      "topic": "rr-hybrid",
+      "prompt": "Recall@50 of your retriever is 70%. You add an excellent reranker over those 50 results. What is the highest recall@5 you can reach?",
+      "choices": [
+        "100%, because an excellent reranker puts the right results first",
+        "7%, because only 5 of the 50 results are kept after the reranking",
+        "85%, because the reranker repairs about half of the missed results",
+        "70%, because a reranker can only reorder what the retriever found"
+      ],
+      "answer": 3,
+      "explanation": "The first stage sets the ceiling. So tune the first stage for recall at the depth you rerank, and the reranker for the order at the top."
+    },
+    {
+      "id": "rr-rewrite",
+      "kind": "mcq",
+      "topic": "rr-hybrid",
+      "prompt": "In a chat, the user's second message is \"and for contractors?\" Retrieval returns nonsense. What helps most?",
+      "choices": [
+        "Search with the message as it is, but return five times as many passages",
+        "Lower the similarity threshold, so that weaker matches are also returned",
+        "Rewrite it as a full question using the conversation, and search with that",
+        "Embed the message twice and average the vectors to remove the noise"
+      ],
+      "answer": 2,
+      "explanation": "On its own, the message has no subject. Rewriting restores it (`How many leave days do contractors get?`). Log both versions: rewriting costs a model call and can also change the meaning."
+    },
+    {
+      "id": "rr-faithful",
+      "kind": "mcq",
+      "topic": "rr-eval",
+      "prompt": "An answer is fully supported by the retrieved passages, but the passages are about the wrong product. How do faithfulness and correctness come out?",
+      "choices": [
+        "Unfaithful but correct: the fault is in generation",
+        "Faithful but incorrect: the fault is in retrieval",
+        "Both good, since every claim has a supporting passage",
+        "Both bad, since a wrong passage can never be supported"
+      ],
+      "answer": 1,
+      "explanation": "Faithfulness compares the answer with the passages, not with the truth. Score retrieval and generation separately, so that you know which half to fix."
+    },
+    {
+      "id": "rr-debug",
+      "kind": "mcq",
+      "topic": "rr-eval",
+      "prompt": "A RAG assistant gives a wrong answer. What is the most useful first question?",
+      "choices": [
+        "Was the needed evidence among the passages that were sent to the model?",
+        "Would a larger and more expensive model have given a better answer here?",
+        "Was the temperature set low enough for a question about facts to be safe?",
+        "Has the system prompt told the model clearly enough to avoid mistakes?"
+      ],
+      "answer": 0,
+      "explanation": "If the evidence was missing, look at parsing, chunking, filters and ranking. If it was there, look at the prompt and the model. This one split decides which half of the system to work on."
+    },
+    {
+      "id": "rr-multi-log",
+      "kind": "multi",
+      "topic": "rr-eval",
+      "prompt": "Which of these should you log for each RAG request, so that a bad answer can be explained later? Pick all that apply.",
+      "choices": [
+        "The query that was actually searched, after rewriting",
+        "The ids, versions and scores of the passages",
+        "The versions of the index and the embedding model",
+        "Every user's password, to replay the request as them"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "With the first three you can rerun the retrieval and see where it went wrong. Credentials never belong in logs. Questions and passages may hold personal data, so set access rules and a retention period."
+    },
+    {
+      "id": "rr-multi-missed",
+      "kind": "multi",
+      "topic": "rr-chunk",
+      "prompt": "The answer is in your documents, but it was not in the top 5 passages. Which of these could be the cause? Pick all that apply.",
+      "choices": [
+        "The sentence was cut in two by the chunker",
+        "The page and the question use different words",
+        "A filter removed the page because of a wrong date",
+        "The model's temperature was set too high"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Temperature affects the answer's wording after retrieval has finished. The first three have different fixes: chunking, better matching (dense, rewriting) and metadata, so find out which one it is."
+    },
+    {
+      "id": "rr-multi-ann",
+      "kind": "multi",
+      "topic": "rr-ann",
+      "prompt": "Which changes usually raise an approximate index's neighbour recall? Pick all that apply.",
+      "choices": [
+        "A larger `ef_search` in HNSW",
+        "Opening more lists (`probes`) in IVF",
+        "Re-scoring more PQ candidates with full vectors",
+        "Using fewer bytes per PQ code"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The first three look at more candidates or more exact distances, and pay in latency. Shorter codes save memory and lose precision."
+    },
+    {
+      "id": "rr-multi-stale",
+      "kind": "multi",
+      "topic": "rr-hybrid",
+      "prompt": "A policy was replaced last week, and the assistant still quotes the old one. Which of these help? Pick all that apply.",
+      "choices": [
+        "Store effective dates and filter by them before ranking",
+        "Delete or mark old chunks when a page is updated",
+        "Test with questions whose answer has changed",
+        "Ask the model to always prefer the longest passage"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "The old and the new version look almost the same to any retriever, so similarity cannot settle it. Metadata, an indexing job that handles updates and deletions, and an eval slice for it can."
+    },
+    {
+      "id": "rr-bug-overlap",
+      "kind": "bug",
+      "topic": "rr-chunk",
+      "prompt": "The windows should overlap, but they do not. Tap the line to fix.",
+      "code": [
+        "def windows(words, size, overlap):",
+        "    step = size",
+        "    out = []",
+        "    for i in range(0, len(words), step):",
+        "        out.append(words[i:i + size])",
+        "        if i + size >= len(words): break",
+        "    return out"
+      ],
+      "line": 2,
+      "explanation": "Each window has to start size - overlap words after the one before. `overlap` was accepted and never used, which a linter or a test on a tiny input would catch. It must stay below `size`, or the step is zero."
+    },
+    {
+      "id": "rr-bug-idf",
+      "kind": "bug",
+      "topic": "rr-lexical",
+      "prompt": "A word found in 9 of 10 documents should add a little to the score, but it lowers it. Tap the line to fix.",
+      "code": [
+        "from math import log",
+        "def idf(n, df):",
+        "    odds = (n - df + 0.5) / (df + 0.5)",
+        "    return log(odds)"
+      ],
+      "line": 4,
+      "explanation": "The log of the odds is negative once a word is in more than half of the documents, so a matching document would score below one that does not match. Adding 1 inside the log keeps idf positive."
+    },
+    {
+      "id": "rr-bug-norm",
+      "kind": "bug",
+      "topic": "rr-dense",
+      "prompt": "Each row should have length 1, but none of them does. Tap the line to fix.",
+      "code": [
+        "def unit_rows(X):",
+        "    norms = np.linalg.norm(X)",
+        "    return X / np.maximum(norms, 1e-12)"
+      ],
+      "line": 2,
+      "explanation": "Without an axis, `norm` returns one number for the whole matrix. Dividing by it keeps the differences in length, so long documents still win. Take the norm per row and keep the dimension for broadcasting."
+    },
+    {
+      "id": "rr-bug-filter",
+      "kind": "bug",
+      "topic": "rr-hybrid",
+      "prompt": "The search should return k allowed results when that many exist, but it often returns fewer. Tap the line to fix.",
+      "code": [
+        "def search(ranked, allowed, k):",
+        "    seen = set(allowed)",
+        "    return [d for d in ranked[:k] if d in seen]"
+      ],
+      "line": 3,
+      "explanation": "The list is cut before it is filtered, so blocked documents take up places. Filter first, then cut. An approximate index that filters after its scan has the same problem."
+    },
+    {
+      "id": "rr-bug-empty",
+      "kind": "bug",
+      "topic": "rr-hybrid",
+      "prompt": "`allowed=None` means no restriction. A user who may see nothing gets every document. Tap the line to fix.",
+      "code": [
+        "def visible(docs, allowed=None):",
+        "    if not allowed:",
+        "        return list(docs)",
+        "    return [d for d in docs if d in allowed]"
+      ],
+      "line": 2,
+      "explanation": "An empty set is falsy in Python, so `not allowed` treats `may see nothing` like `no restriction`. That is a data leak. Test for None, and add a test for a user with no access."
+    },
+    {
+      "id": "rr-bug-rrf",
+      "kind": "bug",
+      "topic": "rr-hybrid",
+      "prompt": "Documents found by both retrievers should gain from it, but they do not. Tap the line to fix.",
+      "code": [
+        "def rrf(lists, k=60):",
+        "    score = {}",
+        "    for ranked in lists:",
+        "        for rank, d in enumerate(ranked, start=1):",
+        "            score[d] = 1 / (k + rank)",
+        "    return sorted(score, key=score.get, reverse=True)"
+      ],
+      "line": 5,
+      "explanation": "The second list overwrites the first list's score. RRF adds the contributions, so that agreement between the lists counts."
+    },
+    {
+      "id": "rr-bug-mrr",
+      "kind": "bug",
+      "topic": "rr-eval",
+      "prompt": "`ranks` holds None where nothing relevant was found. The reported MRR is too high. Tap the line to fix.",
+      "code": [
+        "def mrr(ranks):",
+        "    found = [r for r in ranks if r is not None]",
+        "    total = sum(1 / r for r in found)",
+        "    return total / len(found)"
+      ],
+      "line": 4,
+      "explanation": "Failed questions have to count as zero. Dividing by the number of successes hides them, and a system that finds almost nothing could report a perfect score."
+    }
+  ]
+}

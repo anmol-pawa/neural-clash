@@ -36,6 +36,7 @@
     "smoke:dojolab": "node scripts/smoke-dojolab.mjs",
     "smoke:nest": "node scripts/smoke-nest.mjs",
     "smoke:prompting": "node scripts/smoke-prompting.mjs",
+    "smoke:retrieval": "REGION=retrieval node scripts/smoke-prompting.mjs",
     "smoke:sync": "node scripts/smoke-sync.mjs",
     "smoke:companion": "node scripts/smoke-companion.mjs",
     "smoke:journal": "node scripts/smoke-journal.mjs",

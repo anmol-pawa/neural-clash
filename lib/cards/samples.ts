@@ -15,6 +15,7 @@ import deckPretrain from "@/content/decks/pretrain.json";
 import deckTuning from "@/content/decks/tuning.json";
 import deckServing from "@/content/decks/serving.json";
 import deckPrompting from "@/content/decks/prompting.json";
+import deckRetrieval from "@/content/decks/retrieval.json";
 import deckStrategy from "@/content/decks/foundations-strategy.json";
 import { loadDeck } from "./loader";
 import { GENERATORS } from "./generators";
@@ -99,6 +100,8 @@ export const TUNING_DECK = loadDeck(deckTuning);
 export const SERVING_DECK = loadDeck(deckServing);
 /** Prompt Plaza (CUR A1): templates and untrusted text, structured outputs and retries, token budgets, reasoning and voting, few-shot selection, prompt releases. */
 export const PROMPTING_DECK = loadDeck(deckPrompting);
+/** Retrieval Reef (CUR A2): when to retrieve, chunking, BM25, embeddings, vector indexes, hybrid search and reranking, retrieval metrics. */
+export const RETRIEVAL_DECK = loadDeck(deckRetrieval);
 
 /** A varied deck: hand-written cards plus solver-generated ones, shuffled by a seed. */
 export function demoDeck(seed: number): Card[] {
