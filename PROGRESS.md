@@ -1687,3 +1687,16 @@ Append a dated entry after every run: what changed, how it was verified (command
   - lessons still drop **bold** markers instead of showing bold text;
   - the Lab does not count towards a Readiness skill until F3e adds `rag-retrieval`.
 - Next: F3d (Lab 26 `forge-hybrid`).
+
+## 2026-12-29: F3d Lab 26 `forge-hybrid`
+
+- New Lab `content/labs/forge-hybrid` (numpy, eight functions): TF-IDF, LSA by truncated SVD, projection of new questions, cosine scores, top-k with a filter applied before the cut, reciprocal rank fusion and hybrid search.
+- 5 visible and 17 hidden tests. They compare against slow or exact versions (fractions for RRF) and matrices with known singular values, and do not depend on SVD signs. 29 documented wrong versions; each fails at least one hidden test.
+- `tests/forge-hybrid.test.ts` runs the Lab's reference on the whole handbook. TF-IDF and LSA cosines and energy match `lib/solvers/denseRetrieval.ts`, and the first ten results match for all 107 held-out questions in five pipelines. It also checks the numbers quoted in the lesson.
+- The lesson says plainly that hybrid search does not beat BM25 on this corpus, and that this says nothing about pretrained embeddings.
+- Coverage check: RAG has two Labs now. RAG lessons, agents and LLM evals still have none. F3e adds the RAG lessons next, so the order was kept.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 37 warnings), typecheck, test (83 files, 1362 pass), content:verify (all 62 packages ok), build, build:pages (329 files precached), `LAB=forge-hybrid npm run smoke:labs` (all 16 checks pass: the reference is accepted in the browser, no overflow, no console errors). Screenshots at desktop and iPhone 14: both tables fit the phone's width. They showed a hint losing its `**`, so it was reworded. After that text change, the Lab's own checks, typecheck, both builds and the smoke test were run again.
+- Known gaps:
+  - lessons and hints still drop `**`, so write powers another way until bold is supported;
+  - the Lab does not count towards a Readiness skill until F3e adds `rag-retrieval`.
+- Next: F3e (`retrieval` lessons + deck, Readiness skill).

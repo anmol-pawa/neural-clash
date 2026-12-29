@@ -1,0 +1,53 @@
+{
+  "id": "forge-hybrid",
+  "title": "Forge 26: Hybrid search (LSA embeddings, cosine top-k and rank fusion)",
+  "phase": "forge",
+  "language": "python",
+  "functions": [
+    "fit_tfidf",
+    "tfidf_matrix",
+    "fit_lsa",
+    "embed",
+    "cosine_scores",
+    "top_k",
+    "rrf",
+    "hybrid_search"
+  ],
+  "wrong": {
+    "cosine_is_dot_product.py": "skips the division by length, so a long vector wins whatever its direction",
+    "cosine_zero_gives_nan.py": "divides a zero vector by its length, and nan then spoils every comparison in the ranking",
+    "df_counts_occurrences.py": "counts every occurrence, so a word repeated inside one document looks common everywhere",
+    "empty_filter_means_all.py": "writes `not allowed` instead of `allowed is None`, so a filter that allows nothing returns everything",
+    "energy_not_squared.py": "adds up singular values instead of their squares, which understates what the first directions explain",
+    "filter_after_cut.py": "cuts to k first and filters afterwards, so blocked items use up places and fewer than k results come back",
+    "hybrid_adds_scores.py": "adds the raw scores, so BM25's larger numbers drown the cosines",
+    "hybrid_cuts_before_fusing.py": "takes only k items from each list, so an item that both rank just below k is never seen",
+    "hybrid_filters_after_fusing.py": "fuses unfiltered lists and filters the result, so blocked items use up the depth and push allowed ones down",
+    "hybrid_ignores_depth.py": "fuses the full lists, so a match far down one list still adds to an item's total",
+    "idf_refitted_on_input.py": "recomputes idf from the texts passed in, so questions and documents are weighted differently",
+    "idf_unsmoothed.py": "uses ln(N / df), so a term found in every document gets weight 0 and disappears",
+    "lsa_centres_first.py": "subtracts the column means first, which is PCA: the matrix stops being sparse and the directions change",
+    "lsa_keeps_noise.py": "ignores the rank, so rounding noise becomes embedding dimensions",
+    "lsa_keeps_weakest.py": "takes the last rows of Vt, which are the directions that explain least",
+    "lsa_no_validation.py": "accepts dims = 0 or less and returns nothing, or the wrong slice, without a word",
+    "lsa_whitened.py": "divides each direction by its singular value, so weak directions count as much as strong ones",
+    "rows_not_normalised.py": "leaves the rows at their natural length, so long documents dominate the SVD",
+    "rrf_best_rank_only.py": "keeps an item's best share instead of adding them, so agreement between the lists earns nothing",
+    "rrf_consolation_rank.py": "gives a missing item the rank after the end of the list, so an item can profit from a list that never found it",
+    "rrf_ignores_k.py": "always uses 60, so the parameter does nothing",
+    "rrf_ranks_from_zero.py": "starts ranks at 0, which shifts every share and divides by zero when k = 0",
+    "rrf_ties_by_arrival.py": "leaves ties in the order they were first seen, so the result depends on which list comes first",
+    "tf_raw_count.py": "multiplies idf by the raw count, so ten mentions count ten times as much as one",
+    "top_k_keeps_noise.py": "tests for > 0, so a cosine of 3e-17 counts as a match",
+    "top_k_returns_non_matches.py": "keeps items with a score of 0 or less, so the list is padded with unrelated text",
+    "top_k_ties_reversed.py": "sorts (score, index) pairs in reverse, so ties go to the higher index",
+    "unknown_term_crashes.py": "looks terms up without checking, so one new word in a question makes the search fail",
+    "zero_row_becomes_nan.py": "divides by the length without a guard, so a question with no known word turns into nan"
+  },
+  "hints": [
+    "fit_tfidf: loop over dict.fromkeys(tokens), which removes repeats and keeps the order, so each document adds 1 to a term's df. tfidf_matrix: count into a zero matrix, replace the counts above 0 by 1 + np.log(count), multiply by idf (it broadcasts over rows), then divide each row by its length. Replace a length of 0 by 1 before you divide.",
+    "fit_lsa: np.linalg.svd(X, full_matrices=False) returns S in falling order and Vt with one direction per row. Count how many S are above 1e-5 times S[0], keep the smaller of that and dims, and return those rows of Vt. Energy is the sum of np.square(S) over the kept directions, divided by the sum over all of them. embed is one matrix product with components.T.",
+    "cosine_scores: scale the rows of both matrices to length 1, with a guard for zero rows, then one matrix product gives all pairs. top_k: build the list of indices that pass both tests (score above MIN_SCORE, and allowed), sort it by the key (-score, index), and only then slice. Test `allowed is None`, because an empty set is also falsy.",
+    "rrf: a dict from item to running total, filled by two loops with enumerate(ranking, start=1). hybrid_search: call top_k twice with depth, not k, and pass allowed to both calls. Then fuse and slice to k. The raw scores of the two retrievers never meet."
+  ]
+}
