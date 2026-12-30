@@ -39,8 +39,8 @@ for (const [name, ctxOpts] of [["desktop", { viewport: { width: 1280, height: 90
   const results = page.getByTestId("results");
   const recall = async () => Number(await results.getAttribute("data-recall"));
   const noOverflow = async (what) => check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${name}: no horizontal overflow (${what})`);
-  const small = await page.locator("main select, main button, main nav a, main summary").evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
-  check(small === 0, `${name}: tap targets are at least 44 px`);
+  const tooSmall = () => page.locator("main select, main button, main nav a, main summary").evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0 && e.getBoundingClientRect().height < 44).length);
+  check((await tooSmall()) === 0, `${name}: tap targets are at least 44 px`);
   await page.screenshot({ path: join(shots, `reef-start-${name}.png`), fullPage: true });
   await page.getByRole("button", { name: "Run practice questions" }).click();
   await results.waitFor();
@@ -70,6 +70,39 @@ for (const [name, ctxOpts] of [["desktop", { viewport: { width: 1280, height: 90
   await page.evaluate(() => scrollTo(0, 0));
   await page.screenshot({ path: join(shots, `reef-full-${name}.png`), fullPage: true });
   check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${name}: no horizontal overflow`);
+  // Scenarios: predict, measure, read the cases; then the routing round.
+  await page.getByRole("button", { name: "Scenarios", exact: true }).click();
+  for (const [title, choice, right] of [["Two versions, one answer", "Search only today's versions", "19,18,24"], ["Two documents disagree", "Trust the newest document", "5,7,10,11"], ["Two facts for one question", "Two searches, 5 chunks in total", "6,9,11"]]) {
+    await page.getByRole("button", { name: title }).click();
+    const box = page.getByRole("region", { name: title });
+    check(await box.getByRole("button", { name: "Measure every option" }).isDisabled(), `${name}: ${title}: asks for a prediction first`);
+    await page.screenshot({ path: join(shots, `reef-${right}-ask-${name}.png`), fullPage: true });
+    await box.getByLabel(choice).check();
+    await box.getByRole("button", { name: "Measure every option" }).click();
+    const measured = box.getByTestId("scenario-results");
+    await measured.waitFor();
+    check((await measured.getAttribute("data-right")) === right, `${name}: ${title}: ${right} right`);
+    await box.getByTestId("case").first().locator("summary").click();
+    check((await tooSmall()) === 0, `${name}: ${title}: tap targets`);
+    await noOverflow(title);
+    await page.screenshot({ path: join(shots, `reef-${right}-${name}.png`), fullPage: true });
+  }
+  await page.getByRole("button", { name: "When search is the wrong tool" }).click();
+  const routing = page.getByTestId("routing");
+  await routing.getByRole("button", { name: "Start the round" }).click();
+  for (let i = 0; i < 10; i++) {
+    await routing.getByText(`Question ${i + 1} of 10`).waitFor();
+    // The first pick is wrong on purpose.
+    await routing.locator(`[data-pick="${i === 0 ? "answer" : await routing.getAttribute("data-route")}"]`).click();
+    if (i === 0) await page.screenshot({ path: join(shots, `reef-routing-${name}.png`), fullPage: true });
+    if (i < 9) await routing.getByRole("button", { name: "Next question" }).click();
+  }
+  check((await routing.getAttribute("data-score")) === "9", `${name}: the routing round scores 9 of 10`);
+  check((await tooSmall()) === 0, `${name}: routing tap targets`);
+  await noOverflow("routing");
+  await page.screenshot({ path: join(shots, `reef-routing-end-${name}.png`), fullPage: true });
+  await page.getByRole("button", { name: "Pipeline", exact: true }).click();
+  check(await results.isVisible(), `${name}: switching views keeps the bench results`);
   check(errors.length === 0, `${name}: no console errors ${errors.join("|")}`);
   await ctx.close();
 }

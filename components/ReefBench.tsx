@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import ReefScenarios from "@/components/ReefScenarios";
 import { ReefClient } from "@/lib/reef/client";
 import {
   BENCH_TODAY, CHUNKERS, compareRuns, CUTOFFS, cutoffId, describeConfig, RETRIEVERS, RRF_KS, SIZES, START, TYPE_LABELS,
@@ -175,9 +176,12 @@ export default function ReefBench() {
   const client = useRef<ReefClient | null>(null);
   useEffect(() => () => { client.current?.close(); client.current = null; }, []);
 
+  const [tab, setTab] = useState<"bench" | "scenarios">("bench");
+  const getClient = () => (client.current ??= new ReefClient());
+
   const set = (patch: Partial<BenchConfig>) => setConfig((c) => ({ ...c, ...patch }));
   const run = async (split: Split) => {
-    const c = (client.current ??= new ReefClient());
+    const c = getClient();
     setBusy(split);
     setError(null);
     try {
@@ -200,6 +204,14 @@ export default function ReefBench() {
         <Link href="/learn" className="inline-flex min-h-11 items-center underline">Lessons</Link>
       </nav>
       <h1 className="font-display text-3xl text-[var(--accent)]">Retrieval Reef bench</h1>
+      <div className="grid grid-cols-2 gap-3" role="group" aria-label="View">
+        {([["bench", "Pipeline"], ["scenarios", "Scenarios"]] as const).map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={tab === id} className={`px-btn min-h-11 px-4 py-2 ${tab === id ? "px-btn-primary" : ""}`} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+      {/* Both views stay mounted, so switching loses nothing. */}
+      <div hidden={tab !== "scenarios"}><ReefScenarios getClient={getClient} /></div>
+      <div className={tab === "bench" ? "grid gap-4" : "hidden"}>
       <p className="text-sm text-white/80">
         Build a search pipeline over the Lumen Labs Handbook, 142 made-up company documents, and see which facts reach the model. Change one step at a time.
         Tune on the practice questions, then check once on the held-out ones. No language model runs here: the bench scores retrieval only.
@@ -229,6 +241,7 @@ export default function ReefBench() {
       </section>
 
       {outcome && <Results key={`${outcome.result.split} ${describeConfig(outcome.result.config)}`} {...outcome} />}
+      </div>
     </main>
   );
 }

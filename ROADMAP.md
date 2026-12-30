@@ -234,7 +234,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] F3f. (done 2026-12-30) The `/reef` pipeline bench, split into:
     - [x] F3f1. (done 2026-12-30) Semantic chunker in `lib/solvers/semanticChunk.ts` (cuts where neighbouring text differs most, by LSA embeddings fitted on whole documents), measured against the other chunkers on the golden set.
     - [x] F3f2. (done 2026-12-30) The bench: pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type, compare two runs with a paired test and inspect each miss.
-  - [ ] F3g. Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
+  - [x] F3g. (done 2026-12-30) Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
   - [ ] F3h. Region art: tileset + preview map, guardian sprite, two trainers + battle backdrop (one sub-box each).
   - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
