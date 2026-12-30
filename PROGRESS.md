@@ -1736,3 +1736,20 @@ Append a dated entry after every run: what changed, how it was verified (command
   - speed on a real phone was not measured;
   - the page has no region art yet (F3h).
 - Next: F3g (scenarios on the bench).
+
+## 2026-12-30: F3g Scenarios on the `/reef` bench
+
+- `/reef` now has two views, Pipeline and Scenarios. In three scenarios the player predicts which fix works best, then sees every fix measured, with a paired test against the first option and every question's evidence:
+  - outdated versions: search everything 19 of 24, today's versions only 18, versions in force on the date asked about 24;
+  - conflicting documents: best-ranked 5 of 14, newest 7, policy first 10, policy first with a reserved place 11;
+  - two facts: top 5 finds both for 6 of 18, top 10 for 9, two searches with 5 chunks in total for 11.
+- The fourth is a ten-question round, "When search is the wrong tool": read the top three results, then answer, refuse, look up live data, prepare an action, count records or calculate. It ends with a measured lesson: a BM25 score cut-off refuses 12 of 19 held-out questions that search cannot answer, but also 32 of 107 that the handbook does answer.
+- Solvers in `lib/reef/scenarios.ts` (in the reef worker), texts in `lib/reef/scenarioConfig.ts`. Routes and answers come from the golden labels. `tests/reef-scenarios.test.ts` pins every number and the claims in the texts.
+- Coverage check: agents (F5) and LLM evals (F4) still have no lessons or Labs. The order was kept, because F3 is close to done.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (87 files, 1399 pass), content:verify (all ok), build, build:pages (336 files precached), `npm run smoke:reef` (54 checks pass at desktop and iPhone 14). Screenshots at both sizes: readable, no overflow; the question list under a result is long on a phone.
+- Known gaps:
+  - the two-search rule and the authority rule were written after reading the questions, so their scores are flattering (the page says so);
+  - scenario results are not saved, and nothing counts towards Readiness until F3i;
+  - the page has no region art yet (F3h).
+- On a fresh clone, run a build (or `npm run stage:pyodide`) before `npm test`: `tests/py.core.test.ts` needs the staged Pyodide files.
+- Next: F3h (region art), one sub-box per run, starting with the tileset and preview map.
