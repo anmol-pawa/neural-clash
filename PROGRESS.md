@@ -1717,3 +1717,22 @@ Append a dated entry after every run: what changed, how it was verified (command
   - `rag-retrieval` has no guardian evidence until F3i;
   - the deck is not used in a guardian fight yet.
 - Next: F3f (the `/reef` pipeline bench, starting with the semantic chunker). It is probably more than one run, so split it first.
+
+## 2026-12-30: F3f Semantic chunker and the `/reef` pipeline bench
+
+- `lib/solvers/semanticChunk.ts`: cuts where the text on both sides of a sentence boundary is least alike, by LSA embeddings fitted on whole documents, then keeps cutting anything above the size limit. It never leaves a heading at the end of a chunk by choice.
+- Measured with BM25 at 150 words on the 107 held-out questions, semantic chunks are not better than the simpler ones: 3 questions won and 8 lost against packed sentences (p = 0.23), 2 and 9 against sections (p = 0.065). CURRICULUM A2 says what lessons may claim.
+- `/reef`, linked from the title screen: pick chunker, size, retriever, RRF's k, version filter, reranker and cutoff. It shows fact recall, answerable questions, MRR, nDCG, words shown, results per question type, and every miss with the reason ("cut" or "missed"), the rank and the chunks shown.
+  - Each run is compared with a baseline by a paired test, with a plain verdict that says when the difference could be chance.
+  - Players tune on practice questions and check on held-out ones. The page counts held-out checks and warns that the reranker learned from the practice questions.
+  - It runs in a worker (`lib/reef/`), and the page never loads the handbook. `handbookEngine` now computes LSA only when a pipeline needs it.
+- ESLint now ignores the generated workers in `public/train` and `public/reef`.
+- Coverage check: agents (F5) and LLM evals (F4) still have no lessons or Labs. The order was kept, because F3 finishes the RAG region first.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (86 files, 1390 pass), content:verify (all ok), build, build:pages (336 files precached), `npm run smoke:reef` (22 checks pass at desktop and iPhone 14). The slowest pipeline took about 1.8 s in the browser here. Screenshots at both sizes: readable, no overflow; the misses list is long on a phone.
+- Known gaps:
+  - results are not saved, and nothing counts towards Readiness until F3i;
+  - unanswerable and tool questions are left out until F3g;
+  - LSA is fixed at 100 dimensions on the bench;
+  - speed on a real phone was not measured;
+  - the page has no region art yet (F3h).
+- Next: F3g (scenarios on the bench).

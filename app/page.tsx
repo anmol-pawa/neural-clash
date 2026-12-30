@@ -23,6 +23,7 @@ export default function Home() {
         <Link href="/dojo" className="px-btn px-4 py-2 text-center">Code Dojo (C++)</Link>
         <Link href="/train" className="px-btn px-4 py-2 text-center">Training Grounds</Link>
         <Link href="/mart" className="px-btn px-4 py-2 text-center">Bit Mart</Link>
+        <Link href="/reef" className="px-btn px-4 py-2 text-center">Retrieval Reef bench</Link>
         <Link href="/journal" className="px-btn px-4 py-2 text-center">Research journal</Link>
         <Link href="/guardian" className="px-btn px-4 py-2 text-center">Warden Indent (guardian)</Link>
         <Link href="/guardian/vale" className="px-btn px-4 py-2 text-center">Warden Basis (guardian)</Link>
