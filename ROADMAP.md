@@ -231,7 +231,9 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
   - [x] F3c. (done 2026-12-26) Lab module 25 `forge-bm25` (Python: chunker with offsets, inverted index, BM25, recall@k and MRR; hidden tests, known-wrong versions).
   - [x] F3d. (done 2026-12-29) Lab module 26 `forge-hybrid` (numpy: TF-IDF, LSA embeddings, cosine top-k with a filter before the cut, RRF, hybrid search; hidden tests, 29 known-wrong versions).
   - [x] F3e. (done 2026-12-29) `retrieval` lessons + deck (`scripts/gen-retrieval.mjs`, computed natively, solver-checked, with new vector-index solvers in `lib/solvers/ann.ts`; ANN indexes and pgvector facts web-checked and dated), `rag-retrieval` Readiness skill.
-  - [ ] F3f. The `/reef` pipeline bench (add the semantic chunker that CUR A2 lists to the solvers first): pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type and inspect each miss.
+  - [x] F3f. (done 2026-12-30) The `/reef` pipeline bench, split into:
+    - [x] F3f1. (done 2026-12-30) Semantic chunker in `lib/solvers/semanticChunk.ts` (cuts where neighbouring text differs most, by LSA embeddings fitted on whole documents), measured against the other chunkers on the golden set.
+    - [x] F3f2. (done 2026-12-30) The bench: pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type, compare two runs with a paired test and inspect each miss.
   - [ ] F3g. Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
   - [ ] F3h. Region art: tileset + preview map, guardian sprite, two trainers + battle backdrop (one sub-box each).
   - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.

@@ -1,7 +1,9 @@
-// Bundles the Training Grounds worker into public/train/worker.mjs (git-ignored), served same-origin.
+// Bundles the app's own workers (git-ignored, served same-origin): the Training Grounds trainer and the Retrieval Reef bench.
 import { build } from "esbuild";
 import { join } from "node:path";
 
 const root = process.cwd();
-await build({ entryPoints: [join(root, "lib/train/train.worker.ts")], outfile: join(root, "public/train/worker.mjs"), bundle: true, format: "esm", target: "es2022", minify: true, logLevel: "warning" });
-console.log("train worker staged in public/train");
+for (const [entry, dir] of [["lib/train/train.worker.ts", "train"], ["lib/reef/reef.worker.ts", "reef"]]) {
+  await build({ entryPoints: [join(root, entry)], outfile: join(root, "public", dir, "worker.mjs"), bundle: true, format: "esm", target: "es2022", minify: true, logLevel: "warning", alias: { "@": root } });
+  console.log(`${dir} worker staged in public/${dir}`);
+}

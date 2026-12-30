@@ -47,5 +47,7 @@ A multi-file read/write editor with a file tree, search, and **jump-to-definitio
 
 Routes: `/` · `/play` · `/lab/[module]` · `/train` · `/dojo/[id]` (C++/Python problems) · `/reef` · `/courthouse` · `/arcology` · `/sanctum` · `/observatory` · `/catacombs/[id]` · `/pair/[id]` · `/spire` (AI design) · `/product` · `/library` · `/journal` · `/trainer` · `/settings` · `/dev/sprites` · `/dev/judge` · `/dev/pyodide`.
 
+**`/reef` bench:** `lib/reef/bench.ts` (chunk, index, rank, score) runs in `reef.worker.ts`, bundled to `public/reef/worker.mjs` by `scripts/stage-train.mjs`. The worker holds the handbook and keeps indexes and reranker weights between runs. The page imports only `config.ts` (options, result types, paired comparison) and `client.ts`, never the handbook.
+
 ## 9. Budgets
 First-load JS ≤ 300 KB gzip (Pyodide, clang, trainers and simulators are lazy and in workers), a 60 fps overworld on an iPhone 14, live training charts at ≥ 20 updates/s on desktop, no console errors, and no horizontal overflow at 390 px.
