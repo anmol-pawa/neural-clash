@@ -202,7 +202,7 @@ describe("Warden Split sprite", () => {
 });
 
 describe("Metric Market boss sprites", () => {
-  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon", "routhorn", "graftox", "cachelon", "mandibrace"]) {
+  for (const id of ["leakage", "imbalance-swarm", "drift", "heedray", "mergodon", "routhorn", "graftox", "cachelon", "mandibrace", "rankraken"]) {
     it(`${id} is a registered 96×96 sprite with distinct animation frames`, () => {
       const s = spriteById(id);
       expect(s).toBeDefined();
