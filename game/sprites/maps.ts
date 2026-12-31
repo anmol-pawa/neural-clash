@@ -14,6 +14,7 @@ import { PRETRAIN_PEAKS_TILES } from "./tiles/pretrain-peaks-tiles";
 import { TUNING_TERRACES_TILES } from "./tiles/tuning-terraces-tiles";
 import { INFERENCE_INTERCHANGE_TILES } from "./tiles/inference-interchange-tiles";
 import { PROMPT_PLAZA_TILES } from "./tiles/prompt-plaza-tiles";
+import { RETRIEVAL_REEF_TILES } from "./tiles/retrieval-reef-tiles";
 import { PROBABILITY_PEAKS_TILES } from "./tiles/probability-peaks-tiles";
 
 /** Python Port, the harbour town where the game starts. */
@@ -259,3 +260,21 @@ export const PLAZA_GRID: readonly string[] = [
   "wwwwwwwwwwwwwwwwwwww",
 ];
 export const PLAZA_PREVIEW = mapSprite("prompt-plaza-preview", "PROMPT PLAZA (preview)", PROMPT_PLAZA_TILES, PLAZA_GRID, PLAZA_LEGEND);
+
+/** Retrieval Reef: a sunken library on a coral shelf. The reading hall and a small annexe face a sand court with the chunking boards, the reranking stele, the inverted-index cabinets and the guardian's top-k pad, between sea fans, above an indigo drop-off. Same tile names as the Vale. */
+export const REEF_LEGEND: TileLegend = VALE_LEGEND;
+export const REEF_GRID: readonly string[] = [
+  "TTgG<======>gTT<==>g",
+  "ttggWNWDDWNWgttWDNWG",
+  "gfgSgggppggSgfggpggg",
+  "gGgLpppppppppppppLgT",
+  "TTgpppXppppppBpppggt",
+  "ttgppppppAApppppgfgg",
+  "gggpppBppAAppXppgGgg",
+  "gfgLpppppppppppLgTTg",
+  "FFFFFFgppppgFFFFFttF",
+  "ssssssssssssssssssss",
+  "wwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwww",
+];
+export const REEF_PREVIEW = mapSprite("retrieval-reef-preview", "RETRIEVAL REEF (preview)", RETRIEVAL_REEF_TILES, REEF_GRID, REEF_LEGEND);

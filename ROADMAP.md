@@ -235,7 +235,10 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F3f1. (done 2026-12-30) Semantic chunker in `lib/solvers/semanticChunk.ts` (cuts where neighbouring text differs most, by LSA embeddings fitted on whole documents), measured against the other chunkers on the golden set.
     - [x] F3f2. (done 2026-12-30) The bench: pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type, compare two runs with a paired test and inspect each miss.
   - [x] F3g. (done 2026-12-30) Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
-  - [ ] F3h. Region art: tileset + preview map, guardian sprite, two trainers + battle backdrop (one sub-box each).
+  - [ ] F3h. Region art, split into:
+    - [x] F3h1. (done 2026-12-31) Retrieval Reef tileset (`scripts/art/retrieval-reef.mjs`) and `REEF_PREVIEW` map.
+    - [ ] F3h2. Guardian sprite (96x96, reads as retrieval: search, rank, return the evidence).
+    - [ ] F3h3. Two trainers (16x24 walks + 48x48 portraits) and the `theme: "reef"` battle backdrop.
   - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
 - [ ] F5. Agent Arcology (A3): the scripted fake LLM, the agent-loop lab, trace-debugging puzzles, guardrails, MCP lessons (web-checked)
