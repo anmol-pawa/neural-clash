@@ -1771,3 +1771,18 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: the court, halls and props are legible, all four map frames play, no overflow, no console errors.
 - Known gaps: the sand ripple and the drop-off repeat visibly over large areas. The `/reef` page does not use the art yet. No guardian, trainers or backdrop yet.
 - Next: F3h2 (Retrieval Reef guardian sprite, 96x96).
+
+## 2026-12-31: F3h2 Rankraken, the Retrieval Reef guardian sprite
+
+- New `scripts/art/reef-guardian.mjs` writes `game/sprites/creatures/rankraken.ts` (96x96, 28 colours). An octopus librarian with a card-index cabinet in its mantle; three arms hold pages on a podium where height is rank:
+  - **idle** (4 frames): a drawer lights, the pages get first-stage scores, a second scorer raises the page with the gold evidence line, and that page moves to the top;
+  - **attack**, Cited Strike (5 frames): arms cast wide, score, rerank, then the top page is thrust forward with its evidence ringed;
+  - **hurt** (3 frames): a cut runs through the evidence line, the "cut" miss from the `/reef` bench;
+  - **faint** (4 frames): the pages fall, the drawer labels go dark and it settles on the sand.
+- The script sorts the pages by score. The scores are illustrative.
+- Registered in `game/sprites/roster.ts` (so on `/dev/sprites`) and in the boss-sprite test in `tests/guardian.test.ts`.
+- Coverage check: agents (F5) and LLM evals (F4) still have no lessons or Labs. The order was kept, because F3 has two small boxes left.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (87 files, 1410 pass), content:verify (all ok), build, build:pages (336 files precached).
+- Screenshots: a contact sheet of all 16 frames, and `/dev/sprites` at desktop 1280x900 and iPhone 14: legible, no overflow, no console errors. The first draft clipped pages at the canvas edge and hid the eyes in the attack; both were fixed.
+- Known gaps: hurt frames differ by small shifts and rely on the battle flash for impact. The sprite has not been seen in a battle yet, as there is no reef backdrop or fight.
+- Next: F3h3 (two trainers and the `theme: "reef"` battle backdrop).
