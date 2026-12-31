@@ -1753,3 +1753,21 @@ Append a dated entry after every run: what changed, how it was verified (command
   - the page has no region art yet (F3h).
 - On a fresh clone, run a build (or `npm run stage:pyodide`) before `npm test`: `tests/py.core.test.ts` needs the staged Pyodide files.
 - Next: F3h (region art), one sub-box per run, starting with the tileset and preview map.
+
+## 2026-12-31: F3h1 Retrieval Reef tileset and preview map
+
+- Split F3h into F3h1 (tileset + map), F3h2 (guardian sprite) and F3h3 (trainers + backdrop).
+- New `scripts/art/retrieval-reef.mjs` writes `game/sprites/tiles/retrieval-reef-tiles.ts` (20 tile kinds, 12 animated; same tile names as the Vale). It is a sunken library on a coral shelf: rippled sand, seagrass, magenta sea fans, scallop-shell roofs, lamp jellies and an indigo drop-off. The props teach the region's ideas:
+  - **chunking board** (4 frames): a fact on a page, a cut that splits it, the cut moved to the boundary, the fact kept whole;
+  - **reranking stele** (4 frames): four tablets in first-stage order, sorted by a second score with one swap per frame. The script does the sorting; the scores are illustrative;
+  - **inverted-index cabinet**: a drawer per term, a brass peg per posting;
+  - **anemone bed**: two embedding clusters, and a query pearl that joins the nearer one;
+  - **railing**: linked neighbours, as in a graph index;
+  - **top-k pad** (4 frames): the search ring grows from the query until it holds the 3 nearest points, which the script finds by distance.
+- `REEF_PREVIEW` in `game/sprites/maps.ts`, both registered on `/dev/sprites`. `tests/sprites.test.ts` covers opacity, animation and the map.
+- Coverage check: agents (F5) and LLM evals (F4) still have no lessons or Labs. The order was kept, because F3 has three small boxes left.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (87 files, 1403 pass, run as two shards), content:verify (all ok), build, build:pages (336 files precached).
+  - The native re-run in `tests/lessons.test.ts` hit its 60 s timeout once while both shards and a build shared 4 cores. Its shard passed when run alone.
+- Screenshots of `/dev/sprites` at desktop 1280x900 and iPhone 14: the court, halls and props are legible, all four map frames play, no overflow, no console errors.
+- Known gaps: the sand ripple and the drop-off repeat visibly over large areas. The `/reef` page does not use the art yet. No guardian, trainers or backdrop yet.
+- Next: F3h2 (Retrieval Reef guardian sprite, 96x96).
