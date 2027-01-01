@@ -202,6 +202,7 @@ export default function ReefBench() {
       <nav className="flex items-center justify-between text-sm">
         <Link href="/" className="inline-flex min-h-11 items-center underline">Title</Link>
         <Link href="/learn" className="inline-flex min-h-11 items-center underline">Lessons</Link>
+        <Link href="/guardian/reef" className="inline-flex min-h-11 items-center underline">Guardian</Link>
       </nav>
       <h1 className="font-display text-3xl text-[var(--accent)]">Retrieval Reef bench</h1>
       <div className="grid grid-cols-2 gap-3" role="group" aria-label="View">

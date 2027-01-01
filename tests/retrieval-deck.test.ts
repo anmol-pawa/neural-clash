@@ -180,13 +180,15 @@ describe("handbook results quoted in the lessons are the measured ones", () => {
 
 describe("rag-retrieval Readiness skill", () => {
   const skill = SKILLS.find((s) => s.id === "rag-retrieval")!;
-  it("cites the deck and Labs 25 and 26, and the Labs alone give two thirds", () => {
-    const score = scoreSkill(skill, {
+  it("credits the deck, Labs 25 and 26 and the guardian a quarter each", () => {
+    const score = (cleared: string[]) => scoreSkill(skill, {
       labIds: new Set(LABS.map((l) => l.id)), labs: { "forge-bm25": { passed: true, assisted: false }, "forge-hybrid": { passed: true, assisted: false } },
-      decks: { retrieval: RETRIEVAL_DECK.cards.map((c) => c.id) }, srs: {}, cleared: [], journalRuns: 0, now: 0,
+      decks: { retrieval: RETRIEVAL_DECK.cards.map((c) => c.id) }, srs: {}, cleared, journalRuns: 0, now: 0,
     });
-    expect(score.score).toBeCloseTo(2 / 3, 6);
-    expect(score.coverage).toBeCloseTo(1, 6);
+    expect(skill.evidence).toHaveLength(4);
+    expect(score([]).score).toBeCloseTo(1 / 2, 6);
+    expect(score([]).coverage).toBeCloseTo(1, 6);
+    expect(score(["guardian:retrieval-reef"]).score).toBeCloseTo(3 / 4, 6);
   });
   it("counts in the applied-AI screen, take-home and design rounds; evals stay a separate, planned skill", () => {
     const loop = LOOPS.find((l) => l.id === "applied-ai")!;

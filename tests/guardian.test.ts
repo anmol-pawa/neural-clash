@@ -438,6 +438,29 @@ describe("Metric Market bosses", () => {
     g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
     expect(summarizeGuardian(g, PLAZA_GUARDIAN.badge).badge).toBe(PLAZA_GUARDIAN.badge);
   });
+  it("Rankraken runs on the retrieval deck with the hybrid-search Lab and awards its badge", async () => {
+    const { REEF_GUARDIAN, GUARDIANS, guardianHref } = await import("@/lib/guardian/defs");
+    const { RETRIEVAL_DECK } = await import("@/lib/cards/samples");
+    const { SKILLS } = await import("@/lib/readiness/readiness");
+    expect(spriteById(REEF_GUARDIAN.spriteId)?.w).toBe(96);
+    expect(labById(REEF_GUARDIAN.labId)).toBeTruthy();
+    expect(REEF_GUARDIAN.theme).toBe("reef");
+    expect(guardianHref(REEF_GUARDIAN)).toBe("/guardian/reef");
+    expect(GUARDIANS.filter((d) => d.badge === REEF_GUARDIAN.badge)).toHaveLength(1);
+    expect(GUARDIANS.filter((d) => d.slug === REEF_GUARDIAN.slug)).toHaveLength(1);
+    const skill = SKILLS.find((k) => k.id === "rag-retrieval");
+    expect(skill?.evidence).toContainEqual({ kind: "guardian", id: REEF_GUARDIAN.id });
+    expect(skill?.evidence).toContainEqual({ kind: "lab", id: REEF_GUARDIAN.labId });
+    let g = startGuardian(RETRIEVAL_DECK.cards, REEF_GUARDIAN.labId);
+    for (let i = 0; i < 100 && g.phase === "cards" && g.cards.current; i++) {
+      g = guardianAnswer(g, correctResponse(g.cards.current));
+      if (g.phase === "cards") g = guardianNext(g);
+    }
+    expect(g.cards.phase).toBe("won");
+    g = guardianLabResult(guardianAdvanceFromCards(g), true);
+    g = guardianFight(g, { attack: 95, defence: 90, speed: 80 });
+    expect(summarizeGuardian(g, REEF_GUARDIAN.badge).badge).toBe(REEF_GUARDIAN.badge);
+  });
   it("every guardian fights with its own region's deck", async () => {
     const { GUARDIANS } = await import("@/lib/guardian/defs");
     const { deckFor } = await import("@/lib/guardian/decks");
@@ -460,6 +483,7 @@ describe("Metric Market bosses", () => {
       "tuning-terraces": "tuning",
       "inference-interchange": "serving",
       "prompt-plaza": "prompting",
+      "retrieval-reef": "retrieval",
     });
   });
   it("guardian ids are unique", async () => {

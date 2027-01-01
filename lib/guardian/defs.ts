@@ -1,5 +1,5 @@
 /** Decks a guardian can fight with (ids of `content/decks/*.json`). */
-export type GuardianDeckId = "python-port" | "linalg" | "calculus" | "probability" | "classic" | "metrics" | "nn" | "cnn" | "seq" | "drift" | "attention" | "tokens" | "pretrain" | "tuning" | "serving" | "prompting";
+export type GuardianDeckId = "python-port" | "linalg" | "calculus" | "probability" | "classic" | "metrics" | "nn" | "cnn" | "seq" | "drift" | "attention" | "tokens" | "pretrain" | "tuning" | "serving" | "prompting" | "retrieval";
 
 /** Static description of a guardian: which deck, Lab and art its three trials use. Pure data so the UI and tests share it. */
 export interface GuardianDef {
@@ -275,7 +275,22 @@ export const PLAZA_GUARDIAN: GuardianDef = {
   lessonsHref: "/learn",
 };
 
-export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN, TERRACES_GUARDIAN, INTERCHANGE_GUARDIAN, PLAZA_GUARDIAN];
+export const REEF_GUARDIAN: GuardianDef = {
+  id: "guardian:retrieval-reef",
+  slug: "reef",
+  name: "Rankraken",
+  badge: "Cited Evidence Badge",
+  region: "Retrieval Reef",
+  spriteId: "rankraken",
+  labId: "forge-hybrid",
+  theme: "reef",
+  deckId: "retrieval",
+  deckLabel: "retrieval for RAG",
+  trials: { read: "you can keep a fact whole in its chunk, read a ranking metric, and tell a missed retrieval from a wrong answer", write: "build hybrid search: embeddings, a filter before the top-k cut, and rank fusion", generalise: "train a model that holds up on data it has not seen" },
+  lessonsHref: "/learn",
+};
+
+export const GUARDIANS: readonly GuardianDef[] = [PYTHON_GUARDIAN, VALE_GUARDIAN, GORGE_GUARDIAN, PEAKS_GUARDIAN, GROVE_GUARDIAN, LEAKAGE_BOSS, SWARM_BOSS, NEST_GUARDIAN, CAVERNS_GUARDIAN, RAPIDS_GUARDIAN, DRIFT_BOSS, ATOLL_GUARDIAN, TUNDRA_GUARDIAN, PRETRAIN_GUARDIAN, TERRACES_GUARDIAN, INTERCHANGE_GUARDIAN, PLAZA_GUARDIAN, REEF_GUARDIAN];
 
 export const guardianHref = (g: GuardianDef) => (g.slug ? `/guardian/${g.slug}` : "/guardian");
 

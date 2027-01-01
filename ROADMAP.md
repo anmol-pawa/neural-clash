@@ -225,7 +225,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
 - [x] F2. Lumen Labs Handbook corpus + golden set, split into:
   - [x] F2a. (done 2026-12-24) The corpus: 142 original documents (18 superseded versions, 7 planted conflicts, 3 near-duplicate families) from marked-up sources (`scripts/data/gen-handbook.mjs`), with a separate, computed answer key of 343 facts and their exact character ranges (`lib/datasets/handbook.ts`, `handbookLabels.ts`).
   - [x] F2b. (done 2026-12-25) The golden set: 210 original questions in 9 types (direct, paraphrased, exact, family, outdated, conflict, multi-hop, unanswerable, tool), labelled by fact id (`scripts/data/gen-golden.mjs`, `lib/datasets/golden.ts`), with computed answers, relevant and misleading sections, a dev/test split that shares no fact, and a word-overlap baseline per type.
-- [ ] F3. Retrieval Reef (A2), split into:
+- [x] F3. Retrieval Reef (A2), split into:
   - [x] F3a. (done 2026-12-25) Lexical retrieval solvers (`lib/solvers/retrieval.ts`): fixed, sentence, recursive and structure-aware chunkers with exact offsets, BM25 with a per-term explanation, fact-level metrics (recall, complete, MRR, nDCG, "cut" vs "missed") and a word-budget cutoff; the golden-set harness (`lib/datasets/goldenEval.ts`) and measurements per chunker and question type.
   - [x] F3b. (done 2026-12-26) Dense, hybrid and reranking solvers (`lib/solvers/denseRetrieval.ts`): TF-IDF, LSA by truncated SVD with query fold-in, RRF, a trained six-feature reranker, a filter for the version in force on a date; assembled in `lib/datasets/handbookPipeline.ts` and measured on held-out questions with paired tests. LSA and plain hybrid fusion do not beat BM25 here.
   - [x] F3c. (done 2026-12-26) Lab module 25 `forge-bm25` (Python: chunker with offsets, inverted index, BM25, recall@k and MRR; hidden tests, known-wrong versions).
@@ -239,8 +239,16 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F3h1. (done 2026-12-31) Retrieval Reef tileset (`scripts/art/retrieval-reef.mjs`) and `REEF_PREVIEW` map.
     - [x] F3h2. (done 2026-12-31) Guardian sprite: Rankraken (96x96, `scripts/art/reef-guardian.mjs`), an octopus librarian that searches its card index, reranks three pages and cites the evidence.
     - [x] F3h3. (done 2027-01-01) Two trainers, Splicer Nerine and Sounder Tavi (16x24 walks + 48x48 portraits, `scripts/art/reef-trainers.mjs`), and the `theme: "reef"` battle backdrop.
-  - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.
-- [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
+  - [x] F3i. (done 2027-01-01) Rankraken guardian fight `/guardian/reef` (retrieval deck + Lab 26 `forge-hybrid`, reef backdrop, Cited Evidence Badge) and `rag-retrieval` Readiness evidence.
+- [ ] F4. Eval Courthouse (A4), split into:
+  - [ ] F4a. Judge-evaluation solvers (`lib/solvers/judging.ts`): raw agreement, Cohen's κ (and weighted κ for ordinal scores), confusion against human labels, bootstrap intervals, position-swap consistency, length-bias estimate, and pass-rate correction for an imperfect judge. Tests incl. native numpy cross-checks.
+  - [ ] F4b. The judge-bias dataset: a seeded, documented generator of answer pairs with human labels and simulated judge scores carrying planted length and position bias; tests show the solvers recover what was planted.
+  - [ ] F4c. Lab module 27: κ, calibration against human labels, and bias detection and mitigation (hidden tests, known-wrong versions).
+  - [ ] F4d. Regression evals: compare two versions on a shared eval set with slices and a release gate (reuse the paired tests from `lib/solvers/prompting.ts`).
+  - [ ] F4e. `evals` lessons + deck (computed natively, solver-checked; current practice web-checked and dated), and deck and Lab evidence for the `llm-evals` Readiness skill.
+  - [ ] F4f. The courthouse bench: calibrate a simulated judge on human labels, find its biases, apply a mitigation and re-measure.
+  - [ ] F4g. Region art: tileset and map, guardian sprite, two trainers and the battle backdrop (one sub-box per run).
+  - [ ] F4h. Guardian fight `/guardian/courthouse` with Readiness evidence.
 - [ ] F5. Agent Arcology (A3): the scripted fake LLM, the agent-loop lab, trace-debugging puzzles, guardrails, MCP lessons (web-checked)
 - [ ] F6. Safety Sanctum (A6): the attack suite and defence pipeline
 - [ ] F7. Ops Observatory (A5): the LLM-app simulator, budget levels and incident drills

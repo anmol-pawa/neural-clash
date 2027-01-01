@@ -1801,3 +1801,19 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots of `/battle/?theme=reef` and `/dev/sprites` at desktop 1280x900 and iPhone 14: shelf, lamp and both trainers are legible, no overflow, no console errors. Rankraken was also drawn on the backdrop in a scratch page and stands out clearly.
 - Known gaps: the trainers have no overworld placement or dialogue yet. The player's health bar covers part of the hall roof. The backdrop, like the others, has no reduced-motion variant.
 - Next: F3i (guardian fight `/guardian/reef` with Readiness evidence).
+
+## 2027-01-01: F3i Rankraken guardian fight (Retrieval Reef complete)
+
+- New `/guardian/reef`: Read on the 62-card `retrieval` deck, Write on Lab 26 `forge-hybrid`, Generalise with the saved companion, on the reef backdrop. It awards the Cited Evidence Badge.
+- Lab 26 was chosen over Lab 25 because it joins the region's steps (embeddings, a filter before the cut, rank fusion). Lab 25 still counts towards Readiness.
+- `rag-retrieval` Readiness now also counts the guardian, so the deck, Lab 25, Lab 26 and the guardian weigh a quarter each. A player who had only passed both Labs sees that skill go from 67% to 50%.
+- Links from the title screen and from the `/reef` bench.
+- F3 is done. F4 (Eval Courthouse) is split into F4a to F4h.
+- Coverage check: LLM evals (F4) and agents (F5) still have no lessons or Labs. F4 is next, so no box was inserted.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (87 files, 1431 pass, run as two shards), content:verify (all ok), build, build:pages (341 files precached), `BOSS=reef node scripts/smoke-guardian-nest.mjs` (14 checks pass), `smoke:reef` (54 checks pass).
+- Screenshots of all three trials at desktop 1280x900 and iPhone 14: Rankraken stands out on the backdrop, text is readable, no overflow, no console errors.
+- Known gaps:
+  - the browser smoke skips the card duel through saved progress; the duel on this deck is covered by a unit test only;
+  - results from the `/reef` bench and its scenarios are still not saved and do not count towards Readiness;
+  - the two reef trainers have no overworld placement or dialogue yet.
+- Next: F4a (judge-evaluation solvers).
