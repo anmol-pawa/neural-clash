@@ -12,7 +12,7 @@ export interface GuardianDef {
   spriteId: string;
   labId: string;
   /** Battle backdrop theme. */
-  theme: "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza";
+  theme: "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza" | "reef";
   /** Deck the Read trial draws from (resolved by `lib/guardian/decks.ts`). */
   deckId: GuardianDeckId;
   deckLabel: string;

@@ -130,9 +130,9 @@ export function CardForm({ card, onSubmit }: { card: Card; onSubmit: (r: Respons
   );
 }
 
-function stageTheme(): "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza" {
+function stageTheme(): "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza" | "reef" {
   const q = new URLSearchParams(window.location.search).get("theme");
-  return q === "vale" || q === "gorge" || q === "peaks" || q === "grove" || q === "market" || q === "nest" || q === "caverns" || q === "rapids" || q === "atoll" || q === "tundra" || q === "peaks-pretrain" || q === "terraces" || q === "interchange" || q === "plaza" ? q : "grid";
+  return q === "vale" || q === "gorge" || q === "peaks" || q === "grove" || q === "market" || q === "nest" || q === "caverns" || q === "rapids" || q === "atoll" || q === "tundra" || q === "peaks-pretrain" || q === "terraces" || q === "interchange" || q === "plaza" || q === "reef" ? q : "grid";
 }
 
 export default function Battle() {
