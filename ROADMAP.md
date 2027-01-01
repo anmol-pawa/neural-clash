@@ -235,10 +235,10 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F3f1. (done 2026-12-30) Semantic chunker in `lib/solvers/semanticChunk.ts` (cuts where neighbouring text differs most, by LSA embeddings fitted on whole documents), measured against the other chunkers on the golden set.
     - [x] F3f2. (done 2026-12-30) The bench: pick chunker, retriever, fusion, reranker and filter, run on the golden set in a worker, see metrics per question type, compare two runs with a paired test and inspect each miss.
   - [x] F3g. (done 2026-12-30) Scenarios on the bench: outdated versions, conflicting documents, multi-hop, "retrieval is the wrong tool".
-  - [ ] F3h. Region art, split into:
+  - [x] F3h. (done 2027-01-01) Region art, split into:
     - [x] F3h1. (done 2026-12-31) Retrieval Reef tileset (`scripts/art/retrieval-reef.mjs`) and `REEF_PREVIEW` map.
     - [x] F3h2. (done 2026-12-31) Guardian sprite: Rankraken (96x96, `scripts/art/reef-guardian.mjs`), an octopus librarian that searches its card index, reranks three pages and cites the evidence.
-    - [ ] F3h3. Two trainers (16x24 walks + 48x48 portraits) and the `theme: "reef"` battle backdrop.
+    - [x] F3h3. (done 2027-01-01) Two trainers, Splicer Nerine and Sounder Tavi (16x24 walks + 48x48 portraits, `scripts/art/reef-trainers.mjs`), and the `theme: "reef"` battle backdrop.
   - [ ] F3i. Guardian fight `/guardian/reef` with Readiness evidence.
 - [ ] F4. Eval Courthouse (A4): the judge-bias dataset, calibration and κ, bias detection and mitigation, regression evals
 - [ ] F5. Agent Arcology (A3): the scripted fake LLM, the agent-loop lab, trace-debugging puzzles, guardrails, MCP lessons (web-checked)

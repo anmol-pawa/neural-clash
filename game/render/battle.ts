@@ -45,7 +45,7 @@ function sprite(def: SpriteDef, anim: string, i: number, tint: Tint): HTMLCanvas
 
 const frameFor = (def: SpriteDef, anim: string, t: number) => Math.floor(t * (def.fps?.[anim] ?? 6));
 
-export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza";
+export type StageTheme = "grid" | "vale" | "gorge" | "peaks" | "grove" | "market" | "nest" | "caverns" | "rapids" | "atoll" | "tundra" | "peaks-pretrain" | "terraces" | "interchange" | "plaza" | "reef";
 
 /** Vector Vale: a twilight meadow of crystals over a lattice floor, with slowly turning basis axes on the horizon. */
 function valeBackdrop(g: CanvasRenderingContext2D, t: number) {
@@ -1096,6 +1096,119 @@ function plazaBackdrop(g: CanvasRenderingContext2D, t: number) {
   }
 }
 
+/** First-stage and reranker scores of the six pages on the reef's shelf; page 4 holds the evidence. Illustrative values: the two orders are sorted from them. */
+const REEF_PAGES = [[9, 4], [8, 7], [7, 2], [6, 5], [5, 9], [3, 1]] as const;
+const REEF_GOLD = 4, REEF_TOP_K = 3;
+const reefRanks = (stage: 0 | 1) => {
+  const order = REEF_PAGES.map((_, i) => i).sort((a, b) => REEF_PAGES[b][stage] - REEF_PAGES[a][stage]);
+  return REEF_PAGES.map((_, i) => order.indexOf(i));
+};
+const REEF_RANKS = [reefRanks(0), reefRanks(1)] as const;
+
+/** Retrieval Reef: the reading hall of a sunken library, open to an indigo drop-off. On the hall's long shelf, six pages stand in first-stage order (teal score bars) and the gold evidence page is below the top-3 cut-off, whose lamp is red. A second scorer rereads each page (magenta bars), the pages swim to their new ranks, and the evidence comes inside the cut-off: the lamp turns green. Lamp jellies pulse, a shoal crosses the blue, and seagrass sways on the sand in front. */
+function reefBackdrop(g: CanvasRenderingContext2D, t: number) {
+  const px = (x: number, y: number, w: number, h: number, c: string) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const sea = g.createLinearGradient(0, 0, 0, 84);
+  sea.addColorStop(0, "#3c9cb4"); sea.addColorStop(0.5, "#2e5c9c"); sea.addColorStop(1, "#1e3074");
+  g.fillStyle = sea; g.fillRect(0, 0, STAGE_W, STAGE_H);
+  // light shafts from the surface
+  for (let i = 0; i < 5; i++) {
+    const x = 20 + i * 52 + Math.sin(t * 0.3 + i) * 5;
+    g.fillStyle = "#c8f4ec"; g.globalAlpha = 0.07 + 0.04 * Math.sin(t * 0.8 + i * 2);
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 12, 0); g.lineTo(x - 16, 84); g.lineTo(x - 42, 84); g.fill();
+  }
+  g.globalAlpha = 1;
+  // far reef: sunken stacks with lit windows, and fan corals
+  for (let i = 0; i < 9; i++) {
+    const x = 126 + i * 14, h = 14 + ((i * 11) % 7) * 3;
+    px(x, 80 - h, 11, h, "#24407e"); px(x, 80 - h, 11, 1, "#3c64a4"); px(x + 9, 80 - h, 2, h, "#1c3068");
+    for (let y = 84 - h; y < 76; y += 5) px(x + 2, y, 6, 1, (i + y) % 3 ? "#1c3068" : "#78b4e4");
+  }
+  // shoal crossing the blue
+  for (let i = 0; i < 11; i++) {
+    const x = ((i * 9 + (i % 3) * 5 + t * 9) % (STAGE_W + 60)) - 30, y = 15 + ((i * 7) % 17) + Math.sin(t * 2 + i) * 1.5;
+    px(x, y, 4, 2, "#a8dcec"); px(x + 1, y, 2, 1, "#ffffff"); px(x - 2, y + (Math.floor(t * 6 + i) % 2), 2, 1, "#78b4e4");
+  }
+
+  // the reading hall: shell-stone back wall, columns, and a scallop roof
+  px(6, 26, 114, 54, "#5c5478"); px(6, 26, 114, 1, "#8c84a0");
+  for (let y = 30, r = 0; y < 80; y += 7, r++) { px(6, y, 114, 1, "#4c4468"); for (let x = 6 + (r % 2) * 8; x < 120; x += 16) px(x, y, 1, 7, "#4c4468"); }
+  for (let s = 0; s < 8; s++) { // scallops, ribbed
+    const cx = 9 + s * 15.4;
+    for (const [r, c] of [[9.5, "#a03c34"], [8, "#dc6440"], [5, "#f89868"]] as const) { g.fillStyle = c; g.beginPath(); g.arc(cx, 25, r, Math.PI, 0); g.fill(); }
+    for (const d of [-5, 0, 5]) for (let r = 0; r < 7; r++) px(cx + (d * r) / 7, 24 - r, 1, 1, "#a03c34");
+  }
+  px(1, 25, 124, 3, "#bcb4c4"); px(1, 25, 124, 1, "#e8e0e4"); px(1, 28, 124, 1, "#34305c");
+  for (const x of [4, 115]) { px(x, 29, 8, 51, "#bcb4c4"); px(x, 29, 2, 51, "#e8e0e4"); px(x + 6, 29, 2, 51, "#8c84a0"); px(x - 1, 29, 10, 3, "#e8e0e4"); px(x - 1, 77, 10, 3, "#8c84a0"); }
+
+  // the shelf: six pages, reranked every cycle
+  const cycle = 8, p = (t % cycle) / cycle;
+  const ease = (v: number) => { const c = Math.max(0, Math.min(1, v)); return c * c * (3 - 2 * c); };
+  const scored = p < 0.94 ? (p - 0.25) / 0.25 : 0; // second score, one page at a time
+  const moved = p < 0.94 ? ease((p - 0.52) / 0.14) : 1 - ease((p - 0.94) / 0.06);
+  const SX = 15, PW = 16, SY = 64;
+  const goldRank = REEF_RANKS[0][REEF_GOLD] + (REEF_RANKS[1][REEF_GOLD] - REEF_RANKS[0][REEF_GOLD]) * moved;
+  const found = goldRank < REEF_TOP_K - 0.5;
+  px(13, 34, 101, 31, "#28204c");
+  px(13, 34, REEF_TOP_K * PW + 1, 31, "#34407c");
+  px(12, SY, 103, 3, "#a88050"); px(12, SY, 103, 1, "#d8ac70"); px(12, SY + 3, 103, 1, "#4a3428");
+  for (const x of [20, 62, 104]) px(x, SY + 4, 3, 4, "#7c5838");
+  REEF_PAGES.forEach(([first, second], i) => {
+    const from = REEF_RANKS[0][i], to = REEF_RANKS[1][i], gold = i === REEF_GOLD;
+    const x = SX + (from + (to - from) * moved) * PW, y = 47 - Math.sin(moved * Math.PI) * (to < from ? 4 : to > from ? -1 : 0);
+    px(x, y, 13, 17, "#8c84a0"); px(x, y, 12, 16, "#ecead0"); px(x, y, 12, 1, "#ffffff");
+    for (let l = 0; l < 4; l++) px(x + 2, y + 3 + l * 3, l === 3 ? 5 : 8, 1, "#a8a0b0");
+    if (gold) { px(x + 1, y + 5, 10, 3, "#c08820"); px(x + 1, y + 5, 10, 2, "#ffd860"); }
+    // score bars above the page: first stage, then the reranker's
+    const reread = scored * REEF_PAGES.length > from + 0.5;
+    px(x + 1, y - 2 - first, 4, first, "#3c9890"); px(x + 1, y - 2 - first, 4, 1, "#a0f4d8");
+    if (reread) { px(x + 7, y - 2 - second, 4, second, "#bc4474"); px(x + 7, y - 2 - second, 4, 1, "#f898b0"); }
+    else if (scored * REEF_PAGES.length > from - 0.5 && scored > 0) px(x - 1, y - 1, 14, 1, "#ffd860"); // being reread
+  });
+  // the cut-off after rank 3, with its lamp
+  const cut = SX + REEF_TOP_K * PW - 2, lamp = found ? "#30d078" : "#e03048";
+  for (let y = 35; y < 68; y += 4) px(cut, y, 1, 3, lamp);
+  px(cut - 2, 30, 5, 4, "#101a38"); px(cut - 1, 31, 3, 2, lamp); px(cut - 1, 31, 1, 1, "#ffffff");
+
+  // sand floor with ripples
+  const floor = g.createLinearGradient(0, 80, 0, STAGE_H);
+  floor.addColorStop(0, "#7c9ca0"); floor.addColorStop(0.5, "#b4bcaa"); floor.addColorStop(1, "#dcd8b8");
+  g.fillStyle = floor; g.fillRect(0, 80, STAGE_W, STAGE_H - 80);
+  px(0, 80, STAGE_W, 1, "#a8c4bc");
+  for (let i = 0; i < 46; i++) { const y = 83 + ((i * 17) % 43), w = 6 + Math.floor((y - 80) / 4); px((i * 61) % STAGE_W, y, w, 1, i % 2 ? "#ecead0" : "#8ca4a0"); }
+  // drifting caustics
+  g.globalAlpha = 0.28;
+  for (let i = 0; i < 16; i++) { const y = 84 + ((i * 11) % 40); px(((i * 47) % STAGE_W) + Math.sin(t * 0.9 + i) * 5, y, 9 + (i % 3) * 3, 1, "#ffffff"); }
+  g.globalAlpha = 1;
+  // fan corals either side of the foe's ground
+  for (const [x, y, r] of [[132, 88, 15], [234, 90, 19]] as const) {
+    const sw = Math.sin(t * 0.9 + x) * 1.5;
+    px(x - 1, y - 3, 3, 5, "#4c2444");
+    for (let b = -4; b <= 4; b++) for (let s = 2; s < r; s++) {
+      const a = b * 0.27, bx = x + Math.sin(a) * s + (sw * s) / r, by = y - Math.cos(a) * s;
+      px(bx, by, s < r * 0.5 ? 2 : 1, 1, s > r - 4 ? "#f898b0" : s % 4 === 0 ? "#80305c" : "#bc4474");
+      if (s % 4 === 0 && b < 4) px(bx + 1, by, Math.max(1, Math.round(s * 0.24)), 1, "#80305c");
+    }
+  }
+  // lamp jellies
+  for (const [x, y0, s] of [[134, 30, 0], [229, 44, 2]] as const) {
+    const y = y0 + Math.sin(t * 0.9 + s) * 4, open = Math.sin(t * 2.4 + s) > 0 ? 1 : 0;
+    g.fillStyle = "#ffe8a0"; g.globalAlpha = 0.16; g.beginPath(); g.arc(x, y, 13, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
+    px(x - 3, y - 4, 7, 1, "#ffd0a0"); px(x - 4 - open, y - 3, 9 + open * 2, 3, "#f89868"); px(x - 3, y - 3, 3, 1, "#ffffff"); px(x - 1, y - 1, 3, 2, "#ffd860");
+    for (let l = 0; l < 4; l++) for (let k = 0; k < 6; k++) px(x - 4 + l * 2.6 + Math.sin(t * 3 + k * 0.8 + l) * 0.9, y + 1 + k, 1, 1, k % 3 ? "#ffd0a0" : "#dc6440");
+  }
+  // bubbles
+  for (let i = 0; i < 12; i++) {
+    const y = 112 - ((i * 23 + t * (9 + (i % 4) * 3)) % 116), x = 122 + ((i * 31) % 116) + Math.sin(t * 2 + i) * 2;
+    px(x, y, 2, 2, "#78b4e4"); px(x, y, 1, 1, "#ffffff");
+  }
+  // seagrass in front
+  for (let i = 0; i < 44; i++) {
+    const x = i * 5.6 + ((i * 7) % 4), h = 5 + ((i * 5) % 8);
+    for (let s = 0; s < h; s++) px(x + Math.sin(t * 1.3 + i * 0.5) * (s / h) * 2.5, STAGE_H - 1 - s, s < h / 2 ? 2 : 1, 1, s > h - 3 ? "#74c8a4" : i % 2 ? "#2a7880" : "#1c5a6c");
+  }
+}
+
 function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "grid") {
   if (theme === "vale") return valeBackdrop(g, t);
   if (theme === "gorge") return gorgeBackdrop(g, t);
@@ -1111,6 +1224,7 @@ function backdrop(g: CanvasRenderingContext2D, t: number, theme: StageTheme = "g
   if (theme === "terraces") return terracesBackdrop(g, t);
   if (theme === "interchange") return interchangeBackdrop(g, t);
   if (theme === "plaza") return plazaBackdrop(g, t);
+  if (theme === "reef") return reefBackdrop(g, t);
   const sky = g.createLinearGradient(0, 0, 0, 78);
   sky.addColorStop(0, "#0d1033");
   sky.addColorStop(1, "#2a2a6e");

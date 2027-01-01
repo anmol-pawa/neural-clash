@@ -1786,3 +1786,18 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots: a contact sheet of all 16 frames, and `/dev/sprites` at desktop 1280x900 and iPhone 14: legible, no overflow, no console errors. The first draft clipped pages at the canvas edge and hid the eyes in the attack; both were fixed.
 - Known gaps: hurt frames differ by small shifts and rely on the battle flash for impact. The sprite has not been seen in a battle yet, as there is no reef backdrop or fight.
 - Next: F3h3 (two trainers and the `theme: "reef"` battle backdrop).
+
+## 2027-01-01: F3h3 Retrieval Reef trainers and battle backdrop
+
+- New `scripts/art/reef-trainers.mjs` writes two original trainers (16x24 overworld walks, 48x48 portraits), registered in the roster:
+  - **Splicer Nerine** (chunk boundaries): sea-green bob with a scallop clip, amber oilskin, brass shears. The portrait shows a page whose gold fact spans two lines. The cut runs through the fact (red), and in the talk and smile frames it sits after the fact (green).
+  - **Sounder Tavi** (recall at k): brass diving helmet, crimson suit, slate. The portrait shows five ranked results with a cut-off after the third. The gold result is fourth (missed), and first in the smile frames.
+- New `theme: "reef"` backdrop (`game/render/battle.ts`, `?theme=reef`, `GuardianDef.theme`): a sunken reading hall beside a drop-off, with lamp jellies, a shoal and seagrass.
+  - Six pages stand on a shelf in first-stage order, with the evidence page below the top-3 cut-off (red lamp). A second scorer rereads them, they move to their new ranks, and the evidence comes inside the cut-off (green lamp).
+  - Both orders are sorted in code from the scores. The scores are illustrative, not solver output.
+- Fixed after the first look: the page and slate crowded the mouths, the shears had no hand, and Tavi's overworld eyes were invisible.
+- Coverage check: agents (F5) and LLM evals (F4) still have no lessons or Labs. The order was kept, because F3 has one box left.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (87 files, 1430 pass, run as two shards), content:verify (all ok), build, build:pages (336 files precached), `smoke:battle` (10 checks pass).
+- Screenshots of `/battle/?theme=reef` and `/dev/sprites` at desktop 1280x900 and iPhone 14: shelf, lamp and both trainers are legible, no overflow, no console errors. Rankraken was also drawn on the backdrop in a scratch page and stands out clearly.
+- Known gaps: the trainers have no overworld placement or dialogue yet. The player's health bar covers part of the hall roof. The backdrop, like the others, has no reduced-motion variant.
+- Next: F3i (guardian fight `/guardian/reef` with Readiness evidence).
