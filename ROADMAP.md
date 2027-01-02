@@ -241,7 +241,7 @@ Work top to bottom: take the **first unchecked box**, and split big boxes into r
     - [x] F3h3. (done 2027-01-01) Two trainers, Splicer Nerine and Sounder Tavi (16x24 walks + 48x48 portraits, `scripts/art/reef-trainers.mjs`), and the `theme: "reef"` battle backdrop.
   - [x] F3i. (done 2027-01-01) Rankraken guardian fight `/guardian/reef` (retrieval deck + Lab 26 `forge-hybrid`, reef backdrop, Cited Evidence Badge) and `rag-retrieval` Readiness evidence.
 - [ ] F4. Eval Courthouse (A4), split into:
-  - [ ] F4a. Judge-evaluation solvers (`lib/solvers/judging.ts`): raw agreement, Cohen's κ (and weighted κ for ordinal scores), confusion against human labels, bootstrap intervals, position-swap consistency, length-bias estimate, and pass-rate correction for an imperfect judge. Tests incl. native numpy cross-checks.
+  - [x] F4a. Judge-evaluation solvers (`lib/solvers/judging.ts`): raw agreement, Cohen's κ (and weighted κ for ordinal scores), confusion against human labels, bootstrap intervals, position-swap consistency, length-bias estimate, and pass-rate correction for an imperfect judge. Tests incl. native numpy cross-checks.
   - [ ] F4b. The judge-bias dataset: a seeded, documented generator of answer pairs with human labels and simulated judge scores carrying planted length and position bias; tests show the solvers recover what was planted.
   - [ ] F4c. Lab module 27: κ, calibration against human labels, and bias detection and mitigation (hidden tests, known-wrong versions).
   - [ ] F4d. Regression evals: compare two versions on a shared eval set with slices and a release gate (reuse the paired tests from `lib/solvers/prompting.ts`).

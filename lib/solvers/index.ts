@@ -20,3 +20,4 @@ export * as prompting from "./prompting";
 export * as retrieval from "./retrieval";
 export * as denseRetrieval from "./denseRetrieval";
 export * as ann from "./ann";
+export * as judging from "./judging";
