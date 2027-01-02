@@ -1817,3 +1817,20 @@ Append a dated entry after every run: what changed, how it was verified (command
   - results from the `/reef` bench and its scenarios are still not saved and do not count towards Readiness;
   - the two reef trainers have no overworld placement or dialogue yet.
 - Next: F4a (judge-evaluation solvers).
+
+## 2027-01-02: F4a Judge-evaluation solvers
+
+- New `lib/solvers/judging.ts` (exported as `judging`), the maths behind the Eval Courthouse:
+  - **agreement**: raw agreement, Cohen's κ (plain, linear and quadratic weights), and the judge's sensitivity and specificity;
+  - **bootstrap**: seeded percentile intervals over items, including one for κ. Resamples where κ is undefined are counted, not hidden;
+  - **position bias**: both orders of each pair, consistency, an exact sign test on the slot the judge leans to, and the verdict kept after swapping (a tie when the orders disagree);
+  - **length bias, pairwise**: the judge's agreement when the human picked the longer answer minus its agreement when the human picked the shorter one. Comparing longer-answer rates instead blames plain noise whenever humans prefer longer answers; a test shows this;
+  - **length bias, pointwise**: slope of (judge - human) score on length;
+  - **both biases at once**: a logistic fit of position, length and human preference with standard errors. It throws when the data cannot identify them;
+  - **pass-rate correction** for an imperfect judge (Rogan-Gladen) with an interval that includes the calibration set's own sampling error.
+- Coverage check: LLM evals (F4) and agents (F5) still have no lessons or Labs. F4 is in progress, so no box was inserted.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (88 files, 1458 pass), content:verify (all ok), build, build:pages (341 files precached).
+  - 27 new tests: hand-worked cases, numpy cross-checks by a different route (κ from all cross pairs, a numpy bootstrap of κ, gradient ascent against Newton, `polyfit`), recovery of planted biases, and a 1500-run check that the corrected interval covers the truth about 95% of the time.
+- Screenshots: nothing visual changed. `/` and `/reef` were loaded from the static export at desktop 1280x900 and iPhone 14 as a regression check: no overflow, no console errors.
+- Known gaps: p-values for length bias and the regression use normal approximations, which are optimistic on very small sets. The pass-rate correction assumes the judge errs at the same rates on both sets; F4e should teach that limit. Nothing in the game uses the solvers yet.
+- Next: F4b (the judge-bias dataset).
