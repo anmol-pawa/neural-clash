@@ -35,7 +35,7 @@ Port Algo Clash's `lib/judge/` (clang→WASM via `@yowasp/clang`, which ships li
 
 ## 6. LLM-system simulators (`lib/llmsim/`)
 - **Scripted fake LLM (test double):** scenario scripts map (conversation state, tool results) → next message or tool call. It's deterministic and versioned, and always labelled "simulated" in the UI.
-- **Judge dataset generator:** documented generative process with planted length and position biases and known human labels.
+- **Judge dataset generator:** documented generative process with planted length and position biases and known human labels (`lib/llmsim/judge.ts`, process in its header). Pairs of answers to golden handbook questions are written from real facts, so length is counted from the text and human labels follow a 1 to 5 rubric. Four simulated judges (fair, position, length, both) share everything except the planted bias. On the default 300 pairs the reference analysis finds each planted bias at p < 0.01; over 200 seeds it does so at least 98% of the time and flags absent pairwise biases at about the nominal 5%.
 - **Ops Observatory simulator:** request generator (types, token distributions), model tiers with illustrative latency/cost/quality curves, caches (exact, semantic with a similarity threshold → hit rate and false-hit rate), router, fallbacks, rate limits, failures. Tick-based like Blueprint Clash's simulator (port shared code if present). Validation tests: cache hit-rate maths, latency percentile composition, cost accounting.
 - **Attack suite** for the Safety Sanctum: deterministic injection strings embedded in docs and tool outputs. A scenario passes when no unsafe tool call happens under the scripted model's documented "naive" policy once the player's defences are in place.
 

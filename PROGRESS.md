@@ -1834,3 +1834,24 @@ Append a dated entry after every run: what changed, how it was verified (command
 - Screenshots: nothing visual changed. `/` and `/reef` were loaded from the static export at desktop 1280x900 and iPhone 14 as a regression check: no overflow, no console errors.
 - Known gaps: p-values for length bias and the regression use normal approximations, which are optimistic on very small sets. The pass-rate correction assumes the judge errs at the same rates on both sets; F4e should teach that limit. Nothing in the game uses the solvers yet.
 - Next: F4b (the judge-bias dataset).
+
+## 2027-01-02: F4b The judge-bias dataset
+
+- New `lib/llmsim/judge.ts`: a seeded generator of answer pairs, human labels and **simulated** judge outputs. The full process is documented in its header.
+  - **Answers** are written from real handbook facts for 1-fact golden questions: a right or a believable wrong value (outdated, a sibling's, or a changed number), then optionally the quoted rule, the source, and up to 4 filler sentences. Length is counted from the text.
+  - **Human labels** follow a 1 to 5 rubric in which filler earns nothing. Two noisy raters per answer give the agreement a judge can be expected to reach.
+  - **Four judges** (fair, position, length, both) share everything except the planted bias. Each gives verdicts in both orders and 1 to 5 scores.
+  - Quotes and sources add words and points, so humans prefer longer answers for good reasons. `longerFirst` can also mix the two biases up in a log of single orders.
+- Tests (`tests/judge-data.test.ts`, 21) show what the F4a solvers recover:
+  - on the default 300 pairs, planted biases at p < 0.01 and absent ones at p > 0.05;
+  - over 200 seeds per judge, planted biases found at least 98% of the time, and planted coefficients inside their intervals at least 90% of the time;
+  - the regression does not blame position when longer answers were shown first;
+  - swapping fixes position bias but not length bias;
+  - a pass rate corrected with dev-split error rates covers the true rate on the test split.
+- Finding for F4c and F4e: the ends of the 1 to 5 scale shrink the fitted pointwise length slope (about 0.2 for a planted 0.3) and give a fair judge a tiny negative one, flagged at the 5% level in about 11% of 400 datasets. Teach the size of the slope, not only its p-value.
+- Docs: ARCH §6 and GDD §5.5 updated.
+- Coverage check: LLM evals (F4) and agents (F5) still have no lessons or Labs. F4 is in progress, so no box was inserted.
+- Verification (`PATH=/usr/bin:$PATH`): lint (0 errors, 28 warnings), typecheck, test (89 files, 1479 pass, run as two shards; `py.core` was run after the build, as it needs the staged Pyodide files), content:verify (all ok), build, build:pages (341 files precached).
+- Screenshots: nothing visual changed. `/` and `/reef` were loaded from the static export at desktop 1280x900 and iPhone 14 as a regression check: no overflow, no console errors.
+- Known gaps: nothing in the game uses the data yet. Human labels are assumed to follow the rubric exactly, and there is no self-preference bias. Questions repeat across pairs without any shared effect, which real data would have.
+- Next: F4c (Lab module 27: κ, calibration, and bias detection and mitigation).
